@@ -218,7 +218,7 @@ export function TacticalMap({
         ))}
       </svg>
       <div className="pointer-events-none absolute left-2 top-2 rounded bg-black/50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
-        Land of Dawn · M-Series
+        Земля Рассвета · M-серия
       </div>
     </div>
   );

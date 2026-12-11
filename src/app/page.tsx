@@ -12,7 +12,7 @@ const SECTIONS = [
   {
     href: "/academy",
     title: "Академия ролей",
-    desc: "Карта Land of Dawn, тайминги, жёсткий коуч 0→100%.",
+    desc: "Карта Земли Рассвета, тайминги, жёсткий коуч 0→100%.",
     icon: Map,
     accent: "text-amber-400",
   },
@@ -26,7 +26,7 @@ const SECTIONS = [
   {
     href: "/items",
     title: "Предметы и контрбай",
-    desc: "Угрозы врага, слоты, калькулятор выживаемости 1v1.",
+    desc: "Угрозы врага, слоты, калькулятор выживаемости один на один.",
     icon: FlaskConical,
     accent: "text-emerald-400",
   },
@@ -40,7 +40,7 @@ const SECTIONS = [
   {
     href: "/meta",
     title: "Мета и патч-радар",
-    desc: "Тир-лист по ролям + бесплатный апдейт через scraper.",
+    desc: "Тир-лист по ролям + бесплатный апдейт через парсер.",
     icon: Radar,
     accent: "text-violet-400",
   },
@@ -58,10 +58,10 @@ export default function HomePage() {
           }}
         />
         <p className="relative font-display text-sm font-semibold uppercase tracking-[0.28em] text-amber-400">
-          MLBB Pro Academy
+          Академия MLBB Pro
         </p>
         <h1 className="relative mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
-          Тактика M-Series.
+          Тактика M-серии.
           <br />
           Без воды.
         </h1>

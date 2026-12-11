@@ -65,7 +65,7 @@ export default function ItemsPage() {
         </p>
         <h1 className="section-title mt-1">Предметы и контрбай</h1>
         <p className="mt-1 text-sm text-slate-400">
-          Выбери угрозу врага и свою роль. Собери слоты — смотри TTL под фокусом.
+          Выбери угрозу врага и свою роль. Собери слоты — смотри время жизни под фокусом.
         </p>
       </header>
 
@@ -129,21 +129,21 @@ export default function ItemsPage() {
       </section>
 
       <section className="glass-card grid grid-cols-2 gap-3 p-4 text-center sm:grid-cols-3">
-        <Stat label="HP" value={String(stats.hp)} />
+        <Stat label="ХП" value={String(stats.hp)} />
         <Stat label="Физ. деф" value={String(stats.physDef)} />
         <Stat label="Маг. деф" value={String(stats.magDef)} />
-        <Stat label="Crit red %" value={String(stats.critRed)} />
-        <Stat label="Antiheal %" value={String(stats.antiheal)} />
+        <Stat label="Срез крита %" value={String(stats.critRed)} />
+        <Stat label="Антихил %" value={String(stats.antiheal)} />
         <Stat
-          label="TTL под фокусом"
+          label="Время жизни под фокусом"
           value={`${stats.ttl}с`}
           highlight
         />
       </section>
       <p className="text-center text-[11px] text-slate-500">
-        Оценка грубая (учебная). Роль «{role}» влияет на приоритет слотов, не на
-        формулу напрямую.
-        {stats.hasWon ? " Wind of Nature учтён как окно иммуна." : ""}
+        Оценка грубая (учебная). Роль влияет на приоритет слотов, не на формулу
+        напрямую.
+        {stats.hasWon ? " Ветер природы учтён как окно иммуна." : ""}
       </p>
 
       <section className="space-y-3">
@@ -157,7 +157,7 @@ export default function ItemsPage() {
             <article key={id} className="glass-card space-y-2 p-4">
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="font-semibold text-amber-300">{item.name}</h3>
-                <span className="text-xs text-slate-500">{item.cost}g</span>
+                <span className="text-xs text-slate-500">{item.cost} зол.</span>
               </div>
               <p className="text-sm text-slate-300">
                 <span className="font-bold text-blue-300">Почему: </span>

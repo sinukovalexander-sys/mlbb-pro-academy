@@ -112,13 +112,13 @@ export default function DraftPage() {
             </div>
             <p className="text-sm text-amber-200/90">{c.lineup.join(" · ")}</p>
             <p className="text-sm text-slate-300">
-              <b className="text-slate-100">Early:</b> {c.early}
+              <b className="text-slate-100">Ранняя:</b> {c.early}
             </p>
             <p className="text-sm text-slate-300">
-              <b className="text-slate-100">Mid:</b> {c.mid}
+              <b className="text-slate-100">Середина:</b> {c.mid}
             </p>
             <p className="text-sm text-slate-300">
-              <b className="text-slate-100">Late:</b> {c.late}
+              <b className="text-slate-100">Поздняя:</b> {c.late}
             </p>
           </article>
         ))}

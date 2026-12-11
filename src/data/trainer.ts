@@ -19,7 +19,7 @@ export const TRAINER_CASES: TrainerCase[] = [
     roleId: "roam",
     title: "Сейв голда",
     situation:
-      "Вражеский Ling мелькнул у трибуша голд-линии. Куда бежишь и что закрываешь?",
+      "Вражеский Линг мелькнул у трибуша линии золота. Куда бежишь и что закрываешь?",
     correctZoneIds: ["bush_gold_tri", "tower_gold_t1"],
     options: [
       { id: "a", label: "Сейв у голда / трибуш", correct: true },
@@ -29,7 +29,7 @@ export const TRAINER_CASES: TrainerCase[] = [
     explainCorrect:
       "Голд без сейва кормит ассасина. Закрой трибуш и башню — темп важнее чужого баффа.",
     explainWrong:
-      "Ушёл инвадить — голд умер, Ling на 2 предмета раньше. Игра сломана.",
+      "Ушёл инвадить — керри линии золота умер, Линг на 2 предмета раньше. Игра сломана.",
   },
   {
     id: "roam-3",
@@ -66,7 +66,7 @@ export const TRAINER_CASES: TrainerCase[] = [
     roleId: "mid",
     title: "Пропажа вражеского мида",
     situation:
-      "Вражеский Xavier пропал, твоя волна ещё жива. Что делаешь?",
+      "Вражеский Ксавьер пропал, твоя волна ещё жива. Что делаешь?",
     correctZoneIds: ["bush_exp_river", "lane_exp"],
     options: [
       { id: "a", label: "Пинг + осторожный взгляд на эксп/реку", correct: true },
@@ -86,7 +86,7 @@ export const TRAINER_CASES: TrainerCase[] = [
       "Лорд бьётся. Куда ставишь контроль, чтобы не дали стил?",
     correctZoneIds: ["bush_lord_entry", "river_mid"],
     explainCorrect:
-      "Контроль входа, не дно ямы. Лесник врага не заходит чисто на Retribution.",
+      "Контроль входа, не дно ямы. Лесник врага не заходит чисто на Возмездие.",
     explainWrong:
       "Стоял в яме мелией — тебя сносят, зона падает, лорд украден.",
   },
@@ -96,7 +96,7 @@ export const TRAINER_CASES: TrainerCase[] = [
     roleId: "jungle",
     title: "Старт пути",
     situation:
-      "0:00. Драфт под red-start. Куда идёшь первым?",
+      "0:00. Драфт под старт с красного. Куда идёшь первым?",
     correctZoneIds: ["red_buff"],
     explainCorrect:
       "Красный даёт лейш и темп на ранние дуэли/черепаху. Путь чистый.",
@@ -106,17 +106,17 @@ export const TRAINER_CASES: TrainerCase[] = [
   {
     id: "jg-2",
     roleId: "jungle",
-    title: "Окно Retribution",
+    title: "Окно Возмездия",
     situation:
-      "Черепаха 25% ХП, вражеский JG в кусте входа. Твоё действие?",
+      "Черепаха 25% ХП, вражеский лесник в кусте входа. Твоё действие?",
     correctZoneIds: ["turtle_pit", "bush_turtle_entry"],
     options: [
       { id: "a", label: "Ждать окно / контроль входа, не жать рано", correct: true },
-      { id: "b", label: "Retribution сразу на 25%", correct: false },
+      { id: "b", label: "Возмездие сразу на 25%", correct: false },
       { id: "c", label: "Уйти фармить синий", correct: false },
     ],
     explainCorrect:
-      "Раний Retribution проигрывает математику. Держи окно и зону входа.",
+      "Раннее Возмездие проигрывает математику. Держи окно и зону входа.",
     explainWrong:
       "Жамнул рано — враг забрал на тике. Объект потерян.",
   },
@@ -160,7 +160,7 @@ export const TRAINER_CASES: TrainerCase[] = [
     options: [
       { id: "a", label: "Пуш своей линии / давление башни", correct: true },
       { id: "b", label: "Бежать через тёмную реку на объект", correct: false },
-      { id: "c", label: "Стой в кусте AFK", correct: false },
+      { id: "c", label: "Стой в кусте без дела", correct: false },
     ],
     explainCorrect:
       "Давишь башню/волну — враг платит за объект. Бежать через реку = корм.",
@@ -182,7 +182,7 @@ export const TRAINER_CASES: TrainerCase[] = [
     explainCorrect:
       "Ты бьёшь сзади. Яма — для танков и контроля, не для керри.",
     explainWrong:
-      "Встал впереди — ваншот, лорд врагу, ff.",
+      "Встал впереди — ваншот, лорд врагу, слив.",
   },
   // EXP x3
   {
@@ -190,7 +190,7 @@ export const TRAINER_CASES: TrainerCase[] = [
     roleId: "exp",
     title: "Фриз или пуш",
     situation:
-      "Ты слабее в 1v1, роума нет. Где держишь волну?",
+      "Ты слабее в дуэли 1 на 1, роума нет. Где держишь волну?",
     correctZoneIds: ["tower_exp_t1", "lane_exp"],
     explainCorrect:
       "Фриз у своей T1. Безопасный фарм, ганк сложнее для врага.",
@@ -206,7 +206,7 @@ export const TRAINER_CASES: TrainerCase[] = [
     correctZoneIds: ["tower_exp_enemy_t1", "lane_exp"],
     options: [
       { id: "a", label: "Давить башню / не опаздывать в трупы", correct: true },
-      { id: "b", label: "Бежать на черепаху без шанса успеть к setup", correct: false },
+      { id: "b", label: "Бежать на черепаху без шанса успеть к подготовке", correct: false },
       { id: "c", label: "Побежать на голд через базу", correct: false },
     ],
     explainCorrect:
@@ -230,9 +230,9 @@ export const TRAINER_CASES: TrainerCase[] = [
   {
     id: "roam-4",
     roleId: "roam",
-    title: "Бейт ульты Atlas",
+    title: "Бейт ульты Атласа",
     situation:
-      "Atlas с ультой, стоит у реки мида. Где показываешься для бейта?",
+      "Атлас с ультой, стоит у реки мида. Где показываешься для бейта?",
     correctZoneIds: ["bush_mid_bot", "river_mid"],
     options: [
       { id: "a", label: "Краткий показ у реки и отшаг к сейву", correct: true },
@@ -240,9 +240,9 @@ export const TRAINER_CASES: TrainerCase[] = [
       { id: "c", label: "Игнорировать и бить лорда", correct: false },
     ],
     explainCorrect:
-      "Вытащил ульту — окно 10+ сек на объект/пуш. Не стоишь в стеке под Ultimate.",
+      "Вытащил ульту — окно 10+ сек на объект / пуш. Не стоишь в стеке под ультой.",
     explainWrong:
-      "Стек в кусте — идеальная ульта Atlas, эйс.",
+      "Стек в кусте — идеальная ульта Атласа, эйс.",
   },
   {
     id: "jg-4",
@@ -261,17 +261,17 @@ export const TRAINER_CASES: TrainerCase[] = [
     roleId: "mid",
     title: "Антихил тайминг",
     situation:
-      "Враги Estes + Angela. Когда покупаешь Necklace?",
+      "Враги Эстес + Ангела. Когда покупаешь Ожерелье Дюранса?",
     correctZoneIds: ["lane_mid"],
     options: [
-      { id: "a", label: "До третьего крупного файтаха / сразу после сапог+кора", correct: true },
+      { id: "a", label: "До третьего крупного тимфайта / сразу после сапог + кора", correct: true },
       { id: "b", label: "В шестой слот «если успею»", correct: false },
       { id: "c", label: "Не нужно, урон и так хватит", correct: false },
     ],
     explainCorrect:
       "Поздний антихил = вы уже проиграли два тимфайта. Покупай рано.",
     explainWrong:
-      "Ждал 6 слот — Estes откатывает всех, объекты не берутся.",
+      "Ждал 6 слот — Эстес откатывает всех, объекты не берутся.",
   },
 ];
 

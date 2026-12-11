@@ -102,7 +102,13 @@ export default function MetaPage() {
                   c.type === "item" && "bg-amber-500/20 text-amber-300",
                 )}
               >
-                {c.type}
+                {c.type === "buff"
+                  ? "бафф"
+                  : c.type === "nerf"
+                    ? "нерф"
+                    : c.type === "adjust"
+                      ? "правка"
+                      : "предмет"}
               </span>
             </div>
             <p className="text-sm leading-relaxed text-slate-300">{c.text}</p>

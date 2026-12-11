@@ -16,14 +16,14 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "MLBB Pro Academy",
+  title: "Академия MLBB Pro",
   description:
     "Тактическая академия Mobile Legends: карта, макро, предметы, драфт. Жёсткий коуч без воды.",
-  applicationName: "MLBB Pro Academy",
+  applicationName: "Академия MLBB Pro",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "MLBB Pro",
+    title: "Академия MLBB",
   },
   formatDetection: { telephone: false },
   icons: {
