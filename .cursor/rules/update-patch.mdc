@@ -1,0 +1,30 @@
+# Обновление патч-данных MLBB Pro Academy
+
+## Команда
+В корне проекта:
+
+```bash
+npm run fetch-patch
+```
+
+Это запускает `python scraper/fetch_latest_data.py`.
+
+## Что происходит
+1. Скрипт без API-ключей тянет публичные страницы (Mobile Legends news / Liquipedia patches).
+2. Парсит упоминания героев и эвристики buff/nerf/adjust.
+3. Пишет результат в `data/patch.json`.
+4. Если сеть недоступна — пишет offline-fallback, приложение всё равно работает.
+
+## После обновления
+- Проверь `data/patch.json` глазами (парсер эвристический).
+- `npm run build` и задеплой на Vercel (`npx vercel --prod`).
+- Страница `/meta` импортирует JSON напрямую.
+
+## Зависимости Python (опционально)
+```bash
+pip install beautifulsoup4 requests
+```
+Без них работает через `urllib` + regex.
+
+## Не коммить
+Секреты / cookies аккаунтов. Только публичный JSON.

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #090d16;
+  --bg-elevated: #0e1628;
+  --gold: #f59e0b;
+  --blue: #3b82f6;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --danger: #ef4444;
+  --ok: #22c55e;
+  --glass: rgba(15, 23, 42, 0.55);
+  --border: rgba(148, 163, 184, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59, 130, 246, 0.18), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(245, 158, 11, 0.12), transparent),
+    radial-gradient(ellipse 50% 50% at 50% 100%, rgba(30, 64, 175, 0.15), transparent),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+}
+
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.neon-border {
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.12);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+.page-shell {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 1rem 1rem 6.5rem;
+}
+
+.section-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.prose-coach p + p {
+  margin-top: 0.5rem;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.35);
+  border-radius: 999px;
+}

@@ -1,0 +1,261 @@
+import type { HeroDef, Synergy, ProComp } from "./types";
+
+export const HEROES: HeroDef[] = [
+  {
+    id: "atlas",
+    name: "Atlas",
+    roles: ["roam"],
+    counters: ["Diggie", "Purify-герои", "челлендж на дистанции"],
+    counteredBy: ["Diggie", "Valir", "Karrie"],
+    vsCounter:
+      "Не ульти в Diggie-ульту. Бейть кнопку, заходи после. Режь Karrie только с командой.",
+    tip: "Ульта = тимфайт. Пустая ульта в 1 цель в лейте = поражение.",
+  },
+  {
+    id: "diggie",
+    name: "Diggie",
+    roles: ["roam"],
+    counters: ["Atlas", "Tigreal", "Franco"],
+    counteredBy: ["Saber", "Lancelot", "быстрый фокус яиц"],
+    vsCounter:
+      "Не ставь яйца предсказуемо. Сейв держи на керри, не на себе.",
+    tip: "Ты контришь initiate. Играй от чужих ульт, не от своей жажды килла.",
+  },
+  {
+    id: "valir",
+    name: "Valir",
+    roles: ["mid"],
+    counters: ["мелии без dash", "Chou без иммуна"],
+    counteredBy: ["Kagura", "Lancelot", "Fanny"],
+    vsCounter: "Волна приоритет. Ульту держи на dash врага, не на крипов.",
+    tip: "Зона у объекта важнее поумки на линии.",
+  },
+  {
+    id: "fanny",
+    name: "Fanny",
+    roles: ["jungle"],
+    counters: ["одиночки без контроля", "скважный бэклайн"],
+    counteredBy: ["Khufra", "Diggie", "Chou"],
+    vsCounter: "Не лети в стек с контролем. Режь изолированные цели.",
+    tip: "Снежный ком до 8 мин или ценность падает.",
+  },
+  {
+    id: "ling",
+    name: "Ling",
+    roles: ["jungle"],
+    counters: ["слабый бэклайн", "маги без мобильности"],
+    counteredBy: ["Khufra", "Saber", "вижен+стек"],
+    vsCounter: "Не прыгай в 5 человек. Жди отделённого мида/голда.",
+    tip: "Энергия и каданс стен — твой ресурс, не «красота».",
+  },
+  {
+    id: "xavier",
+    name: "Xavier",
+    roles: ["mid"],
+    counters: ["стейкающиеся составы", "медленные танки"],
+    counteredBy: ["Lancelot", "Fanny", "Chou"],
+    vsCounter: "Стой за танком. Имморталити/деф раньше второго дамага vs dive.",
+    tip: "Ульта на зону входа к объекту, не в пустую реку.",
+  },
+  {
+    id: "layla",
+    name: "Layla",
+    roles: ["gold"],
+    counters: ["низкая мобильность врага", "длинные файты"],
+    counteredBy: ["Lancelot", "Saber", "Ling", "Gusion"],
+    vsCounter: "WoN обязательно. Позиция за роумом. Не чекай кусты.",
+    tip: "Ранняя игра — фарм. Драки до 2 кора — только под сейвом.",
+  },
+  {
+    id: "chou",
+    name: "Chou",
+    roles: ["roam", "exp"],
+    counters: ["ключевые керри", "маги без dash"],
+    counteredBy: ["Diggie", "Valir", "сильный 1v1 эксп"],
+    vsCounter: "Не входи без номера. Kick в команду, не в стену.",
+    tip: "Иммун на S2 — для сейва входа, не для шоу.",
+  },
+  {
+    id: "estes",
+    name: "Estes",
+    roles: ["roam"],
+    counters: ["долгие тимфайты", "низкий burst врага"],
+    counteredBy: ["antiheal", "burst dive", "Atlas"],
+    vsCounter: "Прячься. Хили не в открытом поле под Xavier.",
+    tip: "Без антихила у врага — ты винкондишн. С антихилом — играй осторожнее.",
+  },
+  {
+    id: "terizla",
+    name: "Terizla",
+    roles: ["exp"],
+    counters: ["ближний стек", "немобильные"],
+    counteredBy: ["Karrie", "Melissa", "%HP"],
+    vsCounter: "Не корми %HP героям в долгую. Инициируй с фланга.",
+    tip: "Ульта в стек = эйс. Ульта в 1 уходящего = пусто.",
+  },
+  {
+    id: "angela",
+    name: "Angela",
+    roles: ["roam"],
+    counters: ["ассасины на твоём керри", "снежный ком"],
+    counteredBy: ["зональный урон", "быстрый фокус после линка"],
+    vsCounter: "Линк вовремя, не заранее «на всякий». Следи антихил.",
+    tip: "Ты вторая жизнь керри. Смерть на линке ради него — ок.",
+  },
+  {
+    id: "chip",
+    name: "Chip",
+    roles: ["roam"],
+    counters: ["глобальные ротации", "сейв через портал"],
+    counteredBy: ["сильный contest объекта", "антихил+burst"],
+    vsCounter: "Не открывай портал в тёмную зону. Сейв-щит на фокусе.",
+    tip: "Портал = номер на карте. Пустой портал в яму без вижена — фид.",
+  },
+  {
+    id: "tigreal",
+    name: "Tigreal",
+    roles: ["roam"],
+    counters: ["стек врага", "узкие проходы"],
+    counteredBy: ["Diggie", "Purify", "дальний poke"],
+    vsCounter: "Фейк энгэйдж, вытащи Diggie, потом реальная ульта.",
+    tip: "Сетчатый энгэйдж с мидом/лесом. Соло-ульта в лейте редко проходит.",
+  },
+  {
+    id: "ixia",
+    name: "Ixia",
+    roles: ["gold"],
+    counters: ["фронт без dive", "длинные файты"],
+    counteredBy: ["assassin dive", "Lancelot", "Saber"],
+    vsCounter: "Позиция и роум. Деф vs dive раньше третьего дамага.",
+    tip: "Ульта — зона. Не жми в пустоту ради «урона в воздух».",
+  },
+  {
+    id: "change",
+    name: "Chang'e",
+    roles: ["mid", "gold"],
+    counters: ["стейк без щитов", "медленный push"],
+    counteredBy: ["dive", "Radiant-стек", "Lancelot"],
+    vsCounter: "Не стой на одной линии атаки. Кит vs assassin обязателен.",
+    tip: "DoT ломает Athena-игроков. Наказывай неправильный деф врага.",
+  },
+  {
+    id: "khufra",
+    name: "Khufra",
+    roles: ["roam"],
+    counters: ["Fanny", "Ling", "Gusion"],
+    counteredBy: ["дальний poke", "Karrie"],
+    vsCounter: "Блок dash-линий у реки. Не гонись за киллом в бэклайн.",
+    tip: "Ты контр-мобильность. Стояние в правильном месте > эффектные удары.",
+  },
+  {
+    id: "karrie",
+    name: "Karrie",
+    roles: ["gold"],
+    counters: ["танк-фронт", "высокие HP"],
+    counteredBy: ["burst assassin", "Chou kick"],
+    vsCounter: "WoN + позиция. Не дай себя вытащить первой.",
+    tip: "True damage по танкам. В лейте цель — фронт, потом керри.",
+  },
+  {
+    id: "yve",
+    name: "Yve",
+    roles: ["mid"],
+    counters: ["стейк", "объекты"],
+    counteredBy: ["мобильные ассасины", "длинный gap close"],
+    vsCounter: "Ульта на зону объекта. Не ульти в пустой мид.",
+    tip: "Контроль карты через зону. Приоритет волны всё ещё закон.",
+  },
+];
+
+export const SYNERGIES: Synergy[] = [
+  {
+    id: "syn-1",
+    heroes: ["Atlas", "Xavier", "Ixia"],
+    combo: "Atlas ульта → Xavier зона/ульта в стек → Ixia ульта по иммобилайзнутым.",
+    timing: "С 4–5 уровня Atlas и готовой ульты Xavier. На черепахе/лорде.",
+  },
+  {
+    id: "syn-2",
+    heroes: ["Tigreal", "Valir", "Terizla"],
+    combo: "Tig set → Valir knock + ульта → Terizla ульта в кучу.",
+    timing: "Тимфайт после 6 мин, узкие проходы у ямы лорда.",
+  },
+  {
+    id: "syn-3",
+    heroes: ["Angela", "Fanny"],
+    combo: "Angela линк на Fanny → полный кайт/дайв без страха фокуса.",
+    timing: "Снежный ком 3–8 мин. Линк до входа, не после половины ХП.",
+  },
+  {
+    id: "syn-4",
+    heroes: ["Chip", "Layla", "Chou"],
+    combo: "Chip портал на фланг → Chou kick ключа → Layla бесконечный DPS.",
+    timing: "После 8 мин, когда Layla на 3+ слотах.",
+  },
+  {
+    id: "syn-5",
+    heroes: ["Diggie", "Estes", "Karrie"],
+    combo: "Diggie ест initiate → Estes хил → Karrie спокойно пилит танков.",
+    timing: "Лейт-тимфайты. Антихил врага — главный риск, копируй Dominance сами.",
+  },
+];
+
+export const PRO_COMPS: ProComp[] = [
+  {
+    id: "comp-tf",
+    name: "Доминация тимфайта",
+    strategy: "teamfight",
+    lineup: ["Atlas", "Xavier", "Terizla", "Ixia", "Ling"],
+    early:
+      "Приоритет черепахи через мид+лес. Atlas не ультирует рано — копит для 5v5.",
+    mid: "Форс файты у объектов. Xavier зона на входе. Ixia никогда не первая.",
+    late:
+      "Стек-ульта Atlas решает трон. Не сплитай без номера — ваш винкондишн 5v5.",
+  },
+  {
+    id: "comp-snow",
+    name: "Быстрый снежный ком",
+    strategy: "snowball",
+    lineup: ["Angela", "Fanny", "Valir", "Chou", "Layla"],
+    early:
+      "Инвады и ганки до 5 мин. Angela на Fanny. Layla только фармит под сейвом.",
+    mid: "Ломайте башни сразу после киллов. Не давайте врагу отдышаться к 8 мин.",
+    late:
+      "Если ком не собрали — играйте от Layla и сейвов. Не форсите 1v5 на Fanny.",
+  },
+  {
+    id: "comp-prot",
+    name: "Протект гиперкерри",
+    strategy: "protect",
+    lineup: ["Diggie", "Estes", "Yve", "Karrie", "Khufra"],
+    early:
+      "Чистый фарм Karrie. Khufra блокирует dash на голд. Без лишних драков.",
+    mid: "Берите объекты только если Karrie на спайке. Diggie ест initiate.",
+    late:
+      "Стейк вокруг Karrie. Антихил у врага ожидайте — копируйте Dominance/Necklace.",
+  },
+  {
+    id: "comp-tf2",
+    name: "Зональный контроль",
+    strategy: "teamfight",
+    lineup: ["Tigreal", "Yve", "Chang'e", "Chip", "Khufra"],
+    early: "Варды и приоритет мида. Chang'e пушит, Chip готовит ротации.",
+    mid: "Yve ульта на черепаху/лорда. Tigreal фейкает, пока Diggie врага не слит.",
+    late: "Портал Chip на фланг базы. Не инициируйте втёмную на хайграунде.",
+  },
+  {
+    id: "comp-snow2",
+    name: "Дайв бэклайна",
+    strategy: "snowball",
+    lineup: ["Chou", "Ling", "Xavier", "Angela", "Terizla"],
+    early: "Ling+Chou ищут мид/голд. Xavier пушит и ротирует.",
+    mid: "Кик/дайв ключа → быстрая башня. Не затягивайте без спайка.",
+    late: "Один пиккер всё ещё работает, но Immortality на ключевых — обязательно.",
+  },
+];
+
+export function getHero(name: string): HeroDef | undefined {
+  return HEROES.find(
+    (h) => h.name.toLowerCase() === name.toLowerCase() || h.id === name.toLowerCase(),
+  );
+}

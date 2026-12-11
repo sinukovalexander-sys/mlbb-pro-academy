@@ -1,0 +1,106 @@
+import Link from "next/link";
+import {
+  Crosshair,
+  FlaskConical,
+  Map,
+  Radar,
+  Swords,
+  ChevronRight,
+} from "lucide-react";
+
+const SECTIONS = [
+  {
+    href: "/academy",
+    title: "Академия ролей",
+    desc: "Карта Land of Dawn, тайминги, жёсткий коуч 0→100%.",
+    icon: Map,
+    accent: "text-amber-400",
+  },
+  {
+    href: "/trainer",
+    title: "Макро-тренер",
+    desc: "15+ ситуационных кейсов: кликни зону — получи разбор.",
+    icon: Crosshair,
+    accent: "text-blue-400",
+  },
+  {
+    href: "/items",
+    title: "Предметы и контрбай",
+    desc: "Угрозы врага, слоты, калькулятор выживаемости 1v1.",
+    icon: FlaskConical,
+    accent: "text-emerald-400",
+  },
+  {
+    href: "/draft",
+    title: "Драфт и композиции",
+    desc: "Контрпики, синергии, топ-5 про-компактов патча.",
+    icon: Swords,
+    accent: "text-rose-400",
+  },
+  {
+    href: "/meta",
+    title: "Мета и патч-радар",
+    desc: "Тир-лист по ролям + бесплатный апдейт через scraper.",
+    icon: Radar,
+    accent: "text-violet-400",
+  },
+];
+
+export default function HomePage() {
+  return (
+    <main className="page-shell">
+      <header className="relative mb-8 overflow-hidden rounded-3xl border border-white/10 bg-[#0B1220]/80 px-5 pb-8 pt-10">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-70"
+          style={{
+            background:
+              "radial-gradient(ellipse at 30% 20%, rgba(245,158,11,0.22), transparent 50%), radial-gradient(ellipse at 80% 60%, rgba(59,130,246,0.2), transparent 45%)",
+          }}
+        />
+        <p className="relative font-display text-sm font-semibold uppercase tracking-[0.28em] text-amber-400">
+          MLBB Pro Academy
+        </p>
+        <h1 className="relative mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+          Тактика M-Series.
+          <br />
+          Без воды.
+        </h1>
+        <p className="relative mt-3 max-w-md text-sm leading-relaxed text-slate-300">
+          Интерактивная карта, макро-тесты, контрбай и драфт. Говорю как коуч:
+          что делать, почему, какая ошибка тебя убивает.
+        </p>
+        <Link
+          href="/academy"
+          className="relative mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-400/15 px-5 text-sm font-bold text-amber-300 transition hover:bg-amber-400/25"
+        >
+          Открыть академию
+          <ChevronRight className="h-4 w-4" />
+        </Link>
+      </header>
+
+      <ul className="space-y-3">
+        {SECTIONS.map(({ href, title, desc, icon: Icon, accent }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className="glass-card flex min-h-[4.5rem] items-center gap-4 p-4 transition hover:border-blue-400/30"
+            >
+              <span
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 ${accent}`}
+              >
+                <Icon className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-white">{title}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-slate-400">
+                  {desc}
+                </span>
+              </span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-slate-500" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
