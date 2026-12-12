@@ -4,6 +4,7 @@ import {
   getLicense,
   saveLicense,
   toPublicView,
+  upgradeLicenseToFull7,
 } from "@/lib/license/store";
 
 export async function POST(req: NextRequest) {
@@ -11,7 +12,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 
-  let body: { code?: string; blocked?: boolean };
+  let body: { code?: string; blocked?: boolean; action?: string };
   try {
     body = await req.json();
   } catch {
@@ -26,6 +27,12 @@ export async function POST(req: NextRequest) {
   const rec = await getLicense(code);
   if (!rec) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
+  }
+
+  if (body.action === "upgrade7") {
+    upgradeLicenseToFull7(rec);
+    await saveLicense(rec);
+    return NextResponse.json({ key: toPublicView(rec), upgraded: true });
   }
 
   rec.blocked = body.blocked !== false;

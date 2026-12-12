@@ -74,7 +74,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (searchParams.has("key")) {
+  if (searchParams.has("key") || searchParams.has("invite")) {
     return NextResponse.next();
   }
 

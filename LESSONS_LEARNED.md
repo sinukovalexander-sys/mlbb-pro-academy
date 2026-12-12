@@ -30,3 +30,9 @@
 - Rule change: Tailwind через `@tailwindcss/postcss` + `postcss.config.mjs`; `productionBrowserSourceMaps: false` + server cookies; без webpack-obfuscator.
 - Do next time: После смены bundler сразу проверить, что prod CSS содержит utility-классы (не только theme/base).
 
+## 2026-12-12 — Group invite ≠ one-time key
+- Context: Telegram group trial: одна ссылка на многих, но 120 мин и device-bind на человека.
+- Mistake or insight: Нельзя переиспользовать `?key=` one-shot — нужны кампании (`InviteCampaign`) + персональные trial-сессии + индекс invite+device.
+- Rule change: `?invite=GROUP_…` → check/activate API; returning device не сбрасывает remainingSeconds; close invite только для новых.
+- Do next time: Сразу проектировать campaign vs member session и live heartbeat online (<30s).
+

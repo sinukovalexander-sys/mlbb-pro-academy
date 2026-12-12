@@ -6,10 +6,14 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { collectDeviceFingerprint } from "@/lib/license/fingerprint";
+import {
+  collectDeviceFingerprint,
+  detectDeviceType,
+} from "@/lib/license/fingerprint";
 import { AntiCopyGuard } from "@/components/license/AntiCopyGuard";
 import { AccessOverlay } from "@/components/license/AccessOverlay";
 
@@ -45,6 +49,13 @@ type LicenseContextValue = {
 
 const LicenseContext = createContext<LicenseContextValue | null>(null);
 
+function stripParam(param: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.delete(param);
+  const next = url.pathname + (url.search || "");
+  window.history.replaceState({}, "", next);
+}
+
 export function LicenseProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [master, setMaster] = useState(false);
@@ -54,6 +65,9 @@ export function LicenseProvider({ children }: { children: React.ReactNode }) {
   const [telegram, setTelegram] = useState("https://t.me/wild_goose_sanya");
   const [reason, setReason] = useState<string | null>(null);
   const [activating, setActivating] = useState(false);
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
+  const [inviteName, setInviteName] = useState<string | null>(null);
+  const bootstrapped = useRef(false);
 
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -69,6 +83,7 @@ export function LicenseProvider({ children }: { children: React.ReactNode }) {
         data.master ? null : (data.remainingSeconds ?? null),
       );
       setReason(null);
+      setInviteCode(null);
     } else {
       setMaster(false);
       setLicensed(false);
@@ -123,16 +138,62 @@ export function LicenseProvider({ children }: { children: React.ReactNode }) {
     [refresh],
   );
 
-  // Bootstrap session + optional ?key=
+  const startInviteTrial = useCallback(
+    async (displayName: string) => {
+      if (!inviteCode) return { ok: false, error: "no_invite" };
+      setActivating(true);
+      try {
+        const fingerprint = collectDeviceFingerprint();
+        const deviceType = detectDeviceType();
+        const res = await fetch("/api/auth/invite", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "activate",
+            invite: inviteCode,
+            fingerprint,
+            displayName,
+            deviceType,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const err = data.error as string;
+          if (err === "invite_closed" || err === "invite_limit") {
+            setReason(err);
+          }
+          return { ok: false, error: err };
+        }
+        stripParam("invite");
+        setInviteCode(null);
+        await refresh();
+        return { ok: true };
+      } catch {
+        return { ok: false, error: "network" };
+      } finally {
+        setActivating(false);
+      }
+    },
+    [inviteCode, refresh],
+  );
+
+  // Bootstrap session + optional ?key= / ?invite=
   useEffect(() => {
+    if (bootstrapped.current) return;
+    bootstrapped.current = true;
     let cancelled = false;
+
     (async () => {
       const key = searchParams.get("key");
+      const invite = searchParams.get("invite");
+
       if (key) {
         setActivating(true);
         const result = await activateKey(key);
         if (!cancelled) {
-          // Strip key from URL
+          stripParam("key");
+          // also clear via router for Next searchParams sync
           const url = new URL(window.location.href);
           url.searchParams.delete("key");
           router.replace(url.pathname + url.search);
@@ -145,8 +206,73 @@ export function LicenseProvider({ children }: { children: React.ReactNode }) {
         setActivating(false);
         return;
       }
+
+      if (invite) {
+        setActivating(true);
+        try {
+          const fingerprint = collectDeviceFingerprint();
+          const res = await fetch("/api/auth/invite", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "check",
+              invite,
+              fingerprint,
+            }),
+          });
+          const data = await res.json();
+
+          if (!cancelled) {
+            if (res.ok && data.ok && !data.needsName) {
+              // Returning device — enter with remaining time
+              stripParam("invite");
+              await refresh();
+              setActivating(false);
+              return;
+            }
+
+            if (res.ok && data.needsName) {
+              setInviteCode(invite.toUpperCase());
+              setInviteName(data.inviteName || null);
+              setReason("invite_gate");
+              setLicensed(false);
+              setLoading(false);
+              setActivating(false);
+              return;
+            }
+
+            const err = data.error as string;
+            if (err === "invite_closed" || err === "invite_limit") {
+              setReason(err);
+            } else if (data.reason === "expired") {
+              setReason("expired");
+              setRemainingSeconds(0);
+            } else if (err === "blocked") {
+              setReason("blocked");
+            } else if (err === "invite_not_found") {
+              setReason("invalid");
+            } else {
+              setReason("invalid");
+            }
+            stripParam("invite");
+            setLicensed(false);
+            setLoading(false);
+          }
+        } catch {
+          if (!cancelled) {
+            setReason("none");
+            setLoading(false);
+          }
+        } finally {
+          setActivating(false);
+        }
+        return;
+      }
+
       await refresh();
     })();
+
     return () => {
       cancelled = true;
     };
@@ -253,6 +379,10 @@ export function LicenseProvider({ children }: { children: React.ReactNode }) {
           reason={reason || "none"}
           telegram={telegram}
           onActivate={activateKey}
+          inviteName={inviteName}
+          onInviteStart={
+            reason === "invite_gate" ? startInviteTrial : undefined
+          }
         />
       ) : null}
       {showContent ? children : null}

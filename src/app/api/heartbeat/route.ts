@@ -30,6 +30,16 @@ export async function POST(req: NextRequest) {
       clearSessionCookies(res);
       return res;
     }
+    const fullRec = await getLicense(session.licenseId);
+    if (fullRec) {
+      if (fullRec.blocked) {
+        const res = NextResponse.json({ ok: false, reason: "blocked" }, { status: 403 });
+        clearSessionCookies(res);
+        return res;
+      }
+      fullRec.lastHeartbeatAt = Date.now();
+      await saveLicense(fullRec);
+    }
     return NextResponse.json({
       ok: true,
       remainingSeconds: null,
@@ -49,6 +59,7 @@ export async function POST(req: NextRequest) {
     remaining = rec.remainingSeconds ?? 0;
     remaining = Math.max(0, remaining - HEARTBEAT_SECONDS);
     rec.remainingSeconds = remaining;
+    rec.lastHeartbeatAt = Date.now();
     await saveLicense(rec);
     const { status } = computeStatus(rec);
     if (status === "expired") {

@@ -58,3 +58,13 @@ export function collectDeviceFingerprint(): string {
   ];
   return parts.join("||");
 }
+
+export function detectDeviceType(): "phone" | "pc" {
+  if (typeof window === "undefined") return "pc";
+  const ua = navigator.userAgent || "";
+  if (/Mobi|Android|iPhone|iPod|iPad|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua)) {
+    return "phone";
+  }
+  if (navigator.maxTouchPoints > 1 && screen.width < 900) return "phone";
+  return "pc";
+}

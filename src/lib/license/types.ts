@@ -7,6 +7,20 @@ export type LicenseStatus =
   | "blocked"
   | "device_mismatch";
 
+export type DeviceType = "phone" | "pc";
+
+export type InviteStatus = "open" | "closed";
+
+export type InviteCampaign = {
+  id: string;
+  code: string;
+  name: string;
+  limit: number | null;
+  createdAt: number;
+  status: InviteStatus;
+  activations: number;
+};
+
 export type LicenseRecord = {
   code: string;
   plan: LicensePlan;
@@ -20,6 +34,13 @@ export type LicenseRecord = {
   /** Wall-clock expiry for full plans */
   expiresAt: number | null;
   blocked: boolean;
+  /** Display name / Telegram nick (invite flow) */
+  displayName?: string | null;
+  deviceType?: DeviceType | null;
+  /** Source group invite campaign code */
+  inviteCode?: string | null;
+  lastHeartbeatAt?: number | null;
+  source?: "key" | "invite";
 };
 
 export type SessionPayload = {
@@ -64,4 +85,32 @@ export type PublicLicenseView = {
   status: LicenseStatus;
   link: string;
   remainingMinutes: number | null;
+  inviteCode?: string | null;
+  source?: "key" | "invite";
+};
+
+export type PublicInviteView = {
+  code: string;
+  name: string;
+  limit: number | null;
+  createdAt: number;
+  status: InviteStatus;
+  activations: number;
+  link: string;
+};
+
+export type LiveParticipantView = {
+  code: string;
+  displayName: string;
+  deviceType: DeviceType | null;
+  source: string;
+  inviteCode: string | null;
+  online: boolean;
+  minutesUsed: number;
+  minutesLeft: number | null;
+  expired: boolean;
+  blocked: boolean;
+  plan: LicensePlan;
+  lastHeartbeatAt: number | null;
+  activatedAt: number | null;
 };

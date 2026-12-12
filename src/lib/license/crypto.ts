@@ -47,6 +47,10 @@ export function generateLicenseCode(): string {
   return `WGA_${randomBytes(12).toString("hex").toUpperCase()}`;
 }
 
+export function generateInviteCode(): string {
+  return `GROUP_${randomBytes(10).toString("hex").toUpperCase()}`;
+}
+
 export function hashDeviceFingerprint(raw: string): string {
   return createHmac("sha256", SESSION_SECRET)
     .update(`device:${raw}`)

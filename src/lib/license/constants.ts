@@ -19,6 +19,8 @@ export const COOKIE_DEVICE = "wga_device";
 
 export const TRIAL_SECONDS = 7200; // 120 min clean active time
 export const HEARTBEAT_SECONDS = 15;
+/** Participant shown online if last heartbeat within this window */
+export const ONLINE_THRESHOLD_MS = 30_000;
 export const MASTER_COOKIE_MAX_AGE = 60 * 60 * 24 * 365 * 10; // ~10 years
 export const SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 40; // 40 days cover
 

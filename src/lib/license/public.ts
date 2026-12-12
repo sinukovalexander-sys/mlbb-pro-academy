@@ -12,11 +12,24 @@ export const PUBLIC_TRIAL_MINUTES = 120;
 
 export type LicensePlan = "trial" | "full7" | "full30";
 
+/** Admin create-form modes (group is not a personal LicensePlan). */
+export type CreateLinkMode = "group" | LicensePlan;
+
 export const PLAN_LABELS: Record<LicensePlan, string> = {
   trial: "Пробный (120 мин)",
   full7: "Полный (7 дней)",
   full30: "Полный (30 дней)",
 };
+
+export const CREATE_LINK_OPTIONS: { value: CreateLinkMode; label: string }[] = [
+  {
+    value: "group",
+    label: "📢 Групповая ссылка для Telegram (120 мин каждому участнику)",
+  },
+  { value: "trial", label: PLAN_LABELS.trial },
+  { value: "full7", label: PLAN_LABELS.full7 },
+  { value: "full30", label: PLAN_LABELS.full30 },
+];
 
 export function fullPlanDurationMs(plan: LicensePlan): number | null {
   if (plan === "full7") return 7 * 24 * 60 * 60 * 1000;
