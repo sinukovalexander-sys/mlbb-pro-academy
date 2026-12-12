@@ -48,3 +48,15 @@
 - Mistake or insight: Hand-authoring 130+ HeroDef blocks does not scale; p3hndrx hero-meta + winrate already have counters/synergies/portraits � generate JSON, keep 45 handcrafted as overrides.
 - Rule change: Roster lives in `data/heroes.json`; `npm run generate-heroes` + `npm run fetch-assets`; draft panel still `key={selectedHero.id}`.
 - Do next time: Export overrides first, generate from meta, merge, then fetch icons from zip>portrait>winrate CDN.
+
+## 2026-03-12 � Feedback types vs Redis store on client
+- Context: ������� (client) ������������� FeedbackRecord �� store � Redis/fs.
+- Mistake or insight: ���� ��� client UI ������ ���� � types.ts; route segment `runtime = "nodejs"` ������ Next 16 cacheComponents.
+- Rule change: feedback/types.ts ��������; API routes ��� export runtime; prebuild sync-tutorial ����������.
+- Do next time: ����� shared DTO ��� admin UI � ����� types-only ����.
+
+## 2026-12-12 — Top-10 comps need explicit role slots
+- Context: На /synergies «Снежный ком» и «Протект» показывали 2–3 роума (Chou/Estes/Khufra брали roles[0] из БД).
+- Mistake or insight: Primary role героя ≠ роль в конкретном 5v5; без слотов flex-герои всегда уезжают в roam.
+- Rule change: TopComp/ProComp хранят CompSlot{heroId,role}; assertUniqueFiveRoles при загрузке и рендере; UI порядок Роум→Лес→Мид→Золото→Опыт; два Top-10 (про/Академия).
+- Do next time: Сразу писать составы слотами, не массивом id; скрипт validate-comps.mjs перед билдом.

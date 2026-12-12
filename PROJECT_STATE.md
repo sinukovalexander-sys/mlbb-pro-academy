@@ -1,5 +1,5 @@
 # Project State
-Updated: 2026-03-12
+Updated: 2026-12-12
 ## Goal
 Академия Дикого Гуся — тактический планшет Pro MLBB (RU) с лицензированием и админкой.
 ## Stack
@@ -10,6 +10,7 @@ Next.js 16 + React 19 + Tailwind 4 (`@tailwindcss/postcss`) + framer-motion; Ups
 - Always-visible 🏠 Домой (header + bottom nav), clears modals via `wild-goose-go-home`
 - Guest feedback «💡 Идеи и баги» → Upstash/JSON + admin tab «📩 Отзывы и идеи гостей»
 - AutoTutorialEngine + `prebuild` sync-tutorial + `.cursor/rules/auto-tutorial.mdc`
+- Synergies Top-10: два списка (про / Академия), явные CompSlot роли, валидация 1×роль, порядок Роум→Лес→Мид→Золото→Опыт
 ## Next
 - Claim Upstash DB (expires ~2026-12-15) or move to permanent Redis
 - Replace Telegram placeholder `t.me/wild_goose_sanya` with real handle

@@ -2,15 +2,24 @@
 
 import { useMemo, useState } from "react";
 import { HeroAvatar } from "@/components/GameImage";
-import { HEROES, PRO_COMPS, SYNERGIES, TOP_COMPS, getHero } from "@/data/heroes";
+import {
+  HEROES,
+  PRO_COMPS,
+  SYNERGIES,
+  TOP_COMPS_ACADEMY,
+  TOP_COMPS_PRO,
+  getHero,
+} from "@/data/heroes";
 import { ROLES } from "@/data/roles";
-import type { RoleId } from "@/data/types";
+import type { CompSlot, RoleId, TopComp } from "@/data/types";
+import { assertUniqueFiveRoles } from "@/lib/compValidation";
 import { cn } from "@/lib/utils";
 
 type Tab = "top10" | "trios" | "fives" | "comps";
+type TopBucket = "pro" | "academy";
 
 const ROLE_SHORT: Record<RoleId, string> = {
-  exp: "Эксп",
+  exp: "Опыт",
   jungle: "Лес",
   mid: "Мид",
   gold: "Золото",
@@ -40,7 +49,6 @@ function pickFeaturedCores(limit = 15) {
     roleCount[primary] = used + 1;
   }
 
-  // добиваем слот, если ролевой лимит отрезал слишком много
   for (const h of sorted) {
     if (picked.length >= limit) break;
     if (!picked.some((p) => p.id === h.id)) picked.push(h);
@@ -49,19 +57,59 @@ function pickFeaturedCores(limit = 15) {
   return picked;
 }
 
+function filterCompsByRole(list: TopComp[], role: RoleId | "all") {
+  if (role === "all") return list;
+  return list.filter((comp) => comp.slots.some((s) => s.role === role));
+}
+
+function CompHeroRow({ compId, slots }: { compId: string; slots: CompSlot[] }) {
+  // Hard guard at render — never show dual-roam / missing role
+  assertUniqueFiveRoles(slots, compId);
+
+  return (
+    <div className="flex flex-wrap gap-2.5">
+      {slots.map((slot) => {
+        const hero = getHero(slot.heroId);
+        if (!hero) {
+          return (
+            <span key={`${compId}-${slot.heroId}`} className="text-xs text-amber-200">
+              {slot.heroId}
+            </span>
+          );
+        }
+        return (
+          <div
+            key={`${compId}-${slot.role}-${slot.heroId}`}
+            className="flex min-w-[3.75rem] flex-col items-center gap-1"
+          >
+            <HeroAvatar
+              id={hero.id}
+              name={hero.name}
+              size={44}
+              role={slot.role}
+            />
+            <span className="max-w-[4.25rem] truncate text-center text-[10px] font-semibold text-slate-200">
+              {hero.name}
+            </span>
+            <span className="text-[9px] font-bold uppercase tracking-wide text-slate-500">
+              {ROLE_SHORT[slot.role]}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function SynergiesPage() {
   const [tab, setTab] = useState<Tab>("top10");
+  const [topBucket, setTopBucket] = useState<TopBucket>("pro");
   const [role, setRole] = useState<RoleId | "all">("all");
 
   const topComps = useMemo(() => {
-    if (role === "all") return TOP_COMPS;
-    return TOP_COMPS.filter((comp) =>
-      comp.heroes.some((id) => {
-        const h = getHero(id);
-        return h?.roles.includes(role);
-      }),
-    );
-  }, [role]);
+    const base = topBucket === "pro" ? TOP_COMPS_PRO : TOP_COMPS_ACADEMY;
+    return filterCompsByRole(base, role);
+  }, [role, topBucket]);
 
   const trios = SYNERGIES.filter((s) => s.heroes.length === 3);
   const pairsOrMore = SYNERGIES.filter((s) => s.heroes.length >= 2);
@@ -85,8 +133,8 @@ export default function SynergiesPage() {
         </p>
         <h1 className="section-title mt-1">Связки</h1>
         <p className="mt-1 text-sm text-slate-400">
-          Top-10 лучших связок патча (составы 5v5), трио-комбо и полный состав под
-          твой пик.
+          Два Top-10 составов 5v5 (турнирные и Академия), трио-комбо и полный состав
+          под твой пик. В каждом компе — ровно одна роль на героя.
         </p>
       </header>
 
@@ -124,6 +172,51 @@ export default function SynergiesPage() {
 
       {tab === "top10" ? (
         <section className="space-y-3">
+          <div
+            className="grid gap-2 sm:grid-cols-2"
+            role="tablist"
+            aria-label="Источник Top-10"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={topBucket === "pro"}
+              onClick={() => setTopBucket("pro")}
+              className={cn(
+                "tap-target min-h-12 rounded-xl border px-3 py-2 text-left",
+                topBucket === "pro"
+                  ? "border-amber-400/40 bg-amber-400/10 text-amber-50"
+                  : "border-white/10 bg-white/5 text-slate-400",
+              )}
+            >
+              <span className="block text-sm font-bold">
+                🏆 Топ-10 турнирных связок (про)
+              </span>
+              <span className="mt-0.5 block text-[11px] opacity-80">
+                MPL / M-Series стиль · 1 роль на героя
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={topBucket === "academy"}
+              onClick={() => setTopBucket("academy")}
+              className={cn(
+                "tap-target min-h-12 rounded-xl border px-3 py-2 text-left",
+                topBucket === "academy"
+                  ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-50"
+                  : "border-white/10 bg-white/5 text-slate-400",
+              )}
+            >
+              <span className="block text-sm font-bold">
+                🎓 Топ-10 связок Академии
+              </span>
+              <span className="mt-0.5 block text-[11px] opacity-80">
+                На каждую позицию · учебные составы
+              </span>
+            </button>
+          </div>
+
           <div className="flex flex-wrap gap-2">
             <FilterChip
               active={role === "all"}
@@ -140,7 +233,8 @@ export default function SynergiesPage() {
             ))}
           </div>
           <p className="text-xs text-slate-500">
-            Фильтр: компы, где есть герой выбранной роли.
+            Порядок на карточке: Роум → Лес → Мид → Золото → Опыт. Фильтр — компы с
+            этой ролью.
           </p>
           <ol className="space-y-3">
             {topComps.map((comp, i) => (
@@ -155,38 +249,18 @@ export default function SynergiesPage() {
                   <span className="rounded-md border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200">
                     {comp.strength}
                   </span>
+                  <span
+                    className={cn(
+                      "rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider",
+                      comp.source === "pro"
+                        ? "border-amber-400/20 bg-amber-400/5 text-amber-200/80"
+                        : "border-cyan-400/20 bg-cyan-400/5 text-cyan-200/80",
+                    )}
+                  >
+                    {comp.source === "pro" ? "про" : "академия"}
+                  </span>
                 </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {comp.heroes.map((id) => {
-                    const hero = getHero(id);
-                    if (!hero) {
-                      return (
-                        <span key={id} className="text-xs text-amber-200">
-                          {id}
-                        </span>
-                      );
-                    }
-                    return (
-                      <div
-                        key={`${comp.id}-${id}`}
-                        className="flex min-w-[3.75rem] flex-col items-center gap-1"
-                      >
-                        <HeroAvatar
-                          id={hero.id}
-                          name={hero.name}
-                          size={44}
-                          role={hero.roles[0]}
-                        />
-                        <span className="max-w-[4.25rem] truncate text-center text-[10px] font-semibold text-slate-200">
-                          {hero.name}
-                        </span>
-                        <span className="text-[9px] font-bold uppercase tracking-wide text-slate-500">
-                          {ROLE_SHORT[hero.roles[0]]}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+                <CompHeroRow compId={comp.id} slots={comp.slots} />
                 <p className="border-t border-white/10 pt-2 text-sm leading-snug text-slate-200">
                   {comp.comment}
                 </p>
@@ -300,60 +374,36 @@ export default function SynergiesPage() {
 
       {tab === "comps" ? (
         <section className="grid gap-3 md:grid-cols-2">
-          {PRO_COMPS.map((c) => (
-            <article key={c.id} className="glass-card space-y-3 p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-semibold text-white">{c.name}</h3>
-                <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  {c.strategy === "teamfight"
-                    ? "тимфайт"
-                    : c.strategy === "snowball"
-                      ? "снежный ком"
-                      : "протект"}
-                </span>
-                <span className="text-[10px] font-semibold text-slate-500">
-                  5 героев
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {c.lineup.map((name) => {
-                  const hero = getHero(name);
-                  return hero ? (
-                    <div
-                      key={`${c.id}-${name}`}
-                      className="flex min-w-[4.5rem] flex-col items-center gap-1"
-                    >
-                      <HeroAvatar
-                        id={hero.id}
-                        name={hero.name}
-                        size={40}
-                        role={hero.roles[0]}
-                      />
-                      <span className="max-w-[4.5rem] truncate text-center text-[10px] font-semibold text-slate-200">
-                        {hero.name}
-                      </span>
-                    </div>
-                  ) : (
-                    <span
-                      key={`${c.id}-${name}`}
-                      className="text-xs text-amber-200"
-                    >
-                      {name}
-                    </span>
-                  );
-                })}
-              </div>
-              <p className="text-sm text-slate-300">
-                <b className="text-slate-100">Ранняя:</b> {c.early}
-              </p>
-              <p className="text-sm text-slate-300">
-                <b className="text-slate-100">Мид:</b> {c.mid}
-              </p>
-              <p className="text-sm text-slate-300">
-                <b className="text-slate-100">Лейт:</b> {c.late}
-              </p>
-            </article>
-          ))}
+          {PRO_COMPS.map((c) => {
+            assertUniqueFiveRoles(c.slots, c.id);
+            return (
+              <article key={c.id} className="glass-card space-y-3 p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-semibold text-white">{c.name}</h3>
+                  <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {c.strategy === "teamfight"
+                      ? "тимфайт"
+                      : c.strategy === "snowball"
+                        ? "снежный ком"
+                        : "протект"}
+                  </span>
+                  <span className="text-[10px] font-semibold text-slate-500">
+                    5 героев · 5 ролей
+                  </span>
+                </div>
+                <CompHeroRow compId={c.id} slots={c.slots} />
+                <p className="text-sm text-slate-300">
+                  <b className="text-slate-100">Ранняя:</b> {c.early}
+                </p>
+                <p className="text-sm text-slate-300">
+                  <b className="text-slate-100">Мид:</b> {c.mid}
+                </p>
+                <p className="text-sm text-slate-300">
+                  <b className="text-slate-100">Лейт:</b> {c.late}
+                </p>
+              </article>
+            );
+          })}
         </section>
       ) : null}
     </main>

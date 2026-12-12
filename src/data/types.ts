@@ -169,26 +169,37 @@ export interface Synergy {
   timing: string;
 }
 
+/** Слот в 5v5: герой + роль в этом составе (не primary из БД) */
+export interface CompSlot {
+  heroId: string;
+  role: RoleId;
+}
+
+export type CompSource = "pro" | "academy";
+
 export interface ProComp {
   id: string;
   name: string;
   strategy: "teamfight" | "snowball" | "protect";
-  lineup: string[];
+  /** Ровно 5 слотов: roam/jungle/mid/gold/exp без дублей */
+  slots: CompSlot[];
   early: string;
   mid: string;
   late: string;
 }
 
-/** Top-10 полных 5v5 связок патча (не одиночные герои) */
+/** Полная 5v5 связка патча с явной ролью на каждого героя */
 export interface TopComp {
   id: string;
   name: string;
-  /** 5 hero id из HEROES / public/images/heroes */
-  heroes: [string, string, string, string, string];
+  /** Ровно 5 слотов — по одному на роль; порядок отображения: роум→лес→мид→золото→опыт */
+  slots: CompSlot[];
   strength: "S+" | "S" | "A";
   /** Одна строка: для чего комп силён */
   comment: string;
   tags?: string[];
+  /** Турнирные (про) или Академия */
+  source: CompSource;
 }
 
 export interface TierEntry {

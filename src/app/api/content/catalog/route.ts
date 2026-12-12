@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
-import { HEROES, PRO_COMPS, SYNERGIES, TOP_COMPS } from "@/data/heroes";
+import {
+  HEROES,
+  PRO_COMPS,
+  SYNERGIES,
+  TOP_COMPS,
+  TOP_COMPS_ACADEMY,
+  TOP_COMPS_PRO,
+} from "@/data/heroes";
 import { ITEMS } from "@/data/items";
 import { getServerAccess } from "@/lib/license/session";
 
@@ -18,6 +25,8 @@ export async function GET() {
     items: ITEMS,
     synergies: SYNERGIES,
     topComps: TOP_COMPS,
+    topCompsPro: TOP_COMPS_PRO,
+    topCompsAcademy: TOP_COMPS_ACADEMY,
     proComps: PRO_COMPS,
   });
 }

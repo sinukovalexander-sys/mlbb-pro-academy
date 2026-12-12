@@ -140,7 +140,24 @@ export default function DraftPage() {
                       : "протект"}
                 </span>
               </div>
-              <p className="text-sm text-amber-200/90">{c.lineup.join(" · ")}</p>
+              <p className="text-sm text-amber-200/90">
+                {c.slots
+                  .map((s) => {
+                    const h = HEROES.find((x) => x.id === s.heroId);
+                    const role =
+                      s.role === "roam"
+                        ? "Роум"
+                        : s.role === "jungle"
+                          ? "Лес"
+                          : s.role === "mid"
+                            ? "Мид"
+                            : s.role === "gold"
+                              ? "Золото"
+                              : "Опыт";
+                    return `${h?.name ?? s.heroId} (${role})`;
+                  })
+                  .join(" · ")}
+              </p>
               <p className="text-sm text-slate-300">
                 <b className="text-slate-100">Ранняя:</b> {c.early}
               </p>
