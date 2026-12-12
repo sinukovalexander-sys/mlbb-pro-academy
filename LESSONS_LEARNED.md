@@ -21,6 +21,12 @@
 ## 2026-12-12 — Licensing gate is server cookies, not DevTools blocks
 - Context: Полный licensing + admin + anti-copy для Академии Дикого Гуся.
 - Mistake or insight: Client anti-devtools — только UX; реальный доступ = httpOnly cookies + Upstash + heartbeat. Next 16: proxy.ts вместо middleware; dynamic = force-dynamic ломает cacheComponents.
-- Rule change: Секреты только в server-only modules; PLAN_LABELS/Telegram public отдельно. Prod build через `next build --webpack` для obfuscator.
+- Rule change: Секреты только в server-only modules; PLAN_LABELS/Telegram public отдельно. Не форсить webpack ради obfuscator.
 - Do next time: Сразу поднимать Upstash (или claim agent DB), иначе на Vercel memory fallback теряет ключи.
+
+## 2026-12-12 — webpack-obfuscator emptied Tailwind utilities
+- Context: После licensing deploy прод выглядел как чёрная страница с белым текстом; CSS 200 OK, но без `.flex`/`.p-6`.
+- Mistake or insight: `next build --webpack` + только `@tailwindcss/turbopack` → `@layer utilities{tailwind utilities}` пустой. Обфускатор не нужен для paywall.
+- Rule change: Tailwind через `@tailwindcss/postcss` + `postcss.config.mjs`; `productionBrowserSourceMaps: false` + server cookies; без webpack-obfuscator.
+- Do next time: После смены bundler сразу проверить, что prod CSS содержит utility-классы (не только theme/base).
 

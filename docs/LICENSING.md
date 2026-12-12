@@ -11,7 +11,7 @@
 - `user-select: none`, block context menu, Ctrl+C/S/U, F12 / Ctrl+Shift+I
 - DevTools size heuristic → copyright overlay
 - `productionBrowserSourceMaps: false`
-- Production webpack string-array obfuscation (`next build --webpack`)
+- No client webpack obfuscation (breaks Tailwind utilities on webpack builds / risks hydration)
 
 Anyone determined can bypass client guards. Do not claim DRM-level protection.
 

@@ -3,13 +3,14 @@ Updated: 2026-12-12
 ## Goal
 Академия Дикого Гуся — тактический планшет Pro MLBB (RU) с лицензированием и админкой.
 ## Stack
-Next.js 16 + React 19 + Tailwind 4 + framer-motion; Upstash Redis; Vercel prod; webpack obfuscation
+Next.js 16 + React 19 + Tailwind 4 (`@tailwindcss/postcss`) + framer-motion; Upstash Redis; Vercel prod
 ## Done
 - Cinematic splash + branding «АКАДЕМИЯ ДИКОГО ГУСЯ»
 - Full licensing: master admin cookie, one-time keys, trial clean-time heartbeat, 1-device bind
 - Admin panel `/admin` (create/copy/revoke links)
 - Paywall + device-block overlays; anti-copy UX (best-effort)
 - Authenticated `/api/content/catalog`; proxy gate; `.env.example` + docs/LICENSING.md
+- Hotfix: restored Tailwind utilities after webpack-obfuscator deploy broke CSS
 ## Next
 - Claim Upstash DB (expires ~2026-12-15) or move to permanent Redis
 - Replace Telegram placeholder `t.me/wild_goose_sanya` with real handle
