@@ -7,7 +7,47 @@ import { ROLES } from "@/data/roles";
 import type { RoleId } from "@/data/types";
 import { cn } from "@/lib/utils";
 
-type Tab = "top10" | "trios" | "fours" | "comps";
+type Tab = "top10" | "trios" | "fives" | "comps";
+
+const ROLE_SHORT: Record<RoleId, string> = {
+  exp: "Эксп",
+  jungle: "Лес",
+  mid: "Мид",
+  gold: "Золото",
+  roam: "Роум",
+};
+
+/** Разнообразный набор ядер: приоритет тира + покрытие ролей */
+function pickFeaturedCores(limit = 15) {
+  const rank = (t: string) =>
+    t === "S+" ? 0 : t === "S" ? 1 : t === "A" ? 2 : 3;
+  const sorted = [...HEROES]
+    .filter((h) => h.synergies.length >= 4)
+    .sort(
+      (a, b) =>
+        rank(a.tier) - rank(b.tier) || a.name.localeCompare(b.name, "ru"),
+    );
+
+  const picked: typeof HEROES = [];
+  const roleCount: Partial<Record<RoleId, number>> = {};
+
+  for (const h of sorted) {
+    if (picked.length >= limit) break;
+    const primary = h.roles[0];
+    const used = roleCount[primary] ?? 0;
+    if (used >= 3 && picked.length < limit - 2) continue;
+    picked.push(h);
+    roleCount[primary] = used + 1;
+  }
+
+  // добиваем слот, если ролевой лимит отрезал слишком много
+  for (const h of sorted) {
+    if (picked.length >= limit) break;
+    if (!picked.some((p) => p.id === h.id)) picked.push(h);
+  }
+
+  return picked;
+}
 
 export default function SynergiesPage() {
   const [tab, setTab] = useState<Tab>("top10");
@@ -26,28 +66,27 @@ export default function SynergiesPage() {
 
   const trios = SYNERGIES.filter((s) => s.heroes.length === 3);
   const pairsOrMore = SYNERGIES.filter((s) => s.heroes.length >= 2);
-  const fours = useMemo(() => {
-    // 4 teammates from hero synergies (hero + up to 3 links) + heal front from data
-    const fromHeroes = HEROES.filter((h) => h.synergies.length >= 3)
-      .slice(0, 12)
-      .map((h) => ({
-        id: `four-${h.id}`,
+
+  const fives = useMemo(
+    () =>
+      pickFeaturedCores(15).map((h) => ({
+        id: `five-${h.id}`,
         core: h,
-        mates: h.synergies.slice(0, 3),
+        mates: h.synergies.slice(0, 4),
         note: h.coachTip,
-      }));
-    return fromHeroes;
-  }, []);
+      })),
+    [],
+  );
 
   return (
-    <main className="page-shell space-y-5" data-tutorial="synergies-page">
+    <main className="page-shell space-y-5 pb-28" data-tutorial="synergies-page">
       <header>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
           Командная игра
         </p>
         <h1 className="section-title mt-1">Связки</h1>
         <p className="mt-1 text-sm text-slate-400">
-          Top-10 героев патча, трио-комбо и четвёрки тиммейтов под твой пик.
+          Top-10 героев патча, трио-комбо и полный состав 5 героев под твой пик.
         </p>
       </header>
 
@@ -56,7 +95,7 @@ export default function SynergiesPage() {
           [
             ["top10", "Top-10"],
             ["trios", "Трио"],
-            ["fours", "4 тиммейта"],
+            ["fives", "5 героев"],
             ["comps", "Про-компы"],
           ] as const
         ).map(([id, label]) => (
@@ -149,13 +188,13 @@ export default function SynergiesPage() {
         </section>
       ) : null}
 
-      {tab === "fours" ? (
+      {tab === "fives" ? (
         <section className="space-y-3">
           <p className="text-sm text-slate-400">
-            Ядро + 3 лучших тиммейта из базы связок героя.
+            Ядро + 4 лучших тиммейта = полный состав 5v5.
           </p>
           <div className="grid gap-3 md:grid-cols-2">
-            {fours.map((row) => (
+            {fives.map((row) => (
               <article key={row.id} className="glass-card space-y-3 p-4">
                 <div className="flex items-center gap-3">
                   <HeroAvatar
@@ -169,23 +208,47 @@ export default function SynergiesPage() {
                     <p className="font-display text-base font-bold text-white">
                       {row.core.name}
                     </p>
-                    <p className="text-xs text-slate-400">+ 3 тиммейта</p>
+                    <p className="text-xs text-slate-400">
+                      + 4 тиммейта · состав 5
+                      {row.core.roles[0] ? (
+                        <span className="text-slate-500">
+                          {" "}
+                          · {ROLE_SHORT[row.core.roles[0]]}
+                        </span>
+                      ) : null}
+                    </p>
                   </div>
                 </div>
-                <ul className="space-y-2">
-                  {row.mates.map((m) => (
-                    <li key={m.id} className="flex gap-2">
-                      <HeroAvatar id={m.id} name={m.name} size={36} />
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-100">
-                          {m.name}
-                        </p>
-                        <p className="text-xs text-slate-400">{m.note}</p>
-                      </div>
-                    </li>
-                  ))}
+                <ul className="space-y-2.5">
+                  {row.mates.map((m) => {
+                    const mate = getHero(m.id);
+                    const mateRole = mate?.roles[0];
+                    return (
+                      <li key={m.id} className="flex gap-2">
+                        <HeroAvatar
+                          id={m.id}
+                          name={m.name}
+                          size={36}
+                          role={mateRole}
+                        />
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-slate-100">
+                            {m.name}
+                            {mateRole ? (
+                              <span className="ml-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                                {ROLE_SHORT[mateRole]}
+                              </span>
+                            ) : null}
+                          </p>
+                          <p className="text-xs leading-snug text-slate-400">
+                            {m.note}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
-                <p className="border-t border-white/10 pt-2 text-xs text-amber-100/90">
+                <p className="border-t border-white/10 pt-2 text-xs leading-relaxed text-amber-100/90">
                   {row.note}
                 </p>
               </article>
@@ -197,7 +260,7 @@ export default function SynergiesPage() {
       {tab === "comps" ? (
         <section className="grid gap-3 md:grid-cols-2">
           {PRO_COMPS.map((c) => (
-            <article key={c.id} className="glass-card space-y-2 p-4">
+            <article key={c.id} className="glass-card space-y-3 p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-semibold text-white">{c.name}</h3>
                 <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -207,15 +270,46 @@ export default function SynergiesPage() {
                       ? "снежный ком"
                       : "протект"}
                 </span>
+                <span className="text-[10px] font-semibold text-slate-500">
+                  5 героев
+                </span>
               </div>
-              <p className="text-sm text-amber-200/90">
-                {c.lineup.join(" · ")}
-              </p>
+              <div className="flex flex-wrap gap-2">
+                {c.lineup.map((name) => {
+                  const hero = getHero(name);
+                  return hero ? (
+                    <div
+                      key={`${c.id}-${name}`}
+                      className="flex min-w-[4.5rem] flex-col items-center gap-1"
+                    >
+                      <HeroAvatar
+                        id={hero.id}
+                        name={hero.name}
+                        size={40}
+                        role={hero.roles[0]}
+                      />
+                      <span className="max-w-[4.5rem] truncate text-center text-[10px] font-semibold text-slate-200">
+                        {hero.name}
+                      </span>
+                    </div>
+                  ) : (
+                    <span
+                      key={`${c.id}-${name}`}
+                      className="text-xs text-amber-200"
+                    >
+                      {name}
+                    </span>
+                  );
+                })}
+              </div>
               <p className="text-sm text-slate-300">
                 <b className="text-slate-100">Ранняя:</b> {c.early}
               </p>
               <p className="text-sm text-slate-300">
                 <b className="text-slate-100">Мид:</b> {c.mid}
+              </p>
+              <p className="text-sm text-slate-300">
+                <b className="text-slate-100">Лейт:</b> {c.late}
               </p>
             </article>
           ))}

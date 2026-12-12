@@ -5,6 +5,7 @@ Updated: 2026-12-12
 ## Stack
 Next.js 16 + React 19 + Tailwind 4 (`@tailwindcss/postcss`) + framer-motion; Upstash Redis; Vercel prod
 ## Done
+- Synergies «5 героев»: ядро + 4 тиммейта = полный 5v5 (прод)
 - Cinematic splash + branding «АКАДЕМИЯ ДИКОГО ГУСЯ»
 - Full licensing: master admin cookie, one-time keys, trial clean-time heartbeat, 1-device bind
 - Group Telegram invites (`?invite=GROUP_…`): name gate, 120 мин/участник, anti-forward, live admin

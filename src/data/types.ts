@@ -146,7 +146,7 @@ export interface HeroDef {
   hardCounters: HeroLink[];
   /** Кто контрит этого героя (банить / бояться) */
   weakTo: HeroLink[];
-  /** Лучшие связки (обычно 4 тиммейта) */
+  /** Лучшие связки: 4 тиммейта → полный состав 5 (ядро + 4) */
   synergies: HeroLink[];
   /** Пауэр-спайки и тайминги */
   powerSpikes: string[];
