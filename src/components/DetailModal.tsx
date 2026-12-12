@@ -40,12 +40,15 @@ function ModalShell({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const onHome = () => onClose();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
+    window.addEventListener("wild-goose-go-home", onHome);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("wild-goose-go-home", onHome);
     };
   }, [open, onClose]);
 

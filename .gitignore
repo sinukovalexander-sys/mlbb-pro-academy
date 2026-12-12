@@ -46,3 +46,4 @@ next-env.d.ts
 
 # local license store (fallback when Upstash is absent)
 /data/license-store.json
+/data/feedback-store.json

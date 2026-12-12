@@ -13,11 +13,18 @@ import type {
   PublicInviteView,
   PublicLicenseView,
 } from "@/lib/license/types";
+import type { FeedbackRecord } from "@/lib/feedback/types";
+import { cn } from "@/lib/utils";
+
+type AdminTab = "links" | "feedback";
 
 export default function AdminPage() {
+  const [tab, setTab] = useState<AdminTab>("links");
   const [keys, setKeys] = useState<PublicLicenseView[]>([]);
   const [invites, setInvites] = useState<PublicInviteView[]>([]);
   const [participants, setParticipants] = useState<LiveParticipantView[]>([]);
+  const [feedback, setFeedback] = useState<FeedbackRecord[]>([]);
+  const [feedbackUnread, setFeedbackUnread] = useState(0);
   const [backend, setBackend] = useState<string>("");
   const [mode, setMode] = useState<CreateLinkMode>("group");
   const [friendName, setFriendName] = useState("");
@@ -47,11 +54,27 @@ export default function AdminPage() {
     }
   }, []);
 
+  const loadFeedback = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/feedback", { credentials: "include" });
+      if (!res.ok) return;
+      const data = await res.json();
+      setFeedback(data.items || []);
+      setFeedbackUnread(data.unread || 0);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   useEffect(() => {
     void load();
-    const t = setInterval(() => void load(), 10000);
+    void loadFeedback();
+    const t = setInterval(() => {
+      void load();
+      void loadFeedback();
+    }, 10000);
     return () => clearInterval(t);
-  }, [load]);
+  }, [load, loadFeedback]);
 
   const create = async () => {
     setBusy(true);
@@ -141,6 +164,27 @@ export default function AdminPage() {
     setTimeout(() => setCopied(null), 2000);
   };
 
+  const markRead = async (id: string) => {
+    await fetch("/api/admin/feedback", {
+      method: "PATCH",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, read: true }),
+    });
+    await loadFeedback();
+  };
+
+  const removeFeedback = async (id: string) => {
+    if (!confirm("Удалить отзыв?")) return;
+    await fetch("/api/admin/feedback", {
+      method: "DELETE",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    await loadFeedback();
+  };
+
   const isGroup = mode === "group";
 
   return (
@@ -171,7 +215,10 @@ export default function AdminPage() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => void load()}
+            onClick={() => {
+              void load();
+              void loadFeedback();
+            }}
             className="min-h-11 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 text-sm text-cyan-100"
           >
             Обновить
@@ -179,10 +226,48 @@ export default function AdminPage() {
           <Link
             href="/"
             className="min-h-11 rounded-lg border border-white/15 bg-white/5 px-3 text-sm text-slate-200"
+            data-help="Вернуться на базу Академии"
           >
-            ← На базу
+            🏠 Домой
           </Link>
         </div>
+      </div>
+
+      <div className="phone-tabs-scroll flex flex-wrap gap-2" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "links"}
+          onClick={() => setTab("links")}
+          className={cn(
+            "min-h-11 rounded-xl border px-4 text-sm font-bold",
+            tab === "links"
+              ? "border-amber-400/50 bg-amber-400/20 text-amber-50"
+              : "border-white/10 bg-white/5 text-slate-400",
+          )}
+        >
+          🔗 Ссылки и live
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "feedback"}
+          onClick={() => setTab("feedback")}
+          className={cn(
+            "min-h-11 rounded-xl border px-4 text-sm font-bold",
+            tab === "feedback"
+              ? "border-cyan-400/50 bg-cyan-400/20 text-cyan-50"
+              : "border-white/10 bg-white/5 text-slate-400",
+          )}
+          data-help="Отзывы и идеи гостей"
+        >
+          📩 Отзывы и идеи гостей
+          {feedbackUnread > 0 ? (
+            <span className="ml-2 inline-flex min-h-6 min-w-6 items-center justify-center rounded-full bg-rose-500 px-1.5 text-[11px] text-white">
+              {feedbackUnread}
+            </span>
+          ) : null}
+        </button>
       </div>
 
       {error ? (
@@ -191,265 +276,343 @@ export default function AdminPage() {
         </p>
       ) : null}
 
-      <section className="glass-card space-y-4 p-5">
-        <h2 className="font-semibold text-white">Создать ссылку</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block text-xs text-slate-400 sm:col-span-2">
-            Тариф
-            <select
-              value={mode}
-              onChange={(e) => setMode(e.target.value as CreateLinkMode)}
-              className="mt-1 min-h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-sm text-white"
-            >
-              {CREATE_LINK_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block text-xs text-slate-400">
-            {isGroup ? "Название группы / Кампании" : "Имя друга"}
-            <input
-              value={friendName}
-              onChange={(e) => setFriendName(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-sm text-white"
-              placeholder={isGroup ? "Основная группа TG" : "Саша"}
-            />
-          </label>
-          {isGroup ? (
-            <label className="block text-xs text-slate-400">
-              Лимит активаций (пусто = без лимита)
-              <input
-                value={limit}
-                onChange={(e) => setLimit(e.target.value.replace(/\D/g, ""))}
-                className="mt-1 min-h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-sm text-white"
-                placeholder="50"
-                inputMode="numeric"
-              />
-            </label>
-          ) : (
-            <label className="block text-xs text-slate-400">
-              Комментарий
-              <input
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                className="mt-1 min-h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-sm text-white"
-                placeholder="проба на выходные"
-              />
-            </label>
-          )}
-        </div>
-        {isGroup ? (
-          <p className="text-xs text-slate-500">
-            Ссылка вида{" "}
-            <span className="font-mono text-cyan-300/80">
-              …/?invite=GROUP_…
-            </span>{" "}
-            — каждый участник получает свои 120 мин на одном устройстве.
-          </p>
-        ) : null}
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => void create()}
-          className="min-h-12 w-full rounded-xl border border-amber-400/50 bg-amber-400/20 text-sm font-bold text-amber-100 disabled:opacity-50"
-        >
-          {busy ? "Создаю…" : "Создать и скопировать ссылку"}
-        </button>
-      </section>
-
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {tab === "feedback" ? (
+        <section className="space-y-3">
           <h2 className="font-semibold text-white">
-            Live участники ({participants.length})
+            📩 Отзывы и идеи гостей ({feedback.length})
+            {feedbackUnread > 0 ? (
+              <span className="ml-2 text-sm font-normal text-rose-300">
+                · новых: {feedbackUnread}
+              </span>
+            ) : null}
           </h2>
-          <p className="text-[11px] text-slate-500">
-            авто-обновление каждые 10 с · 🟢 heartbeat &lt; 30 с
-          </p>
-        </div>
-        {participants.length === 0 ? (
-          <p className="text-sm text-slate-500">Пока никого нет.</p>
-        ) : (
-          <ul className="space-y-2">
-            {participants.map((p) => (
-              <li
-                key={p.code}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white">
-                      {p.online ? "🟢" : "⚪"}{" "}
-                      {p.deviceType === "phone"
-                        ? "📱"
-                        : p.deviceType === "pc"
-                          ? "🖥️"
-                          : "❔"}{" "}
-                      {p.displayName}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      источник: {p.source}
-                      {p.plan !== "trial" ? (
-                        <span className="text-emerald-300/90">
-                          {" "}
-                          · {PLAN_LABELS[p.plan as LicensePlan]}
-                        </span>
+          {feedback.length === 0 ? (
+            <p className="text-sm text-slate-500">
+              Пока пусто. Гости пишут через «💡 Идеи и баги» в шапке.
+            </p>
+          ) : (
+            <ul className="space-y-3">
+              {feedback.map((f) => (
+                <li
+                  key={f.id}
+                  className={cn(
+                    "rounded-xl border p-4",
+                    f.read
+                      ? "border-white/10 bg-white/[0.03]"
+                      : "border-cyan-400/35 bg-cyan-400/10",
+                  )}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0 space-y-1">
+                      <p className="text-sm font-semibold text-white">
+                        {f.topic === "bug" ? "🐞 Ошибка" : "🚀 Что добавить"}
+                        {!f.read ? (
+                          <span className="ml-2 text-[11px] font-bold uppercase tracking-wide text-cyan-200">
+                            NEW
+                          </span>
+                        ) : null}
+                      </p>
+                      <p className="text-xs text-slate-400">
+                        {new Date(f.createdAt).toLocaleString("ru-RU")} ·{" "}
+                        {f.device === "phone" ? "📱 телефон" : "💻 ПК"}
+                        {f.name ? ` · ${f.name}` : " · аноним"}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        раздел: {f.page}
+                        {f.section ? ` / ${f.section}` : ""}
+                        {f.heroContext ? ` · герой: ${f.heroContext}` : ""}
+                      </p>
+                      <p className="mt-2 whitespace-pre-wrap text-sm text-slate-100">
+                        {f.message}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {!f.read ? (
+                        <button
+                          type="button"
+                          onClick={() => void markRead(f.id)}
+                          className="min-h-11 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 text-xs font-semibold text-emerald-100"
+                        >
+                          Mark read
+                        </button>
                       ) : null}
-                    </p>
-                    <p className="mt-1 font-mono text-[10px] text-slate-600">
-                      {p.code}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-300">
-                      использовано {p.minutesUsed} мин ·{" "}
-                      {p.blocked ? (
-                        <span className="text-rose-300">Заблокирован</span>
-                      ) : p.expired ? (
-                        <span className="text-rose-300">⛔ Истекло</span>
-                      ) : p.minutesLeft != null ? (
-                        <span className="text-amber-200">
-                          осталось {p.minutesLeft} мин
-                        </span>
-                      ) : (
-                        <span className="text-emerald-200">полный доступ</span>
-                      )}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {!p.blocked && p.plan === "trial" ? (
                       <button
                         type="button"
-                        onClick={() => void upgrade7(p.code)}
-                        className="min-h-11 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 text-xs font-semibold text-emerald-100"
-                      >
-                        +7 дней
-                      </button>
-                    ) : null}
-                    {!p.blocked ? (
-                      <button
-                        type="button"
-                        onClick={() => void revoke(p.code)}
+                        onClick={() => void removeFeedback(f.id)}
                         className="min-h-11 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 text-xs font-semibold text-rose-200"
                       >
-                        Заблокировать
+                        Delete
                       </button>
-                    ) : null}
+                    </div>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : (
+        <>
+          <section className="glass-card space-y-4 p-5">
+            <h2 className="font-semibold text-white">Создать ссылку</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block text-xs text-slate-400 sm:col-span-2">
+                Тариф
+                <select
+                  value={mode}
+                  onChange={(e) => setMode(e.target.value as CreateLinkMode)}
+                  className="mt-1 min-h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-sm text-white"
+                >
+                  {CREATE_LINK_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-xs text-slate-400">
+                {isGroup ? "Название группы / Кампании" : "Имя друга"}
+                <input
+                  value={friendName}
+                  onChange={(e) => setFriendName(e.target.value)}
+                  className="mt-1 min-h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-sm text-white"
+                  placeholder={isGroup ? "Основная группа TG" : "Саша"}
+                />
+              </label>
+              {isGroup ? (
+                <label className="block text-xs text-slate-400">
+                  Лимит активаций (пусто = без лимита)
+                  <input
+                    value={limit}
+                    onChange={(e) => setLimit(e.target.value.replace(/\D/g, ""))}
+                    className="mt-1 min-h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-sm text-white"
+                    placeholder="50"
+                    inputMode="numeric"
+                  />
+                </label>
+              ) : (
+                <label className="block text-xs text-slate-400">
+                  Комментарий
+                  <input
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    className="mt-1 min-h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3 text-sm text-white"
+                    placeholder="проба на выходные"
+                  />
+                </label>
+              )}
+            </div>
+            {isGroup ? (
+              <p className="text-xs text-slate-500">
+                Ссылка вида{" "}
+                <span className="font-mono text-cyan-300/80">
+                  …/?invite=GROUP_…
+                </span>{" "}
+                — каждый участник получает свои 120 мин на одном устройстве.
+              </p>
+            ) : null}
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void create()}
+              className="min-h-12 w-full rounded-xl border border-amber-400/50 bg-amber-400/20 text-sm font-bold text-amber-100 disabled:opacity-50"
+            >
+              {busy ? "Создаю…" : "Создать и скопировать ссылку"}
+            </button>
+          </section>
 
-      <section className="space-y-3">
-        <h2 className="font-semibold text-white">
-          Групповые инвайты ({invites.length})
-        </h2>
-        {invites.length === 0 ? (
-          <p className="text-sm text-slate-500">Пока нет групповых ссылок.</p>
-        ) : (
-          <ul className="space-y-3">
-            {invites.map((inv) => (
-              <li
-                key={inv.code}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-semibold text-white">{inv.name}</p>
-                    <p className="mt-1 font-mono text-xs text-cyan-200">
-                      {inv.code}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {inv.status === "open" ? "🟢 открыт" : "🔒 закрыт"} ·
-                      активаций {inv.activations}
-                      {inv.limit != null ? ` / ${inv.limit}` : " (без лимита)"}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => void copyLink(inv.link, inv.code)}
-                      className="min-h-11 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 text-xs font-semibold text-cyan-100"
-                    >
-                      {copied === inv.code ? "Скопировано ✓" : "Copy link"}
-                    </button>
-                    {inv.status === "open" ? (
-                      <button
-                        type="button"
-                        onClick={() => void closeInvite(inv.code)}
-                        className="min-h-11 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 text-xs font-semibold text-amber-100"
-                      >
-                        Остановить приём новых людей
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => void reopenInvite(inv.code)}
-                        className="min-h-11 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 text-xs font-semibold text-emerald-100"
-                      >
-                        Открыть снова
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-semibold text-white">
+                Live участники ({participants.length})
+              </h2>
+              <p className="text-[11px] text-slate-500">
+                авто-обновление каждые 10 с · 🟢 heartbeat &lt; 30 с
+              </p>
+            </div>
+            {participants.length === 0 ? (
+              <p className="text-sm text-slate-500">Пока никого нет.</p>
+            ) : (
+              <ul className="space-y-2">
+                {participants.map((p) => (
+                  <li
+                    key={p.code}
+                    className="rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-white">
+                          {p.online ? "🟢" : "⚪"}{" "}
+                          {p.deviceType === "phone"
+                            ? "📱"
+                            : p.deviceType === "pc"
+                              ? "🖥️"
+                              : "❔"}{" "}
+                          {p.displayName}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-400">
+                          источник: {p.source}
+                          {p.plan !== "trial" ? (
+                            <span className="text-emerald-300/90">
+                              {" "}
+                              · {PLAN_LABELS[p.plan as LicensePlan]}
+                            </span>
+                          ) : null}
+                        </p>
+                        <p className="mt-1 font-mono text-[10px] text-slate-600">
+                          {p.code}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-300">
+                          использовано {p.minutesUsed} мин ·{" "}
+                          {p.blocked ? (
+                            <span className="text-rose-300">Заблокирован</span>
+                          ) : p.expired ? (
+                            <span className="text-rose-300">⛔ Истекло</span>
+                          ) : p.minutesLeft != null ? (
+                            <span className="text-amber-200">
+                              осталось {p.minutesLeft} мин
+                            </span>
+                          ) : (
+                            <span className="text-emerald-200">полный доступ</span>
+                          )}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {!p.blocked && p.plan === "trial" ? (
+                          <button
+                            type="button"
+                            onClick={() => void upgrade7(p.code)}
+                            className="min-h-11 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 text-xs font-semibold text-emerald-100"
+                          >
+                            +7 дней
+                          </button>
+                        ) : null}
+                        {!p.blocked ? (
+                          <button
+                            type="button"
+                            onClick={() => void revoke(p.code)}
+                            className="min-h-11 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 text-xs font-semibold text-rose-200"
+                          >
+                            Заблокировать
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
-      <section className="space-y-3">
-        <h2 className="font-semibold text-white">
-          Одноразовые ключи ({keys.length})
-        </h2>
-        {keys.length === 0 ? (
-          <p className="text-sm text-slate-500">Пока пусто.</p>
-        ) : (
-          <ul className="space-y-3">
-            {keys.map((k) => (
-              <li
-                key={k.code}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <p className="font-mono text-sm text-cyan-200">{k.code}</p>
-                    <p className="mt-1 text-sm text-white">
-                      {k.friendName}
-                      {k.comment ? (
-                        <span className="text-slate-500"> — {k.comment}</span>
-                      ) : null}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {PLAN_LABELS[k.plan]} · {k.statusLabel}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => void copyLink(k.link, k.code)}
-                      className="min-h-11 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 text-xs font-semibold text-cyan-100"
-                    >
-                      {copied === k.code ? "Скопировано ✓" : "Copy link"}
-                    </button>
-                    {!k.blocked ? (
-                      <button
-                        type="button"
-                        onClick={() => void revoke(k.code)}
-                        className="min-h-11 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 text-xs font-semibold text-rose-200"
-                      >
-                        Revoke/Block
-                      </button>
-                    ) : null}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          <section className="space-y-3">
+            <h2 className="font-semibold text-white">
+              Групповые инвайты ({invites.length})
+            </h2>
+            {invites.length === 0 ? (
+              <p className="text-sm text-slate-500">Пока нет групповых ссылок.</p>
+            ) : (
+              <ul className="space-y-3">
+                {invites.map((inv) => (
+                  <li
+                    key={inv.code}
+                    className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <p className="text-sm font-semibold text-white">{inv.name}</p>
+                        <p className="mt-1 font-mono text-xs text-cyan-200">
+                          {inv.code}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-400">
+                          {inv.status === "open" ? "🟢 открыт" : "🔒 закрыт"} ·
+                          активаций {inv.activations}
+                          {inv.limit != null ? ` / ${inv.limit}` : " (без лимита)"}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void copyLink(inv.link, inv.code)}
+                          className="min-h-11 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 text-xs font-semibold text-cyan-100"
+                        >
+                          {copied === inv.code ? "Скопировано ✓" : "Copy link"}
+                        </button>
+                        {inv.status === "open" ? (
+                          <button
+                            type="button"
+                            onClick={() => void closeInvite(inv.code)}
+                            className="min-h-11 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 text-xs font-semibold text-amber-100"
+                          >
+                            Остановить приём новых людей
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => void reopenInvite(inv.code)}
+                            className="min-h-11 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 text-xs font-semibold text-emerald-100"
+                          >
+                            Открыть снова
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="font-semibold text-white">
+              Одноразовые ключи ({keys.length})
+            </h2>
+            {keys.length === 0 ? (
+              <p className="text-sm text-slate-500">Пока пусто.</p>
+            ) : (
+              <ul className="space-y-3">
+                {keys.map((k) => (
+                  <li
+                    key={k.code}
+                    className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <p className="font-mono text-sm text-cyan-200">{k.code}</p>
+                        <p className="mt-1 text-sm text-white">
+                          {k.friendName}
+                          {k.comment ? (
+                            <span className="text-slate-500"> — {k.comment}</span>
+                          ) : null}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-400">
+                          {PLAN_LABELS[k.plan]} · {k.statusLabel}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void copyLink(k.link, k.code)}
+                          className="min-h-11 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 text-xs font-semibold text-cyan-100"
+                        >
+                          {copied === k.code ? "Скопировано ✓" : "Copy link"}
+                        </button>
+                        {!k.blocked ? (
+                          <button
+                            type="button"
+                            onClick={() => void revoke(k.code)}
+                            className="min-h-11 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 text-xs font-semibold text-rose-200"
+                          >
+                            Revoke/Block
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </>
+      )}
     </main>
   );
 }

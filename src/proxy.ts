@@ -57,7 +57,8 @@ export function proxy(request: NextRequest) {
   if (
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/api/heartbeat") ||
-    pathname.startsWith("/api/session")
+    pathname.startsWith("/api/session") ||
+    pathname === "/api/feedback"
   ) {
     return NextResponse.next();
   }

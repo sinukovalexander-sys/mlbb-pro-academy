@@ -84,8 +84,10 @@ export default function DraftPage() {
                   type="button"
                   onClick={() => setSelected(h.id)}
                   onDoubleClick={() => setModalHero(h)}
+                  data-help={`Выбрать героя: ${h.name}`}
+                  data-hero-id={h.id}
                   className={cn(
-                    "carbon-slot flex flex-col items-center gap-1 rounded-xl border p-2 transition",
+                    "hero-tap-card carbon-slot flex min-h-11 flex-col items-center gap-1 rounded-xl border p-2 transition",
                     selected === h.id
                       ? "slot-selected border-amber-400/50 bg-amber-400/10"
                       : "border-white/10 bg-white/5 hover:border-rose-400/40",

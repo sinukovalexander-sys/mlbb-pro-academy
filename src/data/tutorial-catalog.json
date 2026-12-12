@@ -1,0 +1,177 @@
+{
+  "TUTORIAL_HASH": "bdf4f1427d691de4",
+  "generatedAt": "2026-12-12T02:16:40.704Z",
+  "count": 34,
+  "items": [
+    {
+      "id": "device-indicator",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "draft-page",
+      "file": "src/app/draft/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "duel-attacks",
+      "file": "src/app/duel/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "duel-bot",
+      "file": "src/app/duel/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "duel-coach",
+      "file": "src/app/duel/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "duel-page",
+      "file": "src/app/duel/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "duel-player",
+      "file": "src/app/duel/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "feedback-button",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "guide-button",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "main-nav",
+      "file": "src/components/Nav.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "map-timing",
+      "file": "src/components/RoleHardCourse.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "nav-draft",
+      "file": "src/components/SiteTutorial.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "nav-duel",
+      "file": "src/components/SiteTutorial.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "nav-home-header",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "nav-items",
+      "file": "src/components/SiteTutorial.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "nav-logo-home",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "nav-synergies",
+      "file": "src/components/SiteTutorial.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "role-course",
+      "file": "src/app/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "synergies-page",
+      "file": "src/app/synergies/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "synergies-tabs",
+      "file": "src/app/synergies/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Админ-панель мастера",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Вернуться на базу Академии",
+      "file": "src/app/admin/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Домой — сброс модалок и возврат на базу",
+      "file": "src/components/Nav.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Кнопка Домой — всегда доступна",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Конструктор 6 слотов против угрозы",
+      "file": "src/app/items/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Логотип — на базу, закрывает модалки",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Нижнее меню разделов Академии",
+      "file": "src/components/Nav.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Отзывы и идеи гостей",
+      "file": "src/app/admin/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Переключить раскладку телефон/планшет/ПК",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Повторить обучение по кнопкам",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Сменить героя бота-врага",
+      "file": "src/app/duel/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Сменить своего героя в дуэли 1v1",
+      "file": "src/app/duel/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Форма идей и багов для гостей",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Энциклопедия предметов",
+      "file": "src/app/items/page.tsx",
+      "kind": "tutorial"
+    }
+  ]
+}

@@ -239,14 +239,17 @@ function StageTabs({
     { id: 5, label: "5. Экзамен" },
   ];
   return (
-    <div className="flex gap-1.5 overflow-x-auto pb-1">
+    <div className="phone-tabs-scroll flex gap-1.5 overflow-x-auto pb-1">
       {tabs.map((t) => (
         <button
           key={t.id}
           type="button"
+          role="tab"
+          aria-selected={stage === t.id}
           onClick={() => onChange(t.id)}
+          data-help={`Этап курса: ${t.label}`}
           className={cn(
-            "min-h-10 shrink-0 rounded-lg border px-3 text-[11px] font-semibold",
+            "tap-target min-h-11 shrink-0 rounded-lg border px-3 text-[11px] font-semibold",
             stage === t.id
               ? "border-cyan-400/50 bg-cyan-500/15 text-cyan-100"
               : "border-white/10 bg-white/5 text-slate-400",

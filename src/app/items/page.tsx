@@ -121,8 +121,9 @@ export default function ItemsPage() {
         <button
           type="button"
           onClick={() => setMode("encyclopedia")}
+          data-help="Энциклопедия предметов"
           className={cn(
-            "min-h-11 rounded-xl border px-4 text-sm font-bold",
+            "tap-target min-h-11 rounded-xl border px-4 text-sm font-bold",
             mode === "encyclopedia"
               ? "border-amber-400/50 bg-amber-500/15 text-amber-100"
               : "border-white/10 bg-white/5 text-slate-400",
@@ -133,8 +134,9 @@ export default function ItemsPage() {
         <button
           type="button"
           onClick={() => setMode("counter")}
+          data-help="Конструктор 6 слотов против угрозы"
           className={cn(
-            "min-h-11 rounded-xl border px-4 text-sm font-bold",
+            "tap-target min-h-11 rounded-xl border px-4 text-sm font-bold",
             mode === "counter"
               ? "border-blue-400/50 bg-blue-500/15 text-blue-100"
               : "border-white/10 bg-white/5 text-slate-400",
@@ -284,7 +286,7 @@ export default function ItemsPage() {
           <TacticalLayout
             left={
               <>
-                <section className="glass-card grid grid-cols-3 gap-3 p-4 sm:grid-cols-6">
+                <section className="glass-card grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 md:grid-cols-6">
                   {slots.map((id, i) => {
                     const item = getItem(id);
                     const active = activeSlot === i;
@@ -294,8 +296,9 @@ export default function ItemsPage() {
                         type="button"
                         onClick={() => setActiveSlot(i)}
                         onDoubleClick={() => clearSlot(i)}
+                        data-help={`Слот контрбая ${i + 1}`}
                         className={cn(
-                          "carbon-slot flex min-h-[5.5rem] flex-col items-center justify-center gap-1 rounded-xl border p-2 transition",
+                          "item-tap-card carbon-slot flex min-h-[5.5rem] flex-col items-center justify-center gap-1 rounded-xl border p-2 transition",
                           active
                             ? "slot-selected border-amber-400/60"
                             : "border-white/10 hover:border-blue-400/40",

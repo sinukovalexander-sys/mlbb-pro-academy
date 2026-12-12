@@ -90,7 +90,11 @@ export default function SynergiesPage() {
         </p>
       </header>
 
-      <div className="flex flex-wrap gap-2" data-tutorial="synergies-tabs">
+      <div
+        className="phone-tabs-scroll flex flex-wrap gap-2"
+        data-tutorial="synergies-tabs"
+        role="tablist"
+      >
         {(
           [
             ["top10", "Top-10"],
@@ -102,9 +106,12 @@ export default function SynergiesPage() {
           <button
             key={id}
             type="button"
+            role="tab"
+            aria-selected={tab === id}
             onClick={() => setTab(id)}
+            data-help={`Вкладка связок: ${label}`}
             className={cn(
-              "min-h-11 rounded-xl border px-4 text-sm font-bold",
+              "tap-target min-h-11 rounded-xl border px-4 text-sm font-bold",
               tab === id
                 ? "border-violet-400/50 bg-violet-500/15 text-violet-100"
                 : "border-white/10 bg-white/5 text-slate-400",

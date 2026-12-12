@@ -45,7 +45,7 @@ export default function AcademyPage() {
 
       <RolePicker value={role} onChange={setRole} />
 
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="phone-tabs-scroll flex gap-2 overflow-x-auto pb-1" role="tablist">
         {TIMING_ORDER.map((id) => {
           const t = TIMINGS.find((x) => x.timingId === id)!;
           const active = id === timingId;
@@ -53,9 +53,12 @@ export default function AcademyPage() {
             <button
               key={id}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => setTimingId(id)}
+              data-help={`Тайминг карты: ${t.label}`}
               className={cn(
-                "min-h-11 shrink-0 rounded-xl border px-3 text-left text-xs font-semibold transition",
+                "tap-target min-h-11 shrink-0 rounded-xl border px-3 text-left text-xs font-semibold transition",
                 active
                   ? "slot-selected border-blue-400/60 bg-blue-500/15 text-blue-200"
                   : "border-white/10 bg-white/5 text-slate-400",

@@ -1,0 +1,19 @@
+---
+description: Auto-discovery tutorial + mobile Home + data-help for new controls
+alwaysApply: true
+---
+
+# Auto Tutorial & Mobile Shell
+
+## Always keep
+1. **Mobile adaptation (360–430px)** — no horizontal scroll (`overflow-x: hidden` on root), tap targets ≥44×44, readable 14–16px type, multi-column blocks stack or use compact tabs on phone, `env(safe-area-inset-top/bottom)` for sticky header and bottom nav.
+2. **🏠 Домой always reachable** — sticky header (logo + Home) on desktop/tablet; first item in bottom nav + compact Home in header on phone. Home navigates to `/` and dispatches `wild-goose-go-home` to clear modals/tabs.
+3. **`data-help` on new interactive controls** — every new button, tab, select, hero/item card action, or primary CTA must include a short Russian `data-help="…"`. Prefer also `data-tutorial="slug"` for spotlight tours.
+
+## Tutorial engine
+- `AutoTutorialEngine` watches DOM (MutationObserver) + route/tab changes and feeds Spotlight + «рентген» hints.
+- `npm run build` runs `prebuild` → `node scripts/sync-tutorial.mjs` which refreshes `src/data/tutorial-catalog.json` (`TUTORIAL_HASH`).
+- When hash changes, guests see banner: «🆕 Обновление Академии! Изучить новые кнопки (+N)».
+
+## Do not break
+Licensing, admin, Upstash Redis, Tailwind/PostCSS pipeline.

@@ -156,6 +156,7 @@ export default function DuelPage() {
                   setActiveSide("player");
                   setPickerOpen(true);
                 }}
+                data-help="Сменить своего героя в дуэли 1v1"
                 className="min-h-11 rounded-xl border border-amber-400/40 bg-amber-400/10 px-3 text-xs font-bold text-amber-100"
               >
                 Сменить героя
@@ -209,6 +210,7 @@ export default function DuelPage() {
                   setActiveSide("bot");
                   setPickerOpen(true);
                 }}
+                data-help="Сменить героя бота-врага"
                 className="min-h-11 rounded-xl border border-rose-400/40 bg-rose-400/10 px-3 text-xs font-bold text-rose-100"
               >
                 Сменить бота
@@ -448,7 +450,7 @@ function SlotRow({
   onClear: (i: number) => void;
 }) {
   return (
-    <div className="grid grid-cols-6 gap-1.5">
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-1.5">
       {slots.map((id, i) => {
         const item = id ? getItem(id) : undefined;
         return (
@@ -457,8 +459,9 @@ function SlotRow({
             type="button"
             onClick={() => onSelect(i)}
             onDoubleClick={() => onClear(i)}
+            data-help={`Слот сборки ${i + 1}${item ? `: ${item.name}` : " (пусто)"}`}
             className={cn(
-              "carbon-slot flex aspect-square items-center justify-center rounded-xl border p-1",
+              "item-tap-card carbon-slot flex min-h-11 min-w-11 aspect-square items-center justify-center rounded-xl border p-1",
               active === i
                 ? "border-amber-400/60 slot-selected"
                 : "border-white/10",
@@ -488,6 +491,8 @@ function AttackBtn({
     <button
       type="button"
       onClick={onClick}
+      data-help={`Атака в симуляторе: ${label}`}
+      data-action="duel-attack"
       className="min-h-12 rounded-xl border border-rose-400/40 bg-rose-500/15 text-sm font-bold text-rose-50 transition hover:bg-rose-500/25"
     >
       {label}

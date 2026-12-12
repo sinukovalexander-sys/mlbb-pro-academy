@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/sync-tutorial.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "sync-tutorial": "node scripts/sync-tutorial.mjs",
     "fetch-patch": "python scraper/fetch_latest_data.py",
     "generate-heroes": "node scripts/generate-heroes-db.mjs",
     "fetch-assets": "node scripts/fetch-assets.mjs"
