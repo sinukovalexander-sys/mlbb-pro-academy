@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "fetch-patch": "python scraper/fetch_latest_data.py",
+    "generate-heroes": "node scripts/generate-heroes-db.mjs",
     "fetch-assets": "node scripts/fetch-assets.mjs"
   },
   "dependencies": {

@@ -18,53 +18,30 @@ const TMP = path.join(ROOT, "tmp_assets");
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
-const HEROES = [
-  { id: "atlas", names: ["Atlas"] },
-  { id: "diggie", names: ["Diggie"] },
-  { id: "valir", names: ["Valir"] },
-  { id: "fanny", names: ["Fanny"] },
-  { id: "ling", names: ["Ling"] },
-  { id: "xavier", names: ["Xavier"] },
-  { id: "layla", names: ["Layla"] },
-  { id: "chou", names: ["Chou"] },
-  { id: "estes", names: ["Estes"] },
-  { id: "terizla", names: ["Terizla"] },
-  { id: "angela", names: ["Angela"] },
-  { id: "chip", names: ["Chip"] },
-  { id: "tigreal", names: ["Tigreal"] },
-  { id: "ixia", names: ["Ixia"] },
-  { id: "change", names: ["Chang'e", "Change", "Chang’e"] },
-  { id: "khufra", names: ["Khufra"] },
-  { id: "karrie", names: ["Karrie"] },
-  { id: "yve", names: ["Yve"] },
-  { id: "fredrinn", names: ["Fredrinn"] },
-  { id: "barats", names: ["Barats"] },
-  { id: "ruby", names: ["Ruby"] },
-  { id: "claude", names: ["Claude"] },
-  { id: "saber", names: ["Saber"] },
-  { id: "lancelot", names: ["Lancelot"] },
-  { id: "franco", names: ["Franco"] },
-  { id: "melissa", names: ["Melissa"] },
-  { id: "gusion", names: ["Gusion"] },
-  { id: "kagura", names: ["Kagura"] },
-  { id: "beatrix", names: ["Beatrix"] },
-  { id: "wanwan", names: ["Wanwan", "WanWan"] },
-  { id: "julian", names: ["Julian"] },
-  { id: "joy", names: ["Joy"] },
-  { id: "mathilda", names: ["Mathilda"] },
-  { id: "lolita", names: ["Lolita"] },
-  { id: "phoveus", names: ["Phoveus"] },
-  { id: "hayabusa", names: ["Hayabusa"] },
-  { id: "alice", names: ["Alice"] },
-  { id: "brody", names: ["Brody"] },
-  { id: "harith", names: ["Harith"] },
-  { id: "nana", names: ["Nana"] },
-  { id: "minotaur", names: ["Minotaur"] },
-  { id: "edith", names: ["Edith"] },
-  { id: "yuzhong", names: ["Yu Zhong", "Yuzhong", "YuZhong"] },
-  { id: "arlott", names: ["Arlott"] },
-  { id: "paquito", names: ["Paquito"] },
-];
+function loadHeroAssetList() {
+  const indexPath = path.join(TMP, "hero-asset-index.json");
+  const heroesJsonPath = path.join(ROOT, "data", "heroes.json");
+  if (fs.existsSync(indexPath)) {
+    return JSON.parse(fs.readFileSync(indexPath, "utf8")).map((h) => ({
+      id: h.id,
+      names: h.names || [h.id],
+      portrait: h.portrait || null,
+    }));
+  }
+  if (fs.existsSync(heroesJsonPath)) {
+    const raw = JSON.parse(fs.readFileSync(heroesJsonPath, "utf8"));
+    return (raw.heroes || []).map((h) => ({
+      id: h.id,
+      names: [h.enName, h.id].filter(Boolean),
+      portrait: null,
+    }));
+  }
+  throw new Error(
+    "No hero list: run `node scripts/generate-heroes-db.mjs` first",
+  );
+}
+
+const HEROES = loadHeroAssetList();
 
 /** Extra matchers when enName alone is ambiguous / renamed in catalog. */
 const ITEM_MATCH_EXTRA = {
@@ -297,14 +274,27 @@ async function fetchHeroes() {
       source = "HeroIcon.zip";
     }
 
+    if (!ok && hero.portrait) {
+      try {
+        await downloadFile(hero.portrait, dest);
+        ok = true;
+        source = "asset-index portrait";
+      } catch (e) {
+        console.warn(`portrait fail ${hero.id}:`, e.message);
+      }
+    }
+
     if (!ok) {
       const entry = (meta.data || []).find((h) => {
         const n = (h.hero_name || "").toLowerCase();
-        const uid = (h.uid || "").toLowerCase();
+        const uid = (h.uid || "")
+          .toLowerCase()
+          .replace(/['’]/g, "")
+          .replace(/[^a-z0-9]+/g, "");
         return (
           hero.names.some((x) => n === x.toLowerCase()) ||
           uid === hero.id ||
-          uid === hero.id.replace("change", "change")
+          (h.uid || "").toLowerCase() === hero.id
         );
       });
       const portrait = entry?.portrait;

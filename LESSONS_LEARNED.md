@@ -42,3 +42,9 @@
 - Rule change: `?invite=GROUP_…` → check/activate API; returning device не сбрасывает remainingSeconds; close invite только для новых.
 - Do next time: Сразу проектировать campaign vs member session и live heartbeat online (<30s).
 
+
+## 2026-12-12 � Full MLBB roster via meta JSON, not hand-typing 100+
+- Context: Draft section stuck at ~45 heroes; Alexander wants full roster with counters/synergies/icons.
+- Mistake or insight: Hand-authoring 130+ HeroDef blocks does not scale; p3hndrx hero-meta + winrate already have counters/synergies/portraits � generate JSON, keep 45 handcrafted as overrides.
+- Rule change: Roster lives in `data/heroes.json`; `npm run generate-heroes` + `npm run fetch-assets`; draft panel still `key={selectedHero.id}`.
+- Do next time: Export overrides first, generate from meta, merge, then fetch icons from zip>portrait>winrate CDN.

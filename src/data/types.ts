@@ -139,6 +139,8 @@ export interface HeroLink {
 export interface HeroDef {
   id: string;
   name: string;
+  /** English catalog name (icons / search) */
+  enName?: string;
   roles: RoleId[];
   /** Тир текущего патча для драфт-панели */
   tier: "S+" | "S" | "A" | "B";

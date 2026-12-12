@@ -5,23 +5,30 @@ import { motion } from "framer-motion";
 import { TacticalLayout } from "@/components/AppShell";
 import { HeroDetailModal } from "@/components/DetailModal";
 import { HeroAvatar } from "@/components/GameImage";
-import { HEROES, PRO_COMPS, SYNERGIES } from "@/data/heroes";
+import { HEROES, HERO_COUNT, PRO_COMPS, SYNERGIES } from "@/data/heroes";
 import { ROLES } from "@/data/roles";
 import type { HeroDef, HeroLink, RoleId } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 export default function DraftPage() {
   const [roleFilter, setRoleFilter] = useState<RoleId | "all">("all");
+  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(HEROES[0].id);
   const [modalHero, setModalHero] = useState<HeroDef | null>(null);
 
-  const list = useMemo(
-    () =>
-      roleFilter === "all"
-        ? HEROES
-        : HEROES.filter((h) => h.roles.includes(roleFilter)),
-    [roleFilter],
-  );
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return HEROES.filter((h) => {
+      if (roleFilter !== "all" && !h.roles.includes(roleFilter)) return false;
+      if (!q) return true;
+      const en = h.enName?.toLowerCase() || "";
+      return (
+        h.name.toLowerCase().includes(q) ||
+        h.id.includes(q) ||
+        en.includes(q)
+      );
+    });
+  }, [roleFilter, query]);
 
   const selectedHero =
     HEROES.find((h) => h.id === selected) ?? list[0] ?? HEROES[0];
@@ -34,25 +41,37 @@ export default function DraftPage() {
         </p>
         <h1 className="section-title mt-1">Драфт, контрпики, про-компы</h1>
         <p className="mt-1 text-sm text-slate-400">
-          Выбери героя — правая панель строго под него. Без чужого Атласа в карточке
-          Эстеса.
+          Полный ростер: {HERO_COUNT} героев. Выбери героя — правая панель строго
+          под него. Без чужого Атласа в карточке Эстеса.
         </p>
       </header>
 
-      <div className="flex flex-wrap gap-2">
-        <FilterChip
-          active={roleFilter === "all"}
-          onClick={() => setRoleFilter("all")}
-          label="Все"
-        />
-        {ROLES.map((r) => (
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-2">
           <FilterChip
-            key={r.id}
-            active={roleFilter === r.id}
-            onClick={() => setRoleFilter(r.id)}
-            label={r.short}
+            active={roleFilter === "all"}
+            onClick={() => setRoleFilter("all")}
+            label="Все"
           />
-        ))}
+          {ROLES.map((r) => (
+            <FilterChip
+              key={r.id}
+              active={roleFilter === r.id}
+              onClick={() => setRoleFilter(r.id)}
+              label={r.short}
+            />
+          ))}
+        </div>
+        <label className="relative block w-full sm:max-w-xs">
+          <span className="sr-only">Поиск героя</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Поиск: Мия, Atlas…"
+            className="min-h-11 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-amber-400/40"
+          />
+        </label>
       </div>
 
       <TacticalLayout
@@ -85,9 +104,14 @@ export default function DraftPage() {
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-slate-500">
-              Тап — выбрать. Двойной тап — карточка героя.
-            </p>
+            {list.length === 0 ? (
+              <p className="text-sm text-slate-500">Нет героев по фильтру/поиску.</p>
+            ) : (
+              <p className="text-[11px] text-slate-500">
+                Показано {list.length} из {HERO_COUNT}. Тап — выбрать. Двойной тап —
+                карточка героя.
+              </p>
+            )}
           </>
         }
         right={

@@ -1,257 +1,33 @@
 {
-  "updatedAt": "2026-12-12T00:34:57.070Z",
+  "updatedAt": "2026-12-12T02:03:07.426Z",
   "heroes": [
     {
-      "id": "atlas",
+      "id": "aamon",
       "ok": true,
       "source": "HeroIcon.zip",
-      "size": 16254,
-      "file": "atlas.png"
+      "size": 13680,
+      "file": "aamon.png"
     },
     {
-      "id": "diggie",
+      "id": "aurora",
       "ok": true,
       "source": "HeroIcon.zip",
-      "size": 18864,
-      "file": "diggie.png"
+      "size": 23629,
+      "file": "aurora.png"
     },
     {
-      "id": "valir",
+      "id": "akai",
       "ok": true,
       "source": "HeroIcon.zip",
-      "size": 15150,
-      "file": "valir.png"
+      "size": 19077,
+      "file": "akai.png"
     },
     {
-      "id": "fanny",
+      "id": "aldous",
       "ok": true,
       "source": "HeroIcon.zip",
-      "size": 15241,
-      "file": "fanny.png"
-    },
-    {
-      "id": "ling",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15213,
-      "file": "ling.png"
-    },
-    {
-      "id": "xavier",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15469,
-      "file": "xavier.png"
-    },
-    {
-      "id": "layla",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 22634,
-      "file": "layla.png"
-    },
-    {
-      "id": "chou",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15349,
-      "file": "chou.png"
-    },
-    {
-      "id": "estes",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 14409,
-      "file": "estes.png"
-    },
-    {
-      "id": "terizla",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 16916,
-      "file": "terizla.png"
-    },
-    {
-      "id": "angela",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 22453,
-      "file": "angela.png"
-    },
-    {
-      "id": "chip",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 25733,
-      "file": "chip.png"
-    },
-    {
-      "id": "tigreal",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15589,
-      "file": "tigreal.png"
-    },
-    {
-      "id": "ixia",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 22765,
-      "file": "ixia.png"
-    },
-    {
-      "id": "change",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 13598,
-      "file": "change.png"
-    },
-    {
-      "id": "khufra",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 16651,
-      "file": "khufra.png"
-    },
-    {
-      "id": "karrie",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 14503,
-      "file": "karrie.png"
-    },
-    {
-      "id": "yve",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 23529,
-      "file": "yve.png"
-    },
-    {
-      "id": "fredrinn",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 14144,
-      "file": "fredrinn.png"
-    },
-    {
-      "id": "barats",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 16270,
-      "file": "barats.png"
-    },
-    {
-      "id": "ruby",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15088,
-      "file": "ruby.png"
-    },
-    {
-      "id": "claude",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 21849,
-      "file": "claude.png"
-    },
-    {
-      "id": "saber",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 18982,
-      "file": "saber.png"
-    },
-    {
-      "id": "lancelot",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 13078,
-      "file": "lancelot.png"
-    },
-    {
-      "id": "franco",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15623,
-      "file": "franco.png"
-    },
-    {
-      "id": "melissa",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15845,
-      "file": "melissa.png"
-    },
-    {
-      "id": "gusion",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 14068,
-      "file": "gusion.png"
-    },
-    {
-      "id": "kagura",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 14470,
-      "file": "kagura.png"
-    },
-    {
-      "id": "beatrix",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 17127,
-      "file": "beatrix.png"
-    },
-    {
-      "id": "wanwan",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 14373,
-      "file": "wanwan.png"
-    },
-    {
-      "id": "julian",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 14514,
-      "file": "julian.png"
-    },
-    {
-      "id": "joy",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15524,
-      "file": "joy.png"
-    },
-    {
-      "id": "mathilda",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15120,
-      "file": "mathilda.png"
-    },
-    {
-      "id": "lolita",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 21737,
-      "file": "lolita.png"
-    },
-    {
-      "id": "phoveus",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 14447,
-      "file": "phoveus.png"
-    },
-    {
-      "id": "hayabusa",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15017,
-      "file": "hayabusa.png"
+      "size": 15261,
+      "file": "aldous.png"
     },
     {
       "id": "alice",
@@ -261,46 +37,32 @@
       "file": "alice.png"
     },
     {
-      "id": "brody",
+      "id": "alucard",
       "ok": true,
       "source": "HeroIcon.zip",
-      "size": 15208,
-      "file": "brody.png"
+      "size": 16803,
+      "file": "alucard.png"
     },
     {
-      "id": "harith",
+      "id": "alpha",
       "ok": true,
       "source": "HeroIcon.zip",
-      "size": 15025,
-      "file": "harith.png"
+      "size": 14664,
+      "file": "alpha.png"
     },
     {
-      "id": "nana",
+      "id": "angela",
       "ok": true,
       "source": "HeroIcon.zip",
-      "size": 16472,
-      "file": "nana.png"
+      "size": 22453,
+      "file": "angela.png"
     },
     {
-      "id": "minotaur",
+      "id": "argus",
       "ok": true,
       "source": "HeroIcon.zip",
-      "size": 16579,
-      "file": "minotaur.png"
-    },
-    {
-      "id": "edith",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15822,
-      "file": "edith.png"
-    },
-    {
-      "id": "yuzhong",
-      "ok": true,
-      "source": "HeroIcon.zip",
-      "size": 15266,
-      "file": "yuzhong.png"
+      "size": 13492,
+      "file": "argus.png"
     },
     {
       "id": "arlott",
@@ -310,11 +72,865 @@
       "file": "arlott.png"
     },
     {
+      "id": "atlas",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16254,
+      "file": "atlas.png"
+    },
+    {
+      "id": "aulus",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13667,
+      "file": "aulus.png"
+    },
+    {
+      "id": "badang",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 18779,
+      "file": "badang.png"
+    },
+    {
+      "id": "baxia",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14308,
+      "file": "baxia.png"
+    },
+    {
+      "id": "balmond",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15606,
+      "file": "balmond.png"
+    },
+    {
+      "id": "barats",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16270,
+      "file": "barats.png"
+    },
+    {
+      "id": "beatrix",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 17127,
+      "file": "beatrix.png"
+    },
+    {
+      "id": "belerick",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16118,
+      "file": "belerick.png"
+    },
+    {
+      "id": "benedetta",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13346,
+      "file": "benedetta.png"
+    },
+    {
+      "id": "brody",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15208,
+      "file": "brody.png"
+    },
+    {
+      "id": "bruno",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 24101,
+      "file": "bruno.png"
+    },
+    {
+      "id": "bane",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14869,
+      "file": "bane.png"
+    },
+    {
+      "id": "valentina",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14598,
+      "file": "valentina.png"
+    },
+    {
+      "id": "valir",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15150,
+      "file": "valir.png"
+    },
+    {
+      "id": "wanwan",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14373,
+      "file": "wanwan.png"
+    },
+    {
+      "id": "vexana",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13756,
+      "file": "vexana.png"
+    },
+    {
+      "id": "vale",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16779,
+      "file": "vale.png"
+    },
+    {
+      "id": "gatotkaca",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16340,
+      "file": "gatotkaca.png"
+    },
+    {
+      "id": "guinevere",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15570,
+      "file": "guinevere.png"
+    },
+    {
+      "id": "gloo",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15787,
+      "file": "gloo.png"
+    },
+    {
+      "id": "gord",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 18533,
+      "file": "gord.png"
+    },
+    {
+      "id": "granger",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14473,
+      "file": "granger.png"
+    },
+    {
+      "id": "grock",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16797,
+      "file": "grock.png"
+    },
+    {
+      "id": "gusion",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14068,
+      "file": "gusion.png"
+    },
+    {
+      "id": "joy",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15524,
+      "file": "joy.png"
+    },
+    {
+      "id": "johnson",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 24980,
+      "file": "johnson.png"
+    },
+    {
+      "id": "jawhead",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 17224,
+      "file": "jawhead.png"
+    },
+    {
+      "id": "julian",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14514,
+      "file": "julian.png"
+    },
+    {
+      "id": "diggie",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 18864,
+      "file": "diggie.png"
+    },
+    {
+      "id": "dyrroth",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16210,
+      "file": "dyrroth.png"
+    },
+    {
+      "id": "zhask",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15221,
+      "file": "zhask.png"
+    },
+    {
+      "id": "yisunshin",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14840,
+      "file": "yisunshin.png"
+    },
+    {
+      "id": "yve",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 23529,
+      "file": "yve.png"
+    },
+    {
+      "id": "ixia",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 22765,
+      "file": "ixia.png"
+    },
+    {
+      "id": "yin",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16420,
+      "file": "yin.png"
+    },
+    {
+      "id": "irithel",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16421,
+      "file": "irithel.png"
+    },
+    {
+      "id": "kagura",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14470,
+      "file": "kagura.png"
+    },
+    {
+      "id": "kadita",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13036,
+      "file": "kadita.png"
+    },
+    {
+      "id": "kaja",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16370,
+      "file": "kaja.png"
+    },
+    {
+      "id": "kalea",
+      "ok": true,
+      "source": "asset-index portrait",
+      "size": 46197,
+      "file": "kalea.png"
+    },
+    {
+      "id": "karina",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15673,
+      "file": "karina.png"
+    },
+    {
+      "id": "carmilla",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13538,
+      "file": "carmilla.png"
+    },
+    {
+      "id": "karrie",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14503,
+      "file": "karrie.png"
+    },
+    {
+      "id": "kimmy",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15309,
+      "file": "kimmy.png"
+    },
+    {
+      "id": "clint",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15265,
+      "file": "clint.png"
+    },
+    {
+      "id": "claude",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 21849,
+      "file": "claude.png"
+    },
+    {
+      "id": "xavier",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15469,
+      "file": "xavier.png"
+    },
+    {
+      "id": "lancelot",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13078,
+      "file": "lancelot.png"
+    },
+    {
+      "id": "lapulapu",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14340,
+      "file": "lapulapu.png"
+    },
+    {
+      "id": "layla",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 22634,
+      "file": "layla.png"
+    },
+    {
+      "id": "leomord",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14759,
+      "file": "leomord.png"
+    },
+    {
+      "id": "lesley",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16080,
+      "file": "lesley.png"
+    },
+    {
+      "id": "lylia",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16176,
+      "file": "lylia.png"
+    },
+    {
+      "id": "ling",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15213,
+      "file": "ling.png"
+    },
+    {
+      "id": "luoyi",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15230,
+      "file": "luoyi.png"
+    },
+    {
+      "id": "lolita",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 21737,
+      "file": "lolita.png"
+    },
+    {
+      "id": "lukas",
+      "ok": true,
+      "source": "asset-index portrait",
+      "size": 45171,
+      "file": "lukas.png"
+    },
+    {
+      "id": "lunox",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16521,
+      "file": "lunox.png"
+    },
+    {
+      "id": "marcel",
+      "ok": true,
+      "source": "MLBB-Winrate CDN",
+      "size": 42832,
+      "file": "marcel.png"
+    },
+    {
+      "id": "martis",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15248,
+      "file": "martis.png"
+    },
+    {
+      "id": "mathilda",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15120,
+      "file": "mathilda.png"
+    },
+    {
+      "id": "masha",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15260,
+      "file": "masha.png"
+    },
+    {
+      "id": "melissa",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15845,
+      "file": "melissa.png"
+    },
+    {
+      "id": "minotaur",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16579,
+      "file": "minotaur.png"
+    },
+    {
+      "id": "minsitthar",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 25395,
+      "file": "minsitthar.png"
+    },
+    {
+      "id": "miya",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 22018,
+      "file": "miya.png"
+    },
+    {
+      "id": "moskov",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 25737,
+      "file": "moskov.png"
+    },
+    {
+      "id": "nana",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16472,
+      "file": "nana.png"
+    },
+    {
+      "id": "natalia",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16040,
+      "file": "natalia.png"
+    },
+    {
+      "id": "natan",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15518,
+      "file": "natan.png"
+    },
+    {
+      "id": "novaria",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 24176,
+      "file": "novaria.png"
+    },
+    {
+      "id": "nolan",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 23436,
+      "file": "nolan.png"
+    },
+    {
+      "id": "obsidia",
+      "ok": true,
+      "source": "asset-index portrait",
+      "size": 44747,
+      "file": "obsidia.png"
+    },
+    {
+      "id": "odette",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15682,
+      "file": "odette.png"
+    },
+    {
       "id": "paquito",
       "ok": true,
       "source": "HeroIcon.zip",
       "size": 16660,
       "file": "paquito.png"
+    },
+    {
+      "id": "popol",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14995,
+      "file": "popol.png"
+    },
+    {
+      "id": "rafaela",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15472,
+      "file": "rafaela.png"
+    },
+    {
+      "id": "roger",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 19128,
+      "file": "roger.png"
+    },
+    {
+      "id": "ruby",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15088,
+      "file": "ruby.png"
+    },
+    {
+      "id": "sun",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 20463,
+      "file": "sun.png"
+    },
+    {
+      "id": "selena",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15324,
+      "file": "selena.png"
+    },
+    {
+      "id": "cecilion",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16029,
+      "file": "cecilion.png"
+    },
+    {
+      "id": "silvanna",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13367,
+      "file": "silvanna.png"
+    },
+    {
+      "id": "sora",
+      "ok": true,
+      "source": "MLBB-Winrate CDN",
+      "size": 45524,
+      "file": "sora.png"
+    },
+    {
+      "id": "suyou",
+      "ok": true,
+      "source": "asset-index portrait",
+      "size": 48349,
+      "file": "suyou.png"
+    },
+    {
+      "id": "saber",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 18982,
+      "file": "saber.png"
+    },
+    {
+      "id": "thamuz",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 17125,
+      "file": "thamuz.png"
+    },
+    {
+      "id": "terizla",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16916,
+      "file": "terizla.png"
+    },
+    {
+      "id": "tigreal",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15589,
+      "file": "tigreal.png"
+    },
+    {
+      "id": "uranus",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14648,
+      "file": "uranus.png"
+    },
+    {
+      "id": "fanny",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15241,
+      "file": "fanny.png"
+    },
+    {
+      "id": "faramis",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 17726,
+      "file": "faramis.png"
+    },
+    {
+      "id": "pharsa",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 5698,
+      "file": "pharsa.png"
+    },
+    {
+      "id": "floryn",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14547,
+      "file": "floryn.png"
+    },
+    {
+      "id": "phoveus",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14447,
+      "file": "phoveus.png"
+    },
+    {
+      "id": "franco",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15623,
+      "file": "franco.png"
+    },
+    {
+      "id": "fredrinn",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14144,
+      "file": "fredrinn.png"
+    },
+    {
+      "id": "freya",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 18436,
+      "file": "freya.png"
+    },
+    {
+      "id": "xborg",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 24415,
+      "file": "xborg.png"
+    },
+    {
+      "id": "khaleed",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15588,
+      "file": "khaleed.png"
+    },
+    {
+      "id": "hanabi",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14575,
+      "file": "hanabi.png"
+    },
+    {
+      "id": "hanzo",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 17262,
+      "file": "hanzo.png"
+    },
+    {
+      "id": "harith",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15025,
+      "file": "harith.png"
+    },
+    {
+      "id": "harley",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14003,
+      "file": "harley.png"
+    },
+    {
+      "id": "hayabusa",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15017,
+      "file": "hayabusa.png"
+    },
+    {
+      "id": "helcurt",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 37874,
+      "file": "helcurt.png"
+    },
+    {
+      "id": "hylos",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16912,
+      "file": "hylos.png"
+    },
+    {
+      "id": "hilda",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14772,
+      "file": "hilda.png"
+    },
+    {
+      "id": "hirara",
+      "ok": true,
+      "source": "asset-index portrait",
+      "size": 45189,
+      "file": "hirara.png"
+    },
+    {
+      "id": "khufra",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16651,
+      "file": "khufra.png"
+    },
+    {
+      "id": "zilong",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 17672,
+      "file": "zilong.png"
+    },
+    {
+      "id": "zetian",
+      "ok": true,
+      "source": "asset-index portrait",
+      "size": 42838,
+      "file": "zetian.png"
+    },
+    {
+      "id": "cyclops",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 17085,
+      "file": "cyclops.png"
+    },
+    {
+      "id": "change",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13598,
+      "file": "change.png"
+    },
+    {
+      "id": "zhuxin",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 24138,
+      "file": "zhuxin.png"
+    },
+    {
+      "id": "chip",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 25733,
+      "file": "chip.png"
+    },
+    {
+      "id": "cici",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 26775,
+      "file": "cici.png"
+    },
+    {
+      "id": "chou",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15349,
+      "file": "chou.png"
+    },
+    {
+      "id": "edith",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15822,
+      "file": "edith.png"
+    },
+    {
+      "id": "esmeralda",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13890,
+      "file": "esmeralda.png"
+    },
+    {
+      "id": "estes",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14409,
+      "file": "estes.png"
+    },
+    {
+      "id": "eudora",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15021,
+      "file": "eudora.png"
+    },
+    {
+      "id": "yuzhong",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15266,
+      "file": "yuzhong.png"
     }
   ],
   "items": [
@@ -872,8 +1488,8 @@
     }
   ],
   "counts": {
-    "heroesOk": 45,
-    "heroesTotal": 45,
+    "heroesOk": 133,
+    "heroesTotal": 133,
     "itemsOk": 69,
     "itemsTotal": 69
   }

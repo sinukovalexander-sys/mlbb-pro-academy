@@ -5,6 +5,7 @@ Updated: 2026-12-12
 ## Stack
 Next.js 16 + React 19 + Tailwind 4 (`@tailwindcss/postcss`) + framer-motion; Upstash Redis; Vercel prod
 ## Done
+- **Full draft roster: 133 heroes** (`data/heroes.json`) + RU counters/weakTo/synergies; icons 133/133
 - Synergies Top-10: 10 полных 5v5 компов (`TOP_COMPS`) + фильтр по роли в составе
 - Synergies «5 героев»: ядро + 4 тиммейта = полный 5v5 (прод)
 - Cinematic splash + branding «АКАДЕМИЯ ДИКОГО ГУСЯ»
@@ -19,6 +20,7 @@ Next.js 16 + React 19 + Tailwind 4 (`@tailwindcss/postcss`) + framer-motion; Ups
 ## Next
 - Claim Upstash DB (expires ~2026-12-15) or move to permanent Redis
 - Replace Telegram placeholder `t.me/wild_goose_sanya` with real handle
+- Optional: polish generated counter notes (handcrafted 45 already high quality)
 - Optional: migrate client data imports fully behind API/RSC
 ## Blockers
 - Temporary Upstash agent DB must be claimed for longevity
