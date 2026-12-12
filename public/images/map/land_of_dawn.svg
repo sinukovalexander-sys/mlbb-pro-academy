@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1000 1000">
+  <defs>
+    <linearGradient id="terrain" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a2a18"/>
+      <stop offset="40%" stop-color="#123825"/>
+      <stop offset="100%" stop-color="#1a1420"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0e7490"/>
+      <stop offset="50%" stop-color="#155e75"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <radialGradient id="blueBase" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="redBase" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="55%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <filter id="soft"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.45"/></filter>
+  </defs>
+
+  <rect width="1000" height="1000" fill="#061018"/>
+  <!-- Diamond battlefield frame (classic MLBB orientation) -->
+  <polygon points="500,40 960,500 500,960 40,500" fill="url(#terrain)" stroke="#34d399" stroke-width="4" opacity="0.98"/>
+  <polygon points="500,70 920,500 500,930 80,500" fill="none" stroke="#134e4a" stroke-width="2" opacity="0.7"/>
+
+  <!-- Jungle canopy blobs -->
+  <g opacity="0.45" fill="#14532d">
+    <ellipse cx="280" cy="360" rx="70" ry="55"/>
+    <ellipse cx="320" cy="520" rx="60" ry="50"/>
+    <ellipse cx="220" cy="620" rx="55" ry="45"/>
+    <ellipse cx="720" cy="640" rx="70" ry="55"/>
+    <ellipse cx="680" cy="480" rx="60" ry="50"/>
+    <ellipse cx="780" cy="380" rx="55" ry="45"/>
+    <ellipse cx="500" cy="240" rx="50" ry="40"/>
+    <ellipse cx="500" cy="760" rx="50" ry="40"/>
+  </g>
+
+  <!-- River diagonal (MLBB) -->
+  <path d="M 120 720 Q 320 580 500 500 Q 680 420 880 280" fill="none" stroke="url(#river)" stroke-width="78" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 120 720 Q 320 580 500 500 Q 680 420 880 280" fill="none" stroke="#67e8f9" stroke-width="6" opacity="0.35"/>
+
+  <!-- Lanes -->
+  <g stroke="#d6d3d1" stroke-linecap="round" opacity="0.55">
+    <!-- EXP (top-left from blue) -->
+    <path d="M 180 780 L 260 520 L 340 280" stroke-width="28" fill="none"/>
+    <!-- MID -->
+    <path d="M 220 780 L 780 220" stroke-width="30" fill="none"/>
+    <!-- GOLD (bottom-right from blue) -->
+    <path d="M 280 860 L 560 700 L 760 420" stroke-width="28" fill="none"/>
+  </g>
+
+  <!-- Bases: MLBB crystal pads (not LoL nexus wells) -->
+  <g filter="url(#soft)">
+    <circle cx="170" cy="830" r="78" fill="url(#blueBase)" stroke="#e0f2fe" stroke-width="5"/>
+    <circle cx="170" cy="830" r="28" fill="#f0f9ff" opacity="0.95"/>
+    <polygon points="170,800 186,838 154,838" fill="#0284c7"/>
+    <circle cx="830" cy="170" r="78" fill="url(#redBase)" stroke="#ffe4e6" stroke-width="5"/>
+    <circle cx="830" cy="170" r="28" fill="#fff1f2" opacity="0.95"/>
+    <polygon points="830,140 846,178 814,178" fill="#be123c"/>
+  </g>
+
+  <!-- Towers -->
+  <g>
+    <rect x="240" y="698" width="20" height="44" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="290" y="578" width="20" height="44" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="350" y="458" width="20" height="44" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="290" y="778" width="20" height="44" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="410" y="718" width="20" height="44" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="470" y="618" width="20" height="44" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="740" y="258" width="20" height="44" rx="4" fill="#f87171" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="690" y="378" width="20" height="44" rx="4" fill="#f87171" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="630" y="498" width="20" height="44" rx="4" fill="#f87171" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="690" y="178" width="20" height="44" rx="4" fill="#f87171" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="570" y="238" width="20" height="44" rx="4" fill="#f87171" stroke="#fff" stroke-width="2" opacity="0.9"/><rect x="510" y="338" width="20" height="44" rx="4" fill="#f87171" stroke="#fff" stroke-width="2" opacity="0.9"/>
+  </g>
+
+  <!-- Turtle pit (lower river) + Lord pit (upper river) — MLBB naming -->
+  <ellipse cx="600" cy="420" rx="58" ry="42" fill="#064e3b" stroke="#34d399" stroke-width="5"/>
+  <text x="600" y="426" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="700" fill="#a7f3d0">ЧЕРЕПАХА</text>
+  <ellipse cx="400" cy="580" rx="58" ry="42" fill="#3b0764" stroke="#c4b5fd" stroke-width="5"/>
+  <text x="400" y="586" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="700" fill="#ddd6fe">ЛОРД</text>
+
+  <!-- Buff camps -->
+  <circle cx="300" cy="600" r="32" fill="#1d4ed8" stroke="#93c5fd" stroke-width="4"/>
+  <text x="300" y="606" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#eff6ff">СИНИЙ</text>
+  <circle cx="380" cy="740" r="32" fill="#b91c1c" stroke="#fca5a5" stroke-width="4"/>
+  <text x="380" y="746" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#fef2f2">КРАСНЫЙ</text>
+  <circle cx="700" cy="400" r="32" fill="#1d4ed8" stroke="#93c5fd" stroke-width="4"/>
+  <text x="700" y="406" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#eff6ff">СИНИЙ</text>
+  <circle cx="620" cy="260" r="32" fill="#b91c1c" stroke="#fca5a5" stroke-width="4"/>
+  <text x="620" y="266" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#fef2f2">КРАСНЫЙ</text>
+
+  <!-- Lane labels — MLBB RU client names -->
+  <g font-family="Segoe UI, Arial" font-weight="800" fill="#f8fafc" stroke="#0B1220" stroke-width="4" paint-order="stroke">
+    <text x="210" y="420" font-size="28" transform="rotate(-55 210 420)">ОПЫТ</text>
+    <text x="470" y="470" font-size="30" transform="rotate(-45 470 470)">МИД</text>
+    <text x="700" y="700" font-size="28" transform="rotate(-25 700 700)">ЗОЛОТО</text>
+  </g>
+
+  <text x="500" y="36" text-anchor="middle" font-family="Segoe UI, Arial" font-size="20" font-weight="700" fill="#67e8f9" letter-spacing="3">MOBILE LEGENDS · ЗЕМЛЯ РАССВЕТА · ТАКТИЧЕСКАЯ СХЕМА</text>
+  <text x="500" y="990" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#64748b">NOT League of Legends · Land of Dawn battlefield schematic</text>
+</svg>

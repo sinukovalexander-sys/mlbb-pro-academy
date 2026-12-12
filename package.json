@@ -13,6 +13,7 @@
     "generate-pro": "node scripts/generate-pro-update.mjs",
     "generate-heroes": "node scripts/generate-heroes-db.mjs",
     "fetch-assets": "node scripts/fetch-assets.mjs",
+    "fetch-mlbb-visuals": "node scripts/fetch-mlbb-visuals.mjs",
     "generate-emblems": "node scripts/generate-emblem-icons.mjs"
   },
   "dependencies": {
@@ -34,6 +35,7 @@
     "eslint-config-next": "16.5.1",
     "postcss": "^8.5.35",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

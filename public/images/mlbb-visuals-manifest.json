@@ -1,0 +1,182 @@
+{
+  "updatedAt": "2026-12-12T21:22:05.708Z",
+  "sources": {
+    "map": "generated MLBB Land of Dawn tactical schematic (Опыт/Мид/Золото + Turtle/Lord)",
+    "emblems": "https://mobile-legends.fandom.com/ (Assassin_Emblem.png, Basic_Common_Emblem.png, …)",
+    "talents": "https://mobile-legends.fandom.com/ (Thrill.png, Killing_Spree.png, …)"
+  },
+  "map": {
+    "file": "land_of_dawn.jpg",
+    "size": 202309,
+    "note": "MLBB schematic — LoL Summoner's Rift removed"
+  },
+  "emblems": [
+    {
+      "id": "assassin",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "mage",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "tank",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "fighter",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "support",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "marksman",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "phys_common",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "magic_common",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "universal",
+      "ok": true,
+      "source": "fandom"
+    }
+  ],
+  "talents": [
+    {
+      "id": "t1_thrill",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t1_swift",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t1_vitality",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t1_firmness",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t1_fatal",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t1_agility",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t1_breadth",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t1_magic_resist",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t2_invasion",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t2_festival",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t2_weapons",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t2_lethal",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t2_bargain",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t2_pull",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t2_focus",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t2_backbone",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t3_killing_spree",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t3_weakness",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t3_immobilize",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t3_quantum",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t3_brave",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t3_focus_fire",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t3_impure",
+      "ok": true,
+      "source": "fandom"
+    },
+    {
+      "id": "t3_lethal_ignition",
+      "ok": true,
+      "source": "fandom"
+    }
+  ]
+}

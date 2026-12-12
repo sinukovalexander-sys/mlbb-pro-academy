@@ -30,7 +30,7 @@ function EmblemBadge({
         alt={label}
         width={size}
         height={size}
-        className="rounded-full border-2 border-white/20 bg-[#0B1220] object-cover shadow-[0_0_18px_rgba(245,158,11,0.25)]"
+        className="rounded-full border-2 border-white/20 bg-[#0B1220] object-contain shadow-[0_0_18px_rgba(245,158,11,0.25)]"
         style={{ width: size, height: size }}
         onError={(ev) => {
           const el = ev.currentTarget;
@@ -79,7 +79,7 @@ function TalentBadge({
       : tier === 2
         ? "border-cyan-400/50 text-cyan-200"
         : "border-white/25 text-slate-200";
-  const src = t?.icon || `/images/emblems/${talentId}.svg`;
+  const src = t?.icon || `/images/emblems/${talentId}.png`;
   return (
     <div className="flex flex-col items-center gap-1.5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -88,10 +88,15 @@ function TalentBadge({
         alt={t?.name || talentId}
         width={size}
         height={size}
-        className="rounded-full border-2 border-white/15 bg-[#0B1220] object-cover shadow-[0_0_14px_rgba(56,189,248,0.2)]"
+        className="rounded-full border-2 border-white/15 bg-[#0B1220] object-contain shadow-[0_0_14px_rgba(56,189,248,0.2)]"
         style={{ width: size, height: size }}
         onError={(ev) => {
           const el = ev.currentTarget;
+          if (!el.dataset.triedSvg) {
+            el.dataset.triedSvg = "1";
+            el.src = `/images/emblems/${talentId}.svg`;
+            return;
+          }
           el.style.display = "none";
           const fallback = el.nextElementSibling as HTMLElement | null;
           if (fallback) fallback.classList.remove("hidden");

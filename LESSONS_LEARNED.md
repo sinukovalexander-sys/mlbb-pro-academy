@@ -72,3 +72,10 @@
 - Mistake or insight: Игрок MLBB сравнивает с клиентом игры за 2 секунды; абстрактный SVG/серые боксы = «пустой продукт», даже если логика сборки есть.
 - Rule change: Карта — фото/иллюстрация Land of Dawn + оверлей чипов; эмблемы — CDN PNG; таланты — круглые glyph SVG не меньше item icons; Items counter — HeroAlphabetPicker А–Я → сразу 6 слотов из builds.json.
 - Do next time: Сначала ассеты в public/images, потом CSS size; кнопка «рекомендованный набор» всегда привязана к selectedHero.
+
+## 2026-12-12 — Never ship LoL map or neon stub emblems for MLBB
+- Context: Alexander screenshots: map was Summoner's Rift; emblem/talent icons were generic neon SVG/mlbb.fans fakes.
+- Mistake or insight: Filename land_of_dawn.jpg does not prove content; Fandom File:Western_Expanse_Map.jpg was also LoL mis-upload. mlbb.fans role PNGs looked like neon stickers. Official talent/emblem glyphs live on mobile-legends.fandom.com with Referer required.
+- Rule change: Map only via scripts/fetch-mlbb-visuals.mjs (diamond MLBB schematic labeled Опыт/Мид/Золото + README «NOT League of Legends»). Emblems/talents = Fandom Moonton PNGs upscaled; no SVG glyph stubs in prod. generate-emblems delegates to fetch-mlbb-visuals.
+- Do next time: Visually verify map (nexus crystals LoL-style = reject). Prefer Fandom over third-party CDN for emblem art; always set Referer.
+

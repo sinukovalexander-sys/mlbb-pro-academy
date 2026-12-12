@@ -6,6 +6,7 @@ import type { ChipPosition, MapPoint } from "@/data/types";
 import { MAP_ZONES } from "@/data/mapZones";
 import { cn } from "@/lib/utils";
 
+/** MLBB Land of Dawn only — never League of Legends / Summoner's Rift. */
 const MAP_SRC = "/images/map/land_of_dawn.jpg";
 
 interface Props {
@@ -312,7 +313,7 @@ export function TacticalMap({
         ))}
       </svg>
       <div className="pointer-events-none absolute left-2 top-2 z-20 rounded bg-black/55 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
-        Земля Рассвета · M-серия
+        MLBB · Земля Рассвета · Опыт / Мид / Золото
       </div>
     </div>
   );

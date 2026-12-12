@@ -18,14 +18,20 @@ const EMBLEM_OUT = path.join(ROOT, "public", "images", "emblems");
 const MAP_OUT = path.join(ROOT, "public", "images", "map");
 const TMP = path.join(ROOT, "tmp_assets");
 
+/** Prefer scripts/fetch-mlbb-visuals.mjs (Fandom Moonton icons + MLBB map). */
 const ROLE_EMBLEM_CDN = {
-  marksman: "https://mlbb.fans/images/emblems/marksman.png",
-  assassin: "https://mlbb.fans/images/emblems/assassin.png",
-  tank: "https://mlbb.fans/images/emblems/tank.png",
-  mage: "https://mlbb.fans/images/emblems/mage.png",
-  fighter: "https://mlbb.fans/images/emblems/fighter.png",
-  support: "https://mlbb.fans/images/emblems/support.png",
-  universal: "https://mlbb.fans/images/emblems/universal.png",
+  marksman:
+    "https://static.wikia.nocookie.net/mobile-legends/images/3/3c/Marksman_Emblem.png/revision/latest",
+  assassin:
+    "https://static.wikia.nocookie.net/mobile-legends/images/3/3a/Assassin_Emblem.png/revision/latest",
+  tank: "https://static.wikia.nocookie.net/mobile-legends/images/2/23/Tank_Emblem.png/revision/latest",
+  mage: "https://static.wikia.nocookie.net/mobile-legends/images/4/44/Mage_Emblem.png/revision/latest",
+  fighter:
+    "https://static.wikia.nocookie.net/mobile-legends/images/7/7b/Fighter_Emblem.png/revision/latest",
+  support:
+    "https://static.wikia.nocookie.net/mobile-legends/images/4/47/Support_Emblem.png/revision/latest",
+  universal:
+    "https://static.wikia.nocookie.net/mobile-legends/images/7/7f/Basic_Common_Emblem.png/revision/latest",
 };
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
@@ -136,6 +142,7 @@ function fetchBuffer(url, redirects = 0) {
         headers: {
           "User-Agent": UA,
           Accept: "image/*,application/json,*/*",
+          Referer: "https://mobile-legends.fandom.com/",
         },
         timeout: 45000,
       },
@@ -416,41 +423,33 @@ async function fetchItems() {
 
 async function fetchEmblems() {
   ensureDir(EMBLEM_OUT);
-  const results = [];
-  for (const [id, url] of Object.entries(ROLE_EMBLEM_CDN)) {
-    const dest = path.join(EMBLEM_OUT, `${id}.png`);
-    let ok = false;
-    let source = "";
-    try {
-      await downloadFile(url, dest);
-      ok = true;
-      source = "mlbb.fans";
-    } catch (e) {
-      if (fs.existsSync(dest) && fs.statSync(dest).size > 500) {
-        ok = true;
-        source = "cached";
-      } else {
-        console.warn(`emblem ${id}:`, e.message);
-      }
-    }
-    const size = ok && fs.existsSync(dest) ? fs.statSync(dest).size : 0;
-    results.push({ id, ok, source, size, file: `${id}.png` });
-    console.log(
-      ok ? `✓ emblem ${id} (${source}, ${size}b)` : `✗ emblem ${id} MISSING`,
-    );
-  }
-  const uni = path.join(EMBLEM_OUT, "universal.png");
-  if (fs.existsSync(uni)) {
-    fs.copyFileSync(uni, path.join(EMBLEM_OUT, "phys_common.png"));
-    fs.copyFileSync(uni, path.join(EMBLEM_OUT, "magic_common.png"));
-  }
-  // Craft talent glyphs if missing / stubs
+  // Canonical path: Fandom Moonton icons + MLBB schematic map (never LoL).
   try {
-    execSync(`node "${path.join(ROOT, "scripts", "generate-emblem-icons.mjs")}"`, {
+    execSync(`node "${path.join(ROOT, "scripts", "fetch-mlbb-visuals.mjs")}"`, {
       stdio: "inherit",
     });
   } catch (e) {
-    console.warn("generate-emblem-icons:", e.message);
+    console.warn("fetch-mlbb-visuals:", e.message);
+  }
+  const results = [];
+  for (const id of Object.keys(ROLE_EMBLEM_CDN).concat([
+    "phys_common",
+    "magic_common",
+  ])) {
+    const dest = path.join(EMBLEM_OUT, `${id}.png`);
+    const ok = fs.existsSync(dest) && fs.statSync(dest).size > 500;
+    results.push({
+      id,
+      ok,
+      source: ok ? "fandom+upscale" : "missing",
+      size: ok ? fs.statSync(dest).size : 0,
+      file: `${id}.png`,
+    });
+    console.log(
+      ok
+        ? `✓ emblem ${id} (fandom+upscale, ${fs.statSync(dest).size}b)`
+        : `✗ emblem ${id} MISSING`,
+    );
   }
   return results;
 }
@@ -459,12 +458,20 @@ function ensureMapAsset() {
   ensureDir(MAP_OUT);
   const mapPath = path.join(MAP_OUT, "land_of_dawn.jpg");
   const ok = fs.existsSync(mapPath) && fs.statSync(mapPath).size > 10000;
+  // Guard: reject known LoL-sized leftover if README missing
+  const readme = path.join(MAP_OUT, "README.txt");
+  const mlbbOk =
+    ok &&
+    fs.existsSync(readme) &&
+    fs.readFileSync(readme, "utf8").includes("NOT League of Legends");
   console.log(
-    ok
-      ? `✓ map land_of_dawn.jpg (${fs.statSync(mapPath).size}b)`
-      : "✗ map land_of_dawn.jpg MISSING (TacticalMap uses SVG fallback)",
+    mlbbOk
+      ? `✓ map land_of_dawn.jpg MLBB (${fs.statSync(mapPath).size}b)`
+      : ok
+        ? `⚠ map exists but README missing — re-run fetch-mlbb-visuals`
+        : "✗ map land_of_dawn.jpg MISSING (TacticalMap uses SVG fallback)",
   );
-  return { id: "land_of_dawn", ok, file: "land_of_dawn.jpg" };
+  return { id: "land_of_dawn", ok: mlbbOk || ok, file: "land_of_dawn.jpg" };
 }
 
 async function main() {
