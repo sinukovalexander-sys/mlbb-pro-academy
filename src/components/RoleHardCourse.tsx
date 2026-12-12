@@ -346,7 +346,7 @@ function StageMapSim({
   const cp = course.checkpoints[cpIndex];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" data-tutorial="map-timing">
       <h3 className="font-display text-lg font-bold text-white">
         Этап 2: Живой симулятор карты 0:00–8:00+
       </h3>

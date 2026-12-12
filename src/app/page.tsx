@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import {
+  Bot,
   Crosshair,
   FlaskConical,
+  Link2,
   Map,
   Radar,
   Swords,
@@ -18,6 +20,20 @@ const SECTIONS = [
     desc: "Карта Земли Рассвета, тайминги, жёсткий коуч 0→100%.",
     icon: Map,
     accent: "text-amber-400",
+  },
+  {
+    href: "/duel",
+    title: "1 на 1 против Бота",
+    desc: "Дуэль-симулятор: сценарии брони, урон, советы тренера в 1 клик.",
+    icon: Bot,
+    accent: "text-rose-400",
+  },
+  {
+    href: "/synergies",
+    title: "Связки",
+    desc: "Top-10, трио и 4 тиммейта под твой пик.",
+    icon: Link2,
+    accent: "text-violet-400",
   },
   {
     href: "/trainer",
@@ -38,14 +54,14 @@ const SECTIONS = [
     title: "Драфт и композиции",
     desc: "Контрпики, синергии, топ-композиции патча.",
     icon: Swords,
-    accent: "text-rose-400",
+    accent: "text-rose-300",
   },
   {
     href: "/meta",
     title: "Мета и патч-радар",
     desc: "Тир-лист по ролям + бесплатный апдейт через парсер.",
     icon: Radar,
-    accent: "text-violet-400",
+    accent: "text-cyan-400",
   },
 ];
 
@@ -71,7 +87,7 @@ export default function HomePage() {
             className="h-12 w-12 drop-shadow-[0_0_16px_rgba(245,158,11,0.45)]"
           />
           <p className="font-display text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">
-            Академия Дикий Гусь
+            Академия Дикого Гусь
           </p>
         </div>
         <h1 className="relative mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
@@ -92,7 +108,9 @@ export default function HomePage() {
         </Link>
       </header>
 
-      <RoleHardCourse />
+      <div data-tutorial="role-course">
+        <RoleHardCourse />
+      </div>
 
       <ul className="space-y-3">
         {SECTIONS.map(({ href, title, desc, icon: Icon, accent }) => (

@@ -1,14 +1,26 @@
 "use client";
 
+import { useState } from "react";
 import { DeviceProvider, useDevice } from "@/components/DeviceProvider";
 import { Nav } from "@/components/Nav";
+import { SiteTutorial, replayTutorial } from "@/components/SiteTutorial";
 import { TabletSplash } from "@/components/TabletSplash";
 import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const [splashDone, setSplashDone] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return sessionStorage.getItem("mlbb-splash-seen") === "1";
+    } catch {
+      return false;
+    }
+  });
+
   return (
     <DeviceProvider>
-      <TabletSplash />
+      <TabletSplash onFinished={() => setSplashDone(true)} />
+      <SiteTutorial splashDone={splashDone} />
       <ShellFrame>{children}</ShellFrame>
     </DeviceProvider>
   );
@@ -44,21 +56,33 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
                 height={28}
                 className="h-7 w-7 shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.45)]"
               />
-              <p className="truncate font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-400/95 sm:text-[11px] sm:tracking-[0.16em]">
-                Академия Дикий Гусь
+              <p className="truncate font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-400/95 sm:text-[11px] sm:tracking-[0.14em]">
+                Академия Дикого Гусь
               </p>
             </div>
-            <button
-              type="button"
-              onClick={cycleOverride}
-              className="min-h-11 shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-100"
-              title="Сменить режим отображения"
-            >
-              {label}
-              {mode !== "phone" ? (
-                <span className="ml-1 text-[10px] text-slate-500">(тап)</span>
-              ) : null}
-            </button>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                data-tutorial="guide-button"
+                onClick={() => replayTutorial()}
+                className="min-h-11 rounded-lg border border-white/10 bg-white/5 px-2.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-400/40 hover:text-amber-100"
+                title="Повторить обучение"
+              >
+                ❓ Гид по кнопкам
+              </button>
+              <button
+                type="button"
+                data-tutorial="device-indicator"
+                onClick={cycleOverride}
+                className="min-h-11 shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-100"
+                title="Сменить режим отображения"
+              >
+                {label}
+                {mode !== "phone" ? (
+                  <span className="ml-1 text-[10px] text-slate-500">(тап)</span>
+                ) : null}
+              </button>
+            </div>
           </header>
           <div className="relative z-10 flex-1">{children}</div>
           <Nav />

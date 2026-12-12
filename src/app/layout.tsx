@@ -16,10 +16,10 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Академия Дикий Гусь · Pro MLBB",
+  title: "Академия Дикого Гусь · Pro MLBB",
   description:
-    "Тактический планшет Mobile Legends: роли, карта, предметы, драфт. Жёсткий коуч без воды.",
-  applicationName: "Академия Дикий Гусь",
+    "Тактический планшет Mobile Legends: роли, карта, предметы, драфт, 1v1 против бота. Жёсткий коуч без воды.",
+  applicationName: "Академия Дикого Гусь",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",

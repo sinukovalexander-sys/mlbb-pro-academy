@@ -27,7 +27,7 @@ export default function DraftPage() {
     HEROES.find((h) => h.id === selected) ?? list[0] ?? HEROES[0];
 
   return (
-    <main className="page-shell space-y-5">
+    <main className="page-shell space-y-5" data-tutorial="draft-page">
       <header>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-rose-400">
           Секция 4

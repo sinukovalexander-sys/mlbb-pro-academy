@@ -10,17 +10,42 @@
       <stop offset="0.5" stop-color="#22D3EE"/>
       <stop offset="1" stop-color="#0891B2"/>
     </linearGradient>
+    <radialGradient id="fog" cx="50%" cy="70%" r="55%">
+      <stop stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="0.55" stop-color="#0B1220" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
     <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
       <feMerge>
         <feMergeNode in="b"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
   </defs>
+  <!-- fog / particles base -->
+  <ellipse cx="120" cy="168" rx="88" ry="36" fill="url(#fog)"/>
+  <circle cx="56" cy="150" r="10" fill="#22D3EE" opacity="0.18" filter="url(#soft)"/>
+  <circle cx="186" cy="142" r="12" fill="#F59E0B" opacity="0.16" filter="url(#soft)"/>
+  <circle cx="100" cy="196" r="7" fill="#A5F3FC" opacity="0.22" filter="url(#soft)"/>
   <!-- outer tactical ring -->
   <circle cx="120" cy="120" r="102" stroke="url(#gCyan)" stroke-width="2" opacity="0.55"/>
   <circle cx="120" cy="120" r="92" stroke="url(#gGold)" stroke-width="1.5" opacity="0.4" stroke-dasharray="6 5"/>
+  <!-- left wing -->
+  <g filter="url(#glow)" opacity="0.95">
+    <path d="M78 128 C52 118 34 98 28 78 C42 84 58 92 72 104 C66 92 58 78 56 64 C70 76 86 96 94 118 C90 122 84 126 78 128 Z" fill="#0E1628" stroke="url(#gCyan)" stroke-width="2.2"/>
+    <path d="M74 112 C58 100 46 86 42 72" stroke="url(#gGold)" stroke-width="1.4" opacity="0.75"/>
+    <path d="M80 120 C64 110 50 96 46 82" stroke="url(#gCyan)" stroke-width="1.2" opacity="0.6"/>
+  </g>
+  <!-- right wing -->
+  <g filter="url(#glow)" opacity="0.95">
+    <path d="M162 128 C188 118 206 98 212 78 C198 84 182 92 168 104 C174 92 182 78 184 64 C170 76 154 96 146 118 C150 122 156 126 162 128 Z" fill="#0E1628" stroke="url(#gGold)" stroke-width="2.2"/>
+    <path d="M166 112 C182 100 194 86 198 72" stroke="url(#gCyan)" stroke-width="1.4" opacity="0.75"/>
+    <path d="M160 120 C176 110 190 96 194 82" stroke="url(#gGold)" stroke-width="1.2" opacity="0.6"/>
+  </g>
   <!-- M-Series crown / visor plate -->
   <path d="M48 78 L72 52 H168 L192 78 L176 86 H64 Z" fill="#0B1220" stroke="url(#gGold)" stroke-width="2.5" filter="url(#glow)"/>
   <path d="M78 62 H162 L152 74 H88 Z" fill="url(#gGold)" opacity="0.85"/>

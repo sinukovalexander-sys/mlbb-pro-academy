@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Академия Дикий Гусь",
+    name: "Академия Дикого Гусь",
     short_name: "Дикий Гусь",
     description:
-      "Тактический планшет Pro MLBB: роли, макро, предметы, драфт.",
+      "Тактический планшет Pro MLBB: роли, макро, предметы, драфт, 1v1 бот.",
     start_url: "/",
     display: "standalone",
     background_color: "#090D16",
