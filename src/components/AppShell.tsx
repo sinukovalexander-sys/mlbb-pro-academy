@@ -57,7 +57,7 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
                 className="h-7 w-7 shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.45)]"
               />
               <p className="truncate font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-400/95 sm:text-[11px] sm:tracking-[0.14em]">
-                Академия Дикого Гусь
+                АКАДЕМИЯ ДИКОГО ГУСЯ
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">

@@ -151,3 +151,31 @@ body {
   background: rgba(59, 130, 246, 0.35);
   border-radius: 999px;
 }
+
+.splash-welcome-title {
+  background: linear-gradient(
+    110deg,
+    #fef3c7 0%,
+    #fde68a 18%,
+    #f59e0b 38%,
+    #67e8f9 62%,
+    #fbbf24 82%,
+    #fef3c7 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.55))
+    drop-shadow(0 0 28px rgba(34, 211, 238, 0.35));
+  animation: splash-shimmer 2.4s linear infinite;
+}
+
+@keyframes splash-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}

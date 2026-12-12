@@ -11,3 +11,9 @@
 - Mistake or insight: Единый бренд «АКАДЕМИЯ ДИКОГО ГУСЬ»; туториал стартует только после splashDone + флаг localStorage `wild_goose_tutorial_done`.
 - Rule change: Spotlight-шаги через data-tutorial + navigate между роутами; nav targets стабильны.
 - Do next time: Сначала splash contract, потом onboarding; бренд править сразу в splash/header/meta/PWA.
+
+## 2026-12-12 вЂ” Cinematic splash + brand genitive lock
+- Context: Splash РІС‹РіР»СЏРґРµР» РґРµС€РµРІРѕ; Р±СЂРµРЅРґ РїСѓС‚Р°Р»СЃСЏ РјРµР¶РґСѓ В«Р“РЈРЎР¬/Р“РЈРЎРЇВ» Рё welcome vs in-app.
+- Mistake or insight: Welcome-С„СЂР°Р·Р° С‚РѕР»СЊРєРѕ РЅР° splash/tutorial; РІРЅСѓС‚СЂРё app/meta/PWA вЂ” СЃС‚СЂРѕРіРѕ В«РђРљРђР”Р•РњРРЇ Р”РРљРћР“Рћ Р“РЈРЎРЇВ».
+- Rule change: Splash ~2.5s cinematic contract (particles/radar/laser/shockwave/unfold) + session skip; genitive Р“РЈРЎРЇ РІРµР·РґРµ.
+- Do next time: РЎРЅР°С‡Р°Р»Р° grep РІСЃРµС… РІР°СЂРёР°РЅС‚РѕРІ Р±СЂРµРЅРґР°, РїРѕС‚РѕРј Р°РЅРёРјР°С†РёСЏ; ship buildв†’vercelв†’push РѕРґРЅРёРј РїСЂРѕС…РѕРґРѕРј.

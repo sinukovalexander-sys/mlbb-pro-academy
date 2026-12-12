@@ -82,7 +82,7 @@ const STEPS: Step[] = [
   {
     id: "finish",
     title: "Готово, командир!",
-    body: "Ты освоил кнопки планшета АКАДЕМИЯ ДИКОГО ГУСЬ. Гид всегда доступен в шапке: «❓ Гид по кнопкам».",
+    body: "Ты освоил кнопки планшета АКАДЕМИЯ ДИКОГО ГУСЯ. Гид всегда доступен в шапке: «❓ Гид по кнопкам».",
     target: "[data-tutorial='guide-button']",
     href: "/",
     placement: "bottom",
@@ -236,7 +236,7 @@ export function SiteTutorial({
             animate={{ y: 0, opacity: 1 }}
           >
             <p className="font-display text-lg font-bold text-amber-200">
-              Добро пожаловать в тактический планшет АКАДЕМИЯ ДИКОГО ГУСЬ!
+              ДОБРО ПОЖАЛОВАТЬ В АКАДЕМИЮ ДИКОГО ГУСЯ
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               Покажу 8 кнопок и зон планшета в стиле обучения MLBB: подсветка,

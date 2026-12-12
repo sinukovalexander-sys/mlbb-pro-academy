@@ -87,7 +87,7 @@ export default function HomePage() {
             className="h-12 w-12 drop-shadow-[0_0_16px_rgba(245,158,11,0.45)]"
           />
           <p className="font-display text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">
-            Академия Дикого Гусь
+            АКАДЕМИЯ ДИКОГО ГУСЯ
           </p>
         </div>
         <h1 className="relative mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
