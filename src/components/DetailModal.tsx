@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { HeroAvatar, ItemIcon } from "@/components/GameImage";
 import { getHero } from "@/data/heroes";
 import type { HeroDef, ItemDef, RoleId } from "@/data/types";
@@ -28,20 +29,35 @@ function ModalShell({
   onClose: () => void;
   children: React.ReactNode;
 }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open, onClose]);
 
-  return (
+  // Portal above AppShell stacking (children z-10 < Nav z-50 + backdrop-blur),
+  // otherwise Nav fog covers the lower half of the card on phone + tablet.
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-3 sm:items-center"
+          className="fixed inset-0 z-[120] flex items-end justify-center bg-black/75 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:items-center sm:pb-3"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -50,7 +66,7 @@ function ModalShell({
           <motion.div
             role="dialog"
             aria-modal
-            className="glass-card relative max-h-[88vh] w-full max-w-md overflow-y-auto border-amber-400/25 p-5 shadow-[0_0_40px_rgba(59,130,246,0.25)]"
+            className="relative max-h-[min(88vh,calc(100dvh-5.5rem))] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-amber-400/25 bg-[#0B1220]/96 p-5 shadow-[0_0_40px_rgba(59,130,246,0.25)]"
             initial={{ y: 40, opacity: 0, scale: 0.96 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 24, opacity: 0, scale: 0.97 }}
@@ -60,7 +76,7 @@ function ModalShell({
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white"
+              className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white"
               aria-label="Закрыть"
             >
               <X className="h-5 w-5" />
@@ -69,7 +85,8 @@ function ModalShell({
           </motion.div>
         </motion.div>
       ) : null}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
 
