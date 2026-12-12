@@ -35,13 +35,23 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
         >
           {isWide ? <div className="tablet-edge-glow pointer-events-none absolute inset-0 rounded-[1.35rem]" /> : null}
           <header className="relative z-20 flex items-center justify-between gap-2 border-b border-white/10 px-3 py-2 sm:px-4">
-            <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-400/90">
-              Академия MLBB Pro
-            </p>
+            <div className="flex min-w-0 items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/branding/goose-emblem.svg"
+                alt=""
+                width={28}
+                height={28}
+                className="h-7 w-7 shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.45)]"
+              />
+              <p className="truncate font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-400/95 sm:text-[11px] sm:tracking-[0.16em]">
+                Академия Дикий Гусь
+              </p>
+            </div>
             <button
               type="button"
               onClick={cycleOverride}
-              className="min-h-11 rounded-lg border border-white/10 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-100"
+              className="min-h-11 shrink-0 rounded-lg border border-white/10 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-100"
               title="Сменить режим отображения"
             >
               {label}

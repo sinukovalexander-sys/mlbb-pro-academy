@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { TacticalLayout } from "@/components/AppShell";
 import { HeroDetailModal } from "@/components/DetailModal";
 import { HeroAvatar } from "@/components/GameImage";
 import { HEROES, PRO_COMPS, SYNERGIES } from "@/data/heroes";
 import { ROLES } from "@/data/roles";
-import type { HeroDef, RoleId } from "@/data/types";
+import type { HeroDef, HeroLink, RoleId } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 export default function DraftPage() {
@@ -22,7 +23,8 @@ export default function DraftPage() {
     [roleFilter],
   );
 
-  const hero = HEROES.find((h) => h.id === selected) ?? list[0] ?? HEROES[0];
+  const selectedHero =
+    HEROES.find((h) => h.id === selected) ?? list[0] ?? HEROES[0];
 
   return (
     <main className="page-shell space-y-5">
@@ -32,7 +34,8 @@ export default function DraftPage() {
         </p>
         <h1 className="section-title mt-1">Драфт, контрпики, про-компы</h1>
         <p className="mt-1 text-sm text-slate-400">
-          База героев, как играть в контр, синергии и топ-композиции патча.
+          Выбери героя — правая панель строго под него. Без чужого Атласа в карточке
+          Эстеса.
         </p>
       </header>
 
@@ -55,7 +58,7 @@ export default function DraftPage() {
       <TacticalLayout
         left={
           <>
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7">
               {list.map((h) => (
                 <button
                   key={h.id}
@@ -85,105 +88,197 @@ export default function DraftPage() {
             <p className="text-[11px] text-slate-500">
               Тап — выбрать. Двойной тап — карточка героя.
             </p>
-
-            <article className="glass-card space-y-3 p-4">
-              <button
-                type="button"
-                className="flex w-full items-center gap-4 text-left"
-                onClick={() => setModalHero(hero)}
-              >
-                <HeroAvatar
-                  id={hero.id}
-                  name={hero.name}
-                  size={72}
-                  role={hero.roles[0]}
-                  selected
-                />
-                <div>
-                  <h2 className="font-display text-xl font-bold text-white">
-                    {hero.name}
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Роли:{" "}
-                    {hero.roles
-                      .map((id) => ROLES.find((r) => r.id === id)?.name)
-                      .join(", ")}
-                  </p>
-                </div>
-              </button>
-              <Block title="Контрит" text={hero.counters.join(" · ")} tone="ok" />
-              <Block
-                title="Контрится"
-                text={hero.counteredBy.join(" · ")}
-                tone="bad"
-              />
-              <Block
-                title="Как играть vs контр"
-                text={hero.vsCounter}
-                tone="blue"
-              />
-              <Block title="Коуч" text={hero.tip} tone="gold" />
-            </article>
           </>
         }
         right={
-          <>
-            <section className="space-y-3">
-              <h2 className="font-display text-base font-bold">Про-синергии</h2>
-              {SYNERGIES.map((s) => (
-                <article key={s.id} className="glass-card space-y-2 p-4">
-                  <p className="text-sm font-bold text-amber-300">
-                    {s.heroes.join(" + ")}
-                  </p>
-                  <p className="text-sm text-slate-300">
-                    <span className="font-semibold text-blue-300">Комбо: </span>
-                    {s.combo}
-                  </p>
-                  <p className="text-sm text-slate-400">
-                    <span className="font-semibold text-slate-200">Тайминг: </span>
-                    {s.timing}
-                  </p>
-                </article>
-              ))}
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="font-display text-base font-bold">
-                Топ-5 про-компактов
-              </h2>
-              {PRO_COMPS.map((c) => (
-                <article key={c.id} className="glass-card space-y-2 p-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-semibold text-white">{c.name}</h3>
-                    <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      {c.strategy === "teamfight"
-                        ? "тимфайт"
-                        : c.strategy === "snowball"
-                          ? "снежный ком"
-                          : "протект"}
-                    </span>
-                  </div>
-                  <p className="text-sm text-amber-200/90">
-                    {c.lineup.join(" · ")}
-                  </p>
-                  <p className="text-sm text-slate-300">
-                    <b className="text-slate-100">Ранняя:</b> {c.early}
-                  </p>
-                  <p className="text-sm text-slate-300">
-                    <b className="text-slate-100">Середина:</b> {c.mid}
-                  </p>
-                  <p className="text-sm text-slate-300">
-                    <b className="text-slate-100">Поздняя:</b> {c.late}
-                  </p>
-                </article>
-              ))}
-            </section>
-          </>
+          <DraftHeroPanel
+            key={selectedHero.id}
+            hero={selectedHero}
+            onOpen={() => setModalHero(selectedHero)}
+          />
         }
       />
 
+      <section className="space-y-3">
+        <h2 className="font-display text-base font-bold">Топ-композиции патча</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          {PRO_COMPS.map((c) => (
+            <article key={c.id} className="glass-card space-y-2 p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-semibold text-white">{c.name}</h3>
+                <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  {c.strategy === "teamfight"
+                    ? "тимфайт"
+                    : c.strategy === "snowball"
+                      ? "снежный ком"
+                      : "протект"}
+                </span>
+              </div>
+              <p className="text-sm text-amber-200/90">{c.lineup.join(" · ")}</p>
+              <p className="text-sm text-slate-300">
+                <b className="text-slate-100">Ранняя:</b> {c.early}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-display text-base font-bold">Избранные синергии</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {SYNERGIES.slice(0, 4).map((s) => (
+            <article key={s.id} className="glass-card space-y-1 p-3">
+              <p className="text-sm font-bold text-amber-300">
+                {s.heroes.join(" + ")}
+              </p>
+              <p className="text-xs text-slate-400">{s.combo}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <HeroDetailModal hero={modalHero} onClose={() => setModalHero(null)} />
     </main>
+  );
+}
+
+function DraftHeroPanel({
+  hero,
+  onOpen,
+}: {
+  hero: HeroDef;
+  onOpen: () => void;
+}) {
+  const roleNames = hero.roles
+    .map((id) => ROLES.find((r) => r.id === id)?.name)
+    .filter(Boolean)
+    .join(" · ");
+
+  return (
+    <motion.aside
+      className="space-y-4"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28 }}
+    >
+      <button
+        type="button"
+        onClick={onOpen}
+        className="glass-card flex w-full items-center gap-4 p-4 text-left"
+      >
+        <HeroAvatar
+          id={hero.id}
+          name={hero.name}
+          size={96}
+          role={hero.roles[0]}
+          selected
+        />
+        <div className="min-w-0">
+          <h2 className="font-display text-2xl font-bold text-white">{hero.name}</h2>
+          <p className="mt-1 text-xs text-slate-400">{roleNames}</p>
+          <span
+            className={cn(
+              "mt-2 inline-block rounded-md border px-2 py-0.5 text-[11px] font-bold",
+              hero.tier === "S+"
+                ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
+                : hero.tier === "S"
+                  ? "border-blue-400/50 bg-blue-500/15 text-blue-200"
+                  : hero.tier === "A"
+                    ? "border-white/20 bg-white/5 text-slate-200"
+                    : "border-white/10 bg-white/5 text-slate-500",
+            )}
+          >
+            Тир патча {hero.tier}
+          </span>
+        </div>
+      </button>
+
+      <RelationBlock
+        title="Кого жёстко контрит"
+        tone="ok"
+        items={hero.hardCounters}
+        empty="Нет данных"
+      />
+      <RelationBlock
+        title="Кто контрит (банить/бояться)"
+        tone="bad"
+        items={hero.weakTo}
+        empty="Нет данных"
+        survival={hero.vsCounter}
+      />
+      <RelationBlock
+        title="Лучшие связки"
+        tone="blue"
+        items={hero.synergies.slice(0, 4)}
+        empty="Нет связок"
+      />
+
+      <article className="glass-card space-y-2 p-4">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+          Тайминги и главный совет тренера
+        </p>
+        <ul className="space-y-1.5 text-sm text-slate-200">
+          {hero.powerSpikes.map((line) => (
+            <li key={line} className="flex gap-2">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="border-t border-white/10 pt-3 text-sm font-semibold text-amber-100">
+          {hero.coachTip}
+        </p>
+      </article>
+    </motion.aside>
+  );
+}
+
+function RelationBlock({
+  title,
+  tone,
+  items,
+  empty,
+  survival,
+}: {
+  title: string;
+  tone: "ok" | "bad" | "blue";
+  items: HeroLink[];
+  empty: string;
+  survival?: string;
+}) {
+  const color = {
+    ok: "text-emerald-300",
+    bad: "text-rose-300",
+    blue: "text-blue-300",
+  }[tone];
+
+  return (
+    <article className="glass-card space-y-3 p-4">
+      <p className={cn("text-[11px] font-bold uppercase tracking-wider", color)}>
+        {title}
+      </p>
+      {items.length === 0 ? (
+        <p className="text-sm text-slate-500">{empty}</p>
+      ) : (
+        <ul className="space-y-2.5">
+          {items.map((item) => (
+            <li key={`${title}-${item.id}`} className="flex gap-3">
+              <HeroAvatar id={item.id} name={item.name} size={40} />
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-white">{item.name}</p>
+                <p className="text-xs leading-snug text-slate-400">{item.note}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {survival ? (
+        <p className="border-t border-white/10 pt-2 text-xs leading-relaxed text-slate-300">
+          <span className="font-semibold text-cyan-200">Как выжить: </span>
+          {survival}
+        </p>
+      ) : null}
+    </article>
   );
 }
 
@@ -209,30 +304,5 @@ function FilterChip({
     >
       {label}
     </button>
-  );
-}
-
-function Block({
-  title,
-  text,
-  tone,
-}: {
-  title: string;
-  text: string;
-  tone: "ok" | "bad" | "blue" | "gold";
-}) {
-  const color = {
-    ok: "text-emerald-300",
-    bad: "text-rose-300",
-    blue: "text-blue-300",
-    gold: "text-amber-300",
-  }[tone];
-  return (
-    <div>
-      <p className={cn("text-[11px] font-bold uppercase tracking-wider", color)}>
-        {title}
-      </p>
-      <p className="mt-0.5 text-sm leading-relaxed text-slate-200">{text}</p>
-    </div>
   );
 }

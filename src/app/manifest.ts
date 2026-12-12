@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Академия MLBB Pro",
-    short_name: "Академия MLBB",
+    name: "Академия Дикий Гусь",
+    short_name: "Дикий Гусь",
     description:
-      "Тактическая PWA-академия Mobile Legends: макро, предметы, драфт.",
+      "Тактический планшет Pro MLBB: роли, макро, предметы, драфт.",
     start_url: "/",
     display: "standalone",
     background_color: "#090D16",

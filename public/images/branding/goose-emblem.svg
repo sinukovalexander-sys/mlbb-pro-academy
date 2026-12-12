@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="gGold" x1="40" y1="20" x2="200" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A"/>
+      <stop offset="0.45" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="60" y1="40" x2="180" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5F3FC"/>
+      <stop offset="0.5" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- outer tactical ring -->
+  <circle cx="120" cy="120" r="102" stroke="url(#gCyan)" stroke-width="2" opacity="0.55"/>
+  <circle cx="120" cy="120" r="92" stroke="url(#gGold)" stroke-width="1.5" opacity="0.4" stroke-dasharray="6 5"/>
+  <!-- M-Series crown / visor plate -->
+  <path d="M48 78 L72 52 H168 L192 78 L176 86 H64 Z" fill="#0B1220" stroke="url(#gGold)" stroke-width="2.5" filter="url(#glow)"/>
+  <path d="M78 62 H162 L152 74 H88 Z" fill="url(#gGold)" opacity="0.85"/>
+  <path d="M96 66 H144" stroke="#22D3EE" stroke-width="2" opacity="0.9"/>
+  <!-- visor strip -->
+  <rect x="58" y="88" width="124" height="22" rx="4" fill="#061018" stroke="url(#gCyan)" stroke-width="2"/>
+  <rect x="64" y="94" width="112" height="10" rx="2" fill="url(#gCyan)" opacity="0.35"/>
+  <path d="M70 99 H170" stroke="#ECFEFF" stroke-width="1.2" opacity="0.8"/>
+  <!-- goose head silhouette -->
+  <g filter="url(#glow)">
+    <path d="M92 168 C88 148 96 128 118 118 C128 114 138 116 146 122 C156 130 160 142 156 154 C152 168 140 178 122 180 C104 182 96 176 92 168 Z" fill="#0E1628" stroke="url(#gGold)" stroke-width="3"/>
+    <path d="M146 122 C162 118 178 124 186 136 C190 142 188 148 180 150 C168 152 156 146 148 138 Z" fill="url(#gGold)" stroke="#FDE68A" stroke-width="1.5"/>
+    <circle cx="132" cy="138" r="5.5" fill="#22D3EE"/>
+    <circle cx="133.5" cy="137" r="2" fill="#ECFEFF"/>
+    <!-- neck / body hint -->
+    <path d="M108 178 C100 188 98 200 108 208 C124 218 148 212 156 198" stroke="url(#gCyan)" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  </g>
+  <!-- tactical chevrons -->
+  <path d="M70 200 L120 214 L170 200" stroke="url(#gGold)" stroke-width="2" opacity="0.7"/>
+  <path d="M82 208 L120 220 L158 208" stroke="url(#gCyan)" stroke-width="1.5" opacity="0.55"/>
+</svg>

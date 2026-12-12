@@ -1,7 +1,7 @@
 {
-  "name": "MLBB Pro Academy",
-  "short_name": "MLBB Pro",
-  "description": "Тактическая PWA-академия Mobile Legends: макро, предметы, драфт.",
+  "name": "Академия Дикий Гусь",
+  "short_name": "Дикий Гусь",
+  "description": "Тактический планшет Pro MLBB: роли, макро, предметы, драфт.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#090D16",

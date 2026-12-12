@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T00:15:02.687Z",
+  "updatedAt": "2026-12-12T00:34:57.070Z",
   "heroes": [
     {
       "id": "atlas",
@@ -126,6 +126,195 @@
       "source": "HeroIcon.zip",
       "size": 23529,
       "file": "yve.png"
+    },
+    {
+      "id": "fredrinn",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14144,
+      "file": "fredrinn.png"
+    },
+    {
+      "id": "barats",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16270,
+      "file": "barats.png"
+    },
+    {
+      "id": "ruby",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15088,
+      "file": "ruby.png"
+    },
+    {
+      "id": "claude",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 21849,
+      "file": "claude.png"
+    },
+    {
+      "id": "saber",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 18982,
+      "file": "saber.png"
+    },
+    {
+      "id": "lancelot",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13078,
+      "file": "lancelot.png"
+    },
+    {
+      "id": "franco",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15623,
+      "file": "franco.png"
+    },
+    {
+      "id": "melissa",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15845,
+      "file": "melissa.png"
+    },
+    {
+      "id": "gusion",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14068,
+      "file": "gusion.png"
+    },
+    {
+      "id": "kagura",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14470,
+      "file": "kagura.png"
+    },
+    {
+      "id": "beatrix",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 17127,
+      "file": "beatrix.png"
+    },
+    {
+      "id": "wanwan",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14373,
+      "file": "wanwan.png"
+    },
+    {
+      "id": "julian",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14514,
+      "file": "julian.png"
+    },
+    {
+      "id": "joy",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15524,
+      "file": "joy.png"
+    },
+    {
+      "id": "mathilda",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15120,
+      "file": "mathilda.png"
+    },
+    {
+      "id": "lolita",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 21737,
+      "file": "lolita.png"
+    },
+    {
+      "id": "phoveus",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14447,
+      "file": "phoveus.png"
+    },
+    {
+      "id": "hayabusa",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15017,
+      "file": "hayabusa.png"
+    },
+    {
+      "id": "alice",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16169,
+      "file": "alice.png"
+    },
+    {
+      "id": "brody",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15208,
+      "file": "brody.png"
+    },
+    {
+      "id": "harith",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15025,
+      "file": "harith.png"
+    },
+    {
+      "id": "nana",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16472,
+      "file": "nana.png"
+    },
+    {
+      "id": "minotaur",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16579,
+      "file": "minotaur.png"
+    },
+    {
+      "id": "edith",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15822,
+      "file": "edith.png"
+    },
+    {
+      "id": "yuzhong",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15266,
+      "file": "yuzhong.png"
+    },
+    {
+      "id": "arlott",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 23933,
+      "file": "arlott.png"
+    },
+    {
+      "id": "paquito",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16660,
+      "file": "paquito.png"
     }
   ],
   "items": [
@@ -683,8 +872,8 @@
     }
   ],
   "counts": {
-    "heroesOk": 18,
-    "heroesTotal": 18,
+    "heroesOk": 45,
+    "heroesTotal": 45,
     "itemsOk": 69,
     "itemsTotal": 69
   }

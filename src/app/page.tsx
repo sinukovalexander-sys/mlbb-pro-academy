@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   Crosshair,
@@ -7,6 +9,7 @@ import {
   Swords,
   ChevronRight,
 } from "lucide-react";
+import { RoleHardCourse } from "@/components/RoleHardCourse";
 
 const SECTIONS = [
   {
@@ -33,7 +36,7 @@ const SECTIONS = [
   {
     href: "/draft",
     title: "Драфт и композиции",
-    desc: "Контрпики, синергии, топ-5 про-компактов патча.",
+    desc: "Контрпики, синергии, топ-композиции патча.",
     icon: Swords,
     accent: "text-rose-400",
   },
@@ -48,27 +51,37 @@ const SECTIONS = [
 
 export default function HomePage() {
   return (
-    <main className="page-shell">
-      <header className="relative mb-8 overflow-hidden rounded-3xl border border-amber-400/20 bg-[#0B1220]/80 px-5 pb-8 pt-10 shadow-[0_0_40px_rgba(59,130,246,0.12)]">
+    <main className="page-shell space-y-8">
+      <header className="relative mb-2 overflow-hidden rounded-3xl border border-amber-400/20 bg-[#0B1220]/80 px-5 pb-8 pt-10 shadow-[0_0_40px_rgba(59,130,246,0.12)]">
         <div
           className="pointer-events-none absolute inset-0 opacity-70"
           style={{
             background:
-              "radial-gradient(ellipse at 30% 20%, rgba(245,158,11,0.22), transparent 50%), radial-gradient(ellipse at 80% 60%, rgba(59,130,246,0.2), transparent 45%)",
+              "radial-gradient(ellipse at 30% 20%, rgba(245,158,11,0.22), transparent 50%), radial-gradient(ellipse at 80% 60%, rgba(34,211,238,0.18), transparent 45%)",
           }}
         />
         <div className="pointer-events-none absolute inset-0 neon-grid opacity-30" />
-        <p className="relative font-display text-sm font-semibold uppercase tracking-[0.28em] text-amber-400">
-          Академия MLBB Pro
-        </p>
+        <div className="relative flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/branding/goose-emblem.svg"
+            alt=""
+            width={48}
+            height={48}
+            className="h-12 w-12 drop-shadow-[0_0_16px_rgba(245,158,11,0.45)]"
+          />
+          <p className="font-display text-sm font-semibold uppercase tracking-[0.22em] text-amber-400">
+            Академия Дикий Гусь
+          </p>
+        </div>
         <h1 className="relative mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
-          Тактика M-серии.
+          Тактический планшет.
           <br />
-          Без воды.
+          Pro MLBB.
         </h1>
         <p className="relative mt-3 max-w-md text-sm leading-relaxed text-slate-300">
-          Тактический планшет: карта Земли Рассвета, макро-тесты, контрбай и
-          драфт. Жёсткий коуч — что делать, почему, какая ошибка тебя убивает.
+          Земля Рассвета, макро-тесты, контрбай и драфт. Жёсткий коуч — что
+          делать, почему, какая ошибка тебя убивает.
         </p>
         <Link
           href="/academy"
@@ -78,6 +91,8 @@ export default function HomePage() {
           <ChevronRight className="h-4 w-4" />
         </Link>
       </header>
+
+      <RoleHardCourse />
 
       <ul className="space-y-3">
         {SECTIONS.map(({ href, title, desc, icon: Icon, accent }) => (

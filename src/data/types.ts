@@ -129,11 +129,32 @@ export interface ThreatArchetype {
   focusDps: number;
 }
 
+/** Связь с другим героем (контр / синергия) — всегда через id, не статичный текст чужого героя */
+export interface HeroLink {
+  id: string;
+  name: string;
+  note: string;
+}
+
 export interface HeroDef {
   id: string;
   name: string;
   roles: RoleId[];
+  /** Тир текущего патча для драфт-панели */
+  tier: "S+" | "S" | "A" | "B";
+  /** Кого жёстко контрит */
+  hardCounters: HeroLink[];
+  /** Кто контрит этого героя (банить / бояться) */
+  weakTo: HeroLink[];
+  /** Лучшие связки (обычно 4 тиммейта) */
+  synergies: HeroLink[];
+  /** Пауэр-спайки и тайминги */
+  powerSpikes: string[];
+  /** Главный совет тренера */
+  coachTip: string;
+  /** @deprecated совместимость модалок — имена из hardCounters */
   counters: string[];
+  /** @deprecated совместимость — имена из weakTo */
   counteredBy: string[];
   vsCounter: string;
   tip: string;
