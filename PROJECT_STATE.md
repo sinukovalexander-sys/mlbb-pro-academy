@@ -12,6 +12,7 @@ Next.js 16 + React 19 + Tailwind 4 (`@tailwindcss/postcss`) + framer-motion; Ups
 - AutoTutorialEngine + `prebuild` sync-tutorial + `.cursor/rules/auto-tutorial.mdc`
 - Synergies Top-10: два списка (про / Академия), явные CompSlot роли, валидация 1×роль
 - PRO update: live patch badge (2.2.23), emblems+talents on builds, Live coach, cabinet match review, admin subscriptions, honest Top-10, hero tactics A/B/C ×133
+- UI quality: realistic Land of Dawn map (`public/images/map/land_of_dawn.jpg`), role emblem PNGs (mlbb.fans) + crafted talent glyphs, HeroAlphabetPicker А–Я → auto 6-slot build + BuildWithEmblemsCard, Academy hero strip larger + opens build
 ## Next
 - Claim Upstash DB (expires ~2026-12-15) or move to permanent Redis
 - Replace Telegram placeholder `t.me/wild_goose_sanya` with real handle

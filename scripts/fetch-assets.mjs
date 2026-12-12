@@ -14,7 +14,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const HERO_OUT = path.join(ROOT, "public", "images", "heroes");
 const ITEM_OUT = path.join(ROOT, "public", "images", "items");
+const EMBLEM_OUT = path.join(ROOT, "public", "images", "emblems");
+const MAP_OUT = path.join(ROOT, "public", "images", "map");
 const TMP = path.join(ROOT, "tmp_assets");
+
+const ROLE_EMBLEM_CDN = {
+  marksman: "https://mlbb.fans/images/emblems/marksman.png",
+  assassin: "https://mlbb.fans/images/emblems/assassin.png",
+  tank: "https://mlbb.fans/images/emblems/tank.png",
+  mage: "https://mlbb.fans/images/emblems/mage.png",
+  fighter: "https://mlbb.fans/images/emblems/fighter.png",
+  support: "https://mlbb.fans/images/emblems/support.png",
+  universal: "https://mlbb.fans/images/emblems/universal.png",
+};
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
@@ -402,19 +414,79 @@ async function fetchItems() {
   return results;
 }
 
+async function fetchEmblems() {
+  ensureDir(EMBLEM_OUT);
+  const results = [];
+  for (const [id, url] of Object.entries(ROLE_EMBLEM_CDN)) {
+    const dest = path.join(EMBLEM_OUT, `${id}.png`);
+    let ok = false;
+    let source = "";
+    try {
+      await downloadFile(url, dest);
+      ok = true;
+      source = "mlbb.fans";
+    } catch (e) {
+      if (fs.existsSync(dest) && fs.statSync(dest).size > 500) {
+        ok = true;
+        source = "cached";
+      } else {
+        console.warn(`emblem ${id}:`, e.message);
+      }
+    }
+    const size = ok && fs.existsSync(dest) ? fs.statSync(dest).size : 0;
+    results.push({ id, ok, source, size, file: `${id}.png` });
+    console.log(
+      ok ? `✓ emblem ${id} (${source}, ${size}b)` : `✗ emblem ${id} MISSING`,
+    );
+  }
+  const uni = path.join(EMBLEM_OUT, "universal.png");
+  if (fs.existsSync(uni)) {
+    fs.copyFileSync(uni, path.join(EMBLEM_OUT, "phys_common.png"));
+    fs.copyFileSync(uni, path.join(EMBLEM_OUT, "magic_common.png"));
+  }
+  // Craft talent glyphs if missing / stubs
+  try {
+    execSync(`node "${path.join(ROOT, "scripts", "generate-emblem-icons.mjs")}"`, {
+      stdio: "inherit",
+    });
+  } catch (e) {
+    console.warn("generate-emblem-icons:", e.message);
+  }
+  return results;
+}
+
+function ensureMapAsset() {
+  ensureDir(MAP_OUT);
+  const mapPath = path.join(MAP_OUT, "land_of_dawn.jpg");
+  const ok = fs.existsSync(mapPath) && fs.statSync(mapPath).size > 10000;
+  console.log(
+    ok
+      ? `✓ map land_of_dawn.jpg (${fs.statSync(mapPath).size}b)`
+      : "✗ map land_of_dawn.jpg MISSING (TacticalMap uses SVG fallback)",
+  );
+  return { id: "land_of_dawn", ok, file: "land_of_dawn.jpg" };
+}
+
 async function main() {
   console.log("MLBB asset fetch →", ROOT);
   const heroes = await fetchHeroes();
   const items = await fetchItems();
+  const emblems = await fetchEmblems();
+  const map = ensureMapAsset();
   const manifest = {
     updatedAt: new Date().toISOString(),
     heroes,
     items,
+    emblems,
+    map,
     counts: {
       heroesOk: heroes.filter((h) => h.ok).length,
       heroesTotal: heroes.length,
       itemsOk: items.filter((i) => i.ok).length,
       itemsTotal: items.length,
+      emblemsOk: emblems.filter((e) => e.ok).length,
+      emblemsTotal: emblems.length,
+      mapOk: map.ok ? 1 : 0,
     },
   };
   ensureDir(path.join(ROOT, "public", "images"));

@@ -1,7 +1,7 @@
 {
-  "TUTORIAL_HASH": "a84e3272f9af4938",
-  "generatedAt": "2026-12-12T20:48:29.014Z",
-  "count": 37,
+  "TUTORIAL_HASH": "f00d5b2174758cc6",
+  "generatedAt": "2026-12-12T21:06:44.191Z",
+  "count": 38,
   "items": [
     {
       "id": "device-indicator",
@@ -161,6 +161,11 @@
     {
       "id": "Переключить раскладку телефон/планшет/ПК",
       "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Пикер героев А–Я",
+      "file": "src/components/HeroAlphabetPicker.tsx",
       "kind": "tutorial"
     },
     {

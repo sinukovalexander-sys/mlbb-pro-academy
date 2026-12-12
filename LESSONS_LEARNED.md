@@ -66,3 +66,9 @@
 - Mistake or insight: Next 16 `cacheComponents` rejects `export const runtime = "nodejs"` on route handlers � remove it. Client pages must not import Redis/fs stores; split `types.ts`.
 - Rule change: prebuild = sync-tutorial + fetch-patch; optional OCR via env, never crash.
 - Do next time: Generate emblem/tactics/builds via one script before wiring UI; keep server stores behind `/api`.
+
+## 2026-12-12 — UI stubs lose trust faster than missing features
+- Context: Карта = чёрная сетка, таланты = «T1 Жизненная…» квадраты, генератор предметов без выбора героя.
+- Mistake or insight: Игрок MLBB сравнивает с клиентом игры за 2 секунды; абстрактный SVG/серые боксы = «пустой продукт», даже если логика сборки есть.
+- Rule change: Карта — фото/иллюстрация Land of Dawn + оверлей чипов; эмблемы — CDN PNG; таланты — круглые glyph SVG не меньше item icons; Items counter — HeroAlphabetPicker А–Я → сразу 6 слотов из builds.json.
+- Do next time: Сначала ассеты в public/images, потом CSS size; кнопка «рекомендованный набор» всегда привязана к selectedHero.

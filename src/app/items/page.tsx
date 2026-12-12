@@ -4,9 +4,11 @@ import { useMemo, useState } from "react";
 import { TacticalLayout } from "@/components/AppShell";
 import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
 import { ItemDetailModal } from "@/components/DetailModal";
+import { HeroAlphabetPicker } from "@/components/HeroAlphabetPicker";
 import { ItemIcon } from "@/components/GameImage";
 import { RolePicker } from "@/components/RolePicker";
-import { heroesByRole } from "@/data/heroes";
+import { getHeroBuild } from "@/data/emblems";
+import { HEROES, heroesByRole } from "@/data/heroes";
 import {
   ITEM_CATEGORIES,
   ITEMS,
@@ -15,12 +17,21 @@ import {
   getItem,
   searchItems,
 } from "@/data/items";
-import type { ItemCategory, ItemDef, RoleId, ThreatId } from "@/data/types";
+import type { HeroDef, ItemCategory, ItemDef, RoleId, ThreatId } from "@/data/types";
 import { cn } from "@/lib/utils";
 
 const EMPTY = ["", "", "", "", "", ""];
 
 type PageMode = "encyclopedia" | "counter";
+
+function bootsFirst(ids: string[]): string[] {
+  const boots = ids.filter((id) => {
+    const it = getItem(id);
+    return it?.category === "boots" || id.includes("boot") || id.includes("retri");
+  });
+  const rest = ids.filter((id) => !boots.includes(id));
+  return [...boots, ...rest].slice(0, 6);
+}
 
 export default function ItemsPage() {
   const [mode, setMode] = useState<PageMode>("encyclopedia");
@@ -31,8 +42,12 @@ export default function ItemsPage() {
   const [slots, setSlots] = useState<string[]>([...EMPTY]);
   const [activeSlot, setActiveSlot] = useState(0);
   const [modalItem, setModalItem] = useState<ItemDef | null>(null);
+  const [selectedHero, setSelectedHero] = useState<HeroDef | null>(
+    () => heroesByRole("gold")[0] || HEROES[0] || null,
+  );
 
   const threat = THREATS.find((t) => t.id === threatId)!;
+  const heroBuild = selectedHero ? getHeroBuild(selectedHero.id) : null;
 
   const filtered = useMemo(
     () => searchItems(query, category),
@@ -81,7 +96,26 @@ export default function ItemsPage() {
     setSlot(index, "");
   }
 
+  function applyHeroBuild(hero: HeroDef) {
+    setSelectedHero(hero);
+    if (hero.roles[0]) setRole(hero.roles[0]);
+    const build = getHeroBuild(hero.id);
+    const ids = build?.primary.itemIds?.length
+      ? bootsFirst(build.primary.itemIds)
+      : threat.recommendedItemIds.slice(0, 6);
+    const next = [...EMPTY];
+    ids.forEach((id, i) => {
+      next[i] = id;
+    });
+    setSlots(next);
+    setActiveSlot(0);
+  }
+
   function loadRecommended() {
+    if (selectedHero) {
+      applyHeroBuild(selectedHero);
+      return;
+    }
     const ids = threat.recommendedItemIds.slice(0, 6);
     const next = [...EMPTY];
     ids.forEach((id, i) => {
@@ -216,10 +250,30 @@ export default function ItemsPage() {
         <>
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-              Твоя роль
+              Твоя роль (фильтр пула)
             </p>
-            <RolePicker value={role} onChange={setRole} />
+            <RolePicker
+              value={role}
+              onChange={(r) => {
+                setRole(r);
+              }}
+            />
           </div>
+
+          <section className="glass-card space-y-3 p-4">
+            <h2 className="font-display text-base font-bold text-white">
+              Выбери героя — сразу 6 слотов + эмблема
+            </h2>
+            <p className="text-sm text-slate-400">
+              А–Я по русскому имени, поиск, все {HEROES.length} героев. Клик =
+              полный рекомендованный билд в слоты.
+            </p>
+            <HeroAlphabetPicker
+              selectedId={selectedHero?.id}
+              roleFilter={role}
+              onSelect={applyHeroBuild}
+            />
+          </section>
 
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -250,7 +304,9 @@ export default function ItemsPage() {
             onClick={loadRecommended}
             className="min-h-11 w-full rounded-xl border border-blue-400/40 bg-blue-500/10 text-sm font-bold text-blue-200"
           >
-            Загрузить рекомендованный набор
+            {selectedHero
+              ? `Загрузить рекомендованный набор · ${selectedHero.name}`
+              : "Загрузить рекомендованный набор"}
           </button>
 
           <div className="space-y-3">
@@ -383,52 +439,55 @@ export default function ItemsPage() {
                   />
                 </section>
                 <p className="text-center text-[11px] text-slate-500">
-                  Оценка грубая (учебная). Роль влияет на приоритет слотов, не на
-                  формулу напрямую.
+                  Оценка грубая (учебная). Герой — основной источник 6 слотов;
+                  угроза влияет на TTL.
                   {stats.hasWon ? " Ветер природы учтён как окно иммуна." : ""}
                 </p>
 
-                <BuildWithEmblemsCard
-                  heroId={
-                    heroesByRole(role)[0]?.id || "layla"
-                  }
-                  heroName={heroesByRole(role)[0]?.name}
-                  compact
-                />
+                {selectedHero ? (
+                  <BuildWithEmblemsCard
+                    heroId={selectedHero.id}
+                    heroName={selectedHero.name}
+                    build={heroBuild}
+                  />
+                ) : null}
+
                 <section className="space-y-3">
                   <h2 className="font-display text-base font-bold text-white">
                     Почему эти предметы
                   </h2>
-                  {threat.recommendedItemIds.map((id) => {
-                    const item = getItem(id);
-                    if (!item) return null;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => setModalItem(item)}
-                        className="glass-card block w-full space-y-2 p-4 text-left transition hover:border-amber-400/30"
-                      >
-                        <div className="flex items-center gap-3">
-                          <ItemIcon id={item.id} name={item.name} size={40} />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-baseline justify-between gap-2">
-                              <h3 className="font-semibold text-amber-300">
-                                {item.name}
-                              </h3>
-                              <span className="text-xs text-slate-500">
-                                {item.cost} зол.
-                              </span>
+                  {(heroBuild?.primary.itemIds || threat.recommendedItemIds).map(
+                    (id) => {
+                      const item = getItem(id);
+                      if (!item) return null;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => setModalItem(item)}
+                          className="glass-card block w-full space-y-2 p-4 text-left transition hover:border-amber-400/30"
+                        >
+                          <div className="flex items-center gap-3">
+                            <ItemIcon id={item.id} name={item.name} size={40} />
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-baseline justify-between gap-2">
+                                <h3 className="font-semibold text-amber-300">
+                                  {item.name}
+                                </h3>
+                                <span className="text-xs text-slate-500">
+                                  {item.cost} зол.
+                                </span>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                        <p className="text-sm text-slate-300">
-                          <span className="font-bold text-blue-300">Почему: </span>
-                          {item.why}
-                        </p>
-                      </button>
-                    );
-                  })}
+                          <p className="text-sm text-slate-300">
+                            <span className="font-bold text-blue-300">Почему: </span>
+                            {item.why}
+                          </p>
+                        </button>
+                      );
+                    },
+                  )}
                 </section>
               </>
             }

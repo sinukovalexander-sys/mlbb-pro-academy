@@ -12,7 +12,8 @@
     "fetch-patch": "python scraper/fetch_latest_data.py",
     "generate-pro": "node scripts/generate-pro-update.mjs",
     "generate-heroes": "node scripts/generate-heroes-db.mjs",
-    "fetch-assets": "node scripts/fetch-assets.mjs"
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "generate-emblems": "node scripts/generate-emblem-icons.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.41.1",

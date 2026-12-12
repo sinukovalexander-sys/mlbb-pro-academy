@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { TacticalLayout } from "@/components/AppShell";
+import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
 import { CoachPanel } from "@/components/CoachPanel";
 import { HeroAvatar } from "@/components/GameImage";
 import { HeroDetailModal } from "@/components/DetailModal";
@@ -18,6 +19,7 @@ export default function AcademyPage() {
   const [role, setRole] = useState<RoleId>("jungle");
   const [timingId, setTimingId] = useState<TimingId>("start");
   const [modalHero, setModalHero] = useState<HeroDef | null>(null);
+  const [selectedHero, setSelectedHero] = useState<HeroDef | null>(null);
 
   const timing = useMemo(
     () => TIMINGS.find((t) => t.timingId === timingId) ?? TIMINGS[0],
@@ -27,9 +29,19 @@ export default function AcademyPage() {
   const guide = getGuide(role);
   const roleMeta = getRole(role);
   const roleHeroes = useMemo(
-    () => HEROES.filter((h) => h.roles.includes(role)).slice(0, 8),
+    () =>
+      HEROES.filter((h) => h.roles.includes(role)).sort((a, b) => {
+        const tierRank = (t: string) =>
+          t === "S+" ? 0 : t === "S" ? 1 : t === "A" ? 2 : t === "B" ? 3 : 4;
+        return tierRank(a.tier) - tierRank(b.tier) || a.name.localeCompare(b.name, "ru");
+      }),
     [role],
   );
+
+  function pickHero(h: HeroDef) {
+    setSelectedHero(h);
+    setModalHero(h);
+  }
 
   return (
     <main className="page-shell space-y-5">
@@ -43,7 +55,13 @@ export default function AcademyPage() {
         </p>
       </header>
 
-      <RolePicker value={role} onChange={setRole} />
+      <RolePicker
+        value={role}
+        onChange={(r) => {
+          setRole(r);
+          setSelectedHero(null);
+        }}
+      />
 
       <div className="phone-tabs-scroll flex gap-2 overflow-x-auto pb-1" role="tablist">
         {TIMING_ORDER.map((id) => {
@@ -81,29 +99,51 @@ export default function AcademyPage() {
             </p>
             <section>
               <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                Персонажи роли
+                Персонажи роли ({roleHeroes.length})
               </h2>
-              <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-                {roleHeroes.map((h) => (
-                  <button
-                    key={h.id}
-                    type="button"
-                    onClick={() => setModalHero(h)}
-                    className="carbon-slot flex flex-col items-center gap-1 rounded-xl border border-white/10 p-2 transition hover:border-amber-400/40"
-                  >
-                    <HeroAvatar
-                      id={h.id}
-                      name={h.name}
-                      size={52}
-                      role={h.roles[0]}
-                    />
-                    <span className="truncate text-[10px] font-semibold text-slate-300">
-                      {h.name}
-                    </span>
-                  </button>
-                ))}
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+                {roleHeroes.map((h) => {
+                  const active = selectedHero?.id === h.id;
+                  return (
+                    <button
+                      key={h.id}
+                      type="button"
+                      onClick={() => pickHero(h)}
+                      className={cn(
+                        "carbon-slot flex flex-col items-center gap-1.5 rounded-xl border p-2.5 transition",
+                        active
+                          ? "border-amber-400/60 bg-amber-400/10"
+                          : "border-white/10 hover:border-amber-400/40",
+                      )}
+                    >
+                      <HeroAvatar
+                        id={h.id}
+                        name={h.name}
+                        size={72}
+                        role={h.roles[0]}
+                        selected={active}
+                      />
+                      <span className="truncate text-[11px] font-semibold text-slate-200">
+                        {h.name}
+                      </span>
+                      <span className="text-[10px] font-bold text-amber-300/90">
+                        {h.tier}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </section>
+            {selectedHero ? (
+              <BuildWithEmblemsCard
+                heroId={selectedHero.id}
+                heroName={selectedHero.name}
+              />
+            ) : (
+              <p className="text-sm text-slate-500">
+                Тапни героя — откроется сборка (6 предметов + эмблема + таланты).
+              </p>
+            )}
           </>
         }
         right={

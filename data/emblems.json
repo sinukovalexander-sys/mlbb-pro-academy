@@ -1,231 +1,231 @@
 {
-  "updatedAt": "2026-12-12",
-  "types": [
-    {
-      "id": "phys_common",
-      "name": "Физ. общий",
-      "color": "#f59e0b",
-      "kind": "common",
-      "icon": "/images/emblems/phys_common.svg"
-    },
-    {
-      "id": "magic_common",
-      "name": "Маг. общий",
-      "color": "#a78bfa",
-      "kind": "common",
-      "icon": "/images/emblems/magic_common.svg"
-    },
-    {
-      "id": "tank",
-      "name": "Танк",
-      "color": "#64748b",
-      "kind": "role",
-      "icon": "/images/emblems/tank.svg"
-    },
-    {
-      "id": "assassin",
-      "name": "Ассасин",
-      "color": "#f43f5e",
-      "kind": "role",
-      "icon": "/images/emblems/assassin.svg"
-    },
-    {
-      "id": "mage",
-      "name": "Маг",
-      "color": "#8b5cf6",
-      "kind": "role",
-      "icon": "/images/emblems/mage.svg"
-    },
-    {
-      "id": "fighter",
-      "name": "Боец",
-      "color": "#ef4444",
-      "kind": "role",
-      "icon": "/images/emblems/fighter.svg"
-    },
-    {
-      "id": "support",
-      "name": "Поддержка",
-      "color": "#22c55e",
-      "kind": "role",
-      "icon": "/images/emblems/support.svg"
-    },
-    {
-      "id": "marksman",
-      "name": "Стрелок",
-      "color": "#38bdf8",
-      "kind": "role",
-      "icon": "/images/emblems/marksman.svg"
-    }
-  ],
-  "talents": [
-    {
-      "id": "t1_thrill",
-      "tier": 1,
-      "name": "Жажда боя",
-      "desc": "+адапт. атака",
-      "icon": "/images/emblems/t1_thrill.svg"
-    },
-    {
-      "id": "t1_agility",
-      "tier": 1,
-      "name": "Ловкость",
-      "desc": "+скорость атаки",
-      "icon": "/images/emblems/t1_agility.svg"
-    },
-    {
-      "id": "t1_vitality",
-      "tier": 1,
-      "name": "Жизненная сила",
-      "desc": "+ХП",
-      "icon": "/images/emblems/t1_vitality.svg"
-    },
-    {
-      "id": "t1_firmness",
-      "tier": 1,
-      "name": "Твёрдость",
-      "desc": "+физ. защита",
-      "icon": "/images/emblems/t1_firmness.svg"
-    },
-    {
-      "id": "t1_magic_resist",
-      "tier": 1,
-      "name": "Маг. стойкость",
-      "desc": "+маг. защита",
-      "icon": "/images/emblems/t1_magic_resist.svg"
-    },
-    {
-      "id": "t1_fatal",
-      "tier": 1,
-      "name": "Смертельный удар",
-      "desc": "+крит",
-      "icon": "/images/emblems/t1_fatal.svg"
-    },
-    {
-      "id": "t1_breadth",
-      "tier": 1,
-      "name": "Широта духа",
-      "desc": "+мана / реген",
-      "icon": "/images/emblems/t1_breadth.svg"
-    },
-    {
-      "id": "t1_swift",
-      "tier": 1,
-      "name": "Стремительность",
-      "desc": "+скорость",
-      "icon": "/images/emblems/t1_swift.svg"
-    },
-    {
-      "id": "t2_invasion",
-      "tier": 2,
-      "name": "Вторжение",
-      "desc": "пенетрация",
-      "icon": "/images/emblems/t2_invasion.svg"
-    },
-    {
-      "id": "t2_festival",
-      "tier": 2,
-      "name": "Фестиваль крови",
-      "desc": "вампир",
-      "icon": "/images/emblems/t2_festival.svg"
-    },
-    {
-      "id": "t2_weapons",
-      "tier": 2,
-      "name": "Мастер оружия",
-      "desc": "урон по строениям",
-      "icon": "/images/emblems/t2_weapons.svg"
-    },
-    {
-      "id": "t2_lethal",
-      "tier": 2,
-      "name": "Смертоносность",
-      "desc": "крит урон",
-      "icon": "/images/emblems/t2_lethal.svg"
-    },
-    {
-      "id": "t2_bargain",
-      "tier": 2,
-      "name": "Выгодная сделка",
-      "desc": "экономия золота",
-      "icon": "/images/emblems/t2_bargain.svg"
-    },
-    {
-      "id": "t2_pull",
-      "tier": 2,
-      "name": "Притяжение",
-      "desc": "контроль",
-      "icon": "/images/emblems/t2_pull.svg"
-    },
-    {
-      "id": "t2_focus",
-      "tier": 2,
-      "name": "Фокус",
-      "desc": "кд скиллов",
-      "icon": "/images/emblems/t2_focus.svg"
-    },
-    {
-      "id": "t2_backbone",
-      "tier": 2,
-      "name": "Хребет",
-      "desc": "щит / ХП",
-      "icon": "/images/emblems/t2_backbone.svg"
-    },
-    {
-      "id": "t3_killing_spree",
-      "tier": 3,
-      "name": "Серия убийств",
-      "desc": "снежный ком",
-      "icon": "/images/emblems/t3_killing_spree.svg"
-    },
-    {
-      "id": "t3_weakness",
-      "tier": 3,
-      "name": "В поисках слабости",
-      "desc": "пен / крит",
-      "icon": "/images/emblems/t3_weakness.svg"
-    },
-    {
-      "id": "t3_immobilize",
-      "tier": 3,
-      "name": "Обездвиживание",
-      "desc": "контроль+",
-      "icon": "/images/emblems/t3_immobilize.svg"
-    },
-    {
-      "id": "t3_quantum",
-      "tier": 3,
-      "name": "Квантовая зарядка",
-      "desc": "кд / темп",
-      "icon": "/images/emblems/t3_quantum.svg"
-    },
-    {
-      "id": "t3_brave",
-      "tier": 3,
-      "name": "Храбрый смэгл",
-      "desc": "щит после скилла",
-      "icon": "/images/emblems/t3_brave.svg"
-    },
-    {
-      "id": "t3_focus_fire",
-      "tier": 3,
-      "name": "Сосредоточенный огонь",
-      "desc": "урон в цель",
-      "icon": "/images/emblems/t3_focus_fire.svg"
-    },
-    {
-      "id": "t3_impure",
-      "tier": 3,
-      "name": "Нечистая ярость",
-      "desc": "антихил / бурст",
-      "icon": "/images/emblems/t3_impure.svg"
-    },
-    {
-      "id": "t3_lethal_ignition",
-      "tier": 3,
-      "name": "Смертельное возгорание",
-      "desc": "DoT зона",
-      "icon": "/images/emblems/t3_lethal_ignition.svg"
-    }
-  ]
+    "updatedAt":  "2026-12-12",
+    "types":  [
+                  {
+                      "id":  "phys_common",
+                      "name":  "Физ. общий",
+                      "color":  "#f59e0b",
+                      "kind":  "common",
+                      "icon":  "/images/emblems/phys_common.png"
+                  },
+                  {
+                      "id":  "magic_common",
+                      "name":  "Маг. общий",
+                      "color":  "#a78bfa",
+                      "kind":  "common",
+                      "icon":  "/images/emblems/magic_common.png"
+                  },
+                  {
+                      "id":  "tank",
+                      "name":  "Танк",
+                      "color":  "#64748b",
+                      "kind":  "role",
+                      "icon":  "/images/emblems/tank.png"
+                  },
+                  {
+                      "id":  "assassin",
+                      "name":  "Ассасин",
+                      "color":  "#f43f5e",
+                      "kind":  "role",
+                      "icon":  "/images/emblems/assassin.png"
+                  },
+                  {
+                      "id":  "mage",
+                      "name":  "Маг",
+                      "color":  "#8b5cf6",
+                      "kind":  "role",
+                      "icon":  "/images/emblems/mage.png"
+                  },
+                  {
+                      "id":  "fighter",
+                      "name":  "Боец",
+                      "color":  "#ef4444",
+                      "kind":  "role",
+                      "icon":  "/images/emblems/fighter.png"
+                  },
+                  {
+                      "id":  "support",
+                      "name":  "Поддержка",
+                      "color":  "#22c55e",
+                      "kind":  "role",
+                      "icon":  "/images/emblems/support.png"
+                  },
+                  {
+                      "id":  "marksman",
+                      "name":  "Стрелок",
+                      "color":  "#38bdf8",
+                      "kind":  "role",
+                      "icon":  "/images/emblems/marksman.png"
+                  }
+              ],
+    "talents":  [
+                    {
+                        "id":  "t1_thrill",
+                        "tier":  1,
+                        "name":  "Жажда боя",
+                        "desc":  "+адапт. атака",
+                        "icon":  "/images/emblems/t1_thrill.svg"
+                    },
+                    {
+                        "id":  "t1_agility",
+                        "tier":  1,
+                        "name":  "Ловкость",
+                        "desc":  "+скорость атаки",
+                        "icon":  "/images/emblems/t1_agility.svg"
+                    },
+                    {
+                        "id":  "t1_vitality",
+                        "tier":  1,
+                        "name":  "Жизненная сила",
+                        "desc":  "+ХП",
+                        "icon":  "/images/emblems/t1_vitality.svg"
+                    },
+                    {
+                        "id":  "t1_firmness",
+                        "tier":  1,
+                        "name":  "Твёрдость",
+                        "desc":  "+физ. защита",
+                        "icon":  "/images/emblems/t1_firmness.svg"
+                    },
+                    {
+                        "id":  "t1_magic_resist",
+                        "tier":  1,
+                        "name":  "Маг. стойкость",
+                        "desc":  "+маг. защита",
+                        "icon":  "/images/emblems/t1_magic_resist.svg"
+                    },
+                    {
+                        "id":  "t1_fatal",
+                        "tier":  1,
+                        "name":  "Смертельный удар",
+                        "desc":  "+крит",
+                        "icon":  "/images/emblems/t1_fatal.svg"
+                    },
+                    {
+                        "id":  "t1_breadth",
+                        "tier":  1,
+                        "name":  "Широта духа",
+                        "desc":  "+мана / реген",
+                        "icon":  "/images/emblems/t1_breadth.svg"
+                    },
+                    {
+                        "id":  "t1_swift",
+                        "tier":  1,
+                        "name":  "Стремительность",
+                        "desc":  "+скорость",
+                        "icon":  "/images/emblems/t1_swift.svg"
+                    },
+                    {
+                        "id":  "t2_invasion",
+                        "tier":  2,
+                        "name":  "Вторжение",
+                        "desc":  "пенетрация",
+                        "icon":  "/images/emblems/t2_invasion.svg"
+                    },
+                    {
+                        "id":  "t2_festival",
+                        "tier":  2,
+                        "name":  "Фестиваль крови",
+                        "desc":  "вампир",
+                        "icon":  "/images/emblems/t2_festival.svg"
+                    },
+                    {
+                        "id":  "t2_weapons",
+                        "tier":  2,
+                        "name":  "Мастер оружия",
+                        "desc":  "урон по строениям",
+                        "icon":  "/images/emblems/t2_weapons.svg"
+                    },
+                    {
+                        "id":  "t2_lethal",
+                        "tier":  2,
+                        "name":  "Смертоносность",
+                        "desc":  "крит урон",
+                        "icon":  "/images/emblems/t2_lethal.svg"
+                    },
+                    {
+                        "id":  "t2_bargain",
+                        "tier":  2,
+                        "name":  "Выгодная сделка",
+                        "desc":  "экономия золота",
+                        "icon":  "/images/emblems/t2_bargain.svg"
+                    },
+                    {
+                        "id":  "t2_pull",
+                        "tier":  2,
+                        "name":  "Притяжение",
+                        "desc":  "контроль",
+                        "icon":  "/images/emblems/t2_pull.svg"
+                    },
+                    {
+                        "id":  "t2_focus",
+                        "tier":  2,
+                        "name":  "Фокус",
+                        "desc":  "кд скиллов",
+                        "icon":  "/images/emblems/t2_focus.svg"
+                    },
+                    {
+                        "id":  "t2_backbone",
+                        "tier":  2,
+                        "name":  "Хребет",
+                        "desc":  "щит / ХП",
+                        "icon":  "/images/emblems/t2_backbone.svg"
+                    },
+                    {
+                        "id":  "t3_killing_spree",
+                        "tier":  3,
+                        "name":  "Серия убийств",
+                        "desc":  "снежный ком",
+                        "icon":  "/images/emblems/t3_killing_spree.svg"
+                    },
+                    {
+                        "id":  "t3_weakness",
+                        "tier":  3,
+                        "name":  "В поисках слабости",
+                        "desc":  "пен / крит",
+                        "icon":  "/images/emblems/t3_weakness.svg"
+                    },
+                    {
+                        "id":  "t3_immobilize",
+                        "tier":  3,
+                        "name":  "Обездвиживание",
+                        "desc":  "контроль+",
+                        "icon":  "/images/emblems/t3_immobilize.svg"
+                    },
+                    {
+                        "id":  "t3_quantum",
+                        "tier":  3,
+                        "name":  "Квантовая зарядка",
+                        "desc":  "кд / темп",
+                        "icon":  "/images/emblems/t3_quantum.svg"
+                    },
+                    {
+                        "id":  "t3_brave",
+                        "tier":  3,
+                        "name":  "Храбрый смэгл",
+                        "desc":  "щит после скилла",
+                        "icon":  "/images/emblems/t3_brave.svg"
+                    },
+                    {
+                        "id":  "t3_focus_fire",
+                        "tier":  3,
+                        "name":  "Сосредоточенный огонь",
+                        "desc":  "урон в цель",
+                        "icon":  "/images/emblems/t3_focus_fire.svg"
+                    },
+                    {
+                        "id":  "t3_impure",
+                        "tier":  3,
+                        "name":  "Нечистая ярость",
+                        "desc":  "антихил / бурст",
+                        "icon":  "/images/emblems/t3_impure.svg"
+                    },
+                    {
+                        "id":  "t3_lethal_ignition",
+                        "tier":  3,
+                        "name":  "Смертельное возгорание",
+                        "desc":  "DoT зона",
+                        "icon":  "/images/emblems/t3_lethal_ignition.svg"
+                    }
+                ]
 }

@@ -1,6 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-  <rect x="8" y="8" width="80" height="80" rx="16" fill="#0B1220" stroke="#38bdf8" stroke-width="3"/>
-  <text x="48" y="42" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#38bdf8">T2</text>
-  <text x="48" y="64" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#e2e8f0">Притяжение</text>
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img">
+  <defs>
+    <radialGradient id="bg_t2_pull" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#0c0a1c" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="soft_t2_pull" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#a5b4fc" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="url(#bg_t2_pull)" stroke="#818cf8" stroke-width="5"/>
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#a5b4fc" stroke-width="1.5" opacity="0.55"/>
+  <g filter="url(#soft_t2_pull)"><circle cx="64" cy="64" r="10" fill="#6366f1"/><path d="M64 34 V48 M64 80 V94 M34 64 H48 M80 64 H94" stroke="#c7d2fe" stroke-width="6" stroke-linecap="round"/><path d="M44 44 L54 54 M84 44 L74 54 M44 84 L54 74 M84 84 L74 74" stroke="#a5b4fc" stroke-width="5" stroke-linecap="round"/></g>
 </svg>

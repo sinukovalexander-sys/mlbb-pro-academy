@@ -279,6 +279,11 @@ function StageHeroPool({
   rest: { id: string; name: string; tier: string; roles: RoleId[] }[];
   onNext: () => void;
 }) {
+  const [picked, setPicked] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
+
   return (
     <div className="space-y-4">
       <h3 className="font-display text-lg font-bold text-white">
@@ -290,16 +295,29 @@ function StageHeroPool({
         </p>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
           {topPicks.map((h) => (
-            <div
+            <button
               key={h.id}
-              className="carbon-slot flex flex-col items-center gap-1 rounded-xl border border-amber-400/30 p-2"
+              type="button"
+              onClick={() => setPicked({ id: h.id, name: h.name })}
+              className={cn(
+                "carbon-slot flex flex-col items-center gap-1 rounded-xl border p-2 transition",
+                picked?.id === h.id
+                  ? "border-amber-400/60 bg-amber-400/10"
+                  : "border-amber-400/30 hover:border-amber-400/50",
+              )}
             >
-              <HeroAvatar id={h.id} name={h.name} size={56} role={h.roles[0]} selected />
+              <HeroAvatar
+                id={h.id}
+                name={h.name}
+                size={68}
+                role={h.roles[0]}
+                selected={picked?.id === h.id}
+              />
               <span className="truncate text-[10px] font-semibold text-slate-200">
                 {h.name}
               </span>
               <span className="text-[9px] font-bold text-amber-300">{h.tier}</span>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -309,17 +327,37 @@ function StageHeroPool({
         </p>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
           {rest.map((h) => (
-            <div
+            <button
               key={h.id}
-              className="carbon-slot flex flex-col items-center gap-1 rounded-xl border border-white/10 p-2"
+              type="button"
+              onClick={() => setPicked({ id: h.id, name: h.name })}
+              className={cn(
+                "carbon-slot flex flex-col items-center gap-1 rounded-xl border p-2 transition",
+                picked?.id === h.id
+                  ? "border-cyan-400/50 bg-cyan-500/10"
+                  : "border-white/10 hover:border-cyan-400/40",
+              )}
             >
-              <HeroAvatar id={h.id} name={h.name} size={48} role={h.roles[0]} />
+              <HeroAvatar
+                id={h.id}
+                name={h.name}
+                size={64}
+                role={h.roles[0]}
+                selected={picked?.id === h.id}
+              />
               <span className="truncate text-[10px] text-slate-300">{h.name}</span>
               <span className="text-[9px] text-slate-500">{h.tier}</span>
-            </div>
+            </button>
           ))}
         </div>
       </div>
+      {picked ? (
+        <BuildWithEmblemsCard heroId={picked.id} heroName={picked.name} />
+      ) : (
+        <p className="text-sm text-slate-500">
+          Тапни героя — сборка 6 предметов + эмблема + таланты.
+        </p>
+      )}
       <button
         type="button"
         onClick={onNext}

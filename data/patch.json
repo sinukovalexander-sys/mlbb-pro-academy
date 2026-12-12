@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-12",
   "updatedAtDisplay": "12.12.2026",
-  "updatedAtIso": "2026-12-12T21:48:29",
+  "updatedAtIso": "2026-12-12T22:06:45",
   "patch": "2.2.23",
   "source": "https://mlbbhub.com/",
   "notes": "Сгенерировано scraper/fetch_latest_data.py. MPL/M-Series + Mythic эвристика + open sources.",
