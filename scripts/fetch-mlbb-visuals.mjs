@@ -247,13 +247,28 @@ async function writeLandOfDawnMap() {
   ensureDir(MAP_OUT);
   const svg = landOfDawnSvg(1600);
   const svgPath = path.join(MAP_OUT, "land_of_dawn.svg");
+  // SVG stays as ultra-fallback schematic only
   fs.writeFileSync(svgPath, svg);
 
   const jpgPath = path.join(MAP_OUT, "land_of_dawn.jpg");
   const webpPath = path.join(MAP_OUT, "land_of_dawn.webp");
   const pngPath = path.join(MAP_OUT, "land_of_dawn.png");
+  const note = path.join(MAP_OUT, "README.txt");
 
-  // Delete any previous LoL asset first
+  // Never overwrite a real isometric photo with the neon schematic
+  const hasPhoto =
+    fs.existsSync(jpgPath) &&
+    fs.statSync(jpgPath).size > 350_000 &&
+    fs.existsSync(note) &&
+    /isometric|Sanctum|in-game|фото/i.test(fs.readFileSync(note, "utf8"));
+
+  if (hasPhoto) {
+    console.log(
+      `✓ map land_of_dawn.jpg preserved isometric photo (${fs.statSync(jpgPath).size}b); svg fallback refreshed`,
+    );
+    return { jpgPath, size: fs.statSync(jpgPath).size };
+  }
+
   for (const p of [jpgPath, webpPath, pngPath]) {
     if (fs.existsSync(p)) fs.unlinkSync(p);
   }
@@ -264,12 +279,12 @@ async function writeLandOfDawnMap() {
   await sharp(Buffer.from(svg)).webp({ quality: 90 }).toFile(webpPath);
   await sharp(Buffer.from(svg)).png().toFile(pngPath);
 
-  const note = path.join(MAP_OUT, "README.txt");
   fs.writeFileSync(
     note,
     [
-      "land_of_dawn.* — MLBB Land of Dawn tactical schematic (NOT League of Legends).",
-      "Lanes: Опыт / Мид / Золото. Objectives: Черепаха / Лорд. Buffs: Синий / Красный.",
+      "land_of_dawn.* — MLBB Land of Dawn FALLBACK schematic (NOT League of Legends).",
+      "Prefer isometric in-game / Sanctum Island photo when available.",
+      "Lanes: Опыт / Мид / Золото. Objectives: Черепаха / Лорд.",
       `Generated: ${new Date().toISOString()}`,
       "Source: scripts/fetch-mlbb-visuals.mjs (diamond MLBB geometry).",
       "",
@@ -277,7 +292,7 @@ async function writeLandOfDawnMap() {
   );
 
   console.log(
-    `✓ map land_of_dawn.jpg (${fs.statSync(jpgPath).size}b) + webp/png/svg`,
+    `✓ map land_of_dawn.jpg schematic fallback (${fs.statSync(jpgPath).size}b) + webp/png/svg`,
   );
   return { jpgPath, size: fs.statSync(jpgPath).size };
 }

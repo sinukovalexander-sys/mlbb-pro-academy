@@ -14,11 +14,11 @@ export const TIMINGS: TimingBeat[] = [
     label: "Старт",
     clock: "0:00",
     chips: [
-      { id: "you", label: "ТЫ", team: "you", x: 22, y: 78 },
-      { id: "jg", label: "ЛЕС", team: "ally", x: 30, y: 70 },
-      { id: "mid", label: "МИД", team: "ally", x: 40, y: 65 },
-      { id: "ejg", label: "ВР.ЛЕС", team: "enemy", x: 70, y: 30 },
-      { id: "emid", label: "ВР.МИД", team: "enemy", x: 60, y: 35 },
+      { id: "you", label: "ТЫ", team: "you", x: 24, y: 76 },
+      { id: "jg", label: "ЛЕС", team: "ally", x: 32, y: 68 },
+      { id: "mid", label: "МИД", team: "ally", x: 42, y: 62 },
+      { id: "ejg", label: "ВР.ЛЕС", team: "enemy", x: 68, y: 32 },
+      { id: "emid", label: "ВР.МИД", team: "enemy", x: 58, y: 38 },
     ],
     byRole: {
       roam: {
@@ -102,11 +102,11 @@ export const TIMINGS: TimingBeat[] = [
     label: "Первая черепаха",
     clock: "1:45",
     chips: [
-      { id: "you", label: "ТЫ", team: "you", x: 58, y: 44 },
-      { id: "jg", label: "ЛЕС", team: "ally", x: 56, y: 46 },
-      { id: "mid", label: "МИД", team: "ally", x: 52, y: 48 },
-      { id: "ejg", label: "ВР.ЛЕС", team: "enemy", x: 64, y: 40 },
-      { id: "eroam", label: "ВР.РОУМ", team: "enemy", x: 66, y: 44 },
+      { id: "you", label: "ТЫ", team: "you", x: 56, y: 38 },
+      { id: "jg", label: "ЛЕС", team: "ally", x: 54, y: 40 },
+      { id: "mid", label: "МИД", team: "ally", x: 50, y: 46 },
+      { id: "ejg", label: "ВР.ЛЕС", team: "enemy", x: 64, y: 34 },
+      { id: "eroam", label: "ВР.РОУМ", team: "enemy", x: 66, y: 40 },
     ],
     byRole: {
       roam: {
@@ -146,11 +146,11 @@ export const TIMINGS: TimingBeat[] = [
     label: "Лорд",
     clock: "8:00",
     chips: [
-      { id: "you", label: "ТЫ", team: "you", x: 40, y: 56 },
-      { id: "jg", label: "ЛЕС", team: "ally", x: 42, y: 58 },
-      { id: "gold", label: "ЗОЛ", team: "ally", x: 35, y: 62 },
-      { id: "ejg", label: "ВР.ЛЕС", team: "enemy", x: 48, y: 50 },
-      { id: "egold", label: "ВР.ЗОЛ", team: "enemy", x: 55, y: 48 },
+      { id: "you", label: "ТЫ", team: "you", x: 40, y: 62 },
+      { id: "jg", label: "ЛЕС", team: "ally", x: 42, y: 64 },
+      { id: "gold", label: "ЗОЛ", team: "ally", x: 36, y: 68 },
+      { id: "ejg", label: "ВР.ЛЕС", team: "enemy", x: 48, y: 52 },
+      { id: "egold", label: "ВР.ЗОЛ", team: "enemy", x: 54, y: 48 },
     ],
     byRole: {
       roam: {

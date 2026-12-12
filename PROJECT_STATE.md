@@ -12,12 +12,12 @@ Next.js 16 + React 19 + Tailwind 4 (`@tailwindcss/postcss`) + framer-motion; Ups
 - AutoTutorialEngine + `prebuild` sync-tutorial + `.cursor/rules/auto-tutorial.mdc`
 - Synergies Top-10: два списка (про / Академия), явные CompSlot роли, валидация 1×роль
 - PRO update: live patch badge (2.2.23), emblems+talents on builds, Live coach, cabinet match review, admin subscriptions, honest Top-10, hero tactics A/B/C ×133
-- CRITICAL visual fix: LoL Summoner's Rift map deleted; `public/images/map/land_of_dawn.jpg` = MLBB diamond schematic (Опыт/Мид/Золото, Черепаха/Лорд); emblems/talents = Fandom Moonton PNGs via `scripts/fetch-mlbb-visuals.mjs` (no neon SVG stubs)
+- CRITICAL visual fix: LoL Summoner's Rift map deleted; emblems/talents = Fandom Moonton PNGs
+- Tactical map: `public/images/map/land_of_dawn.jpg` = isometric Sanctum Island / Land of Dawn photo (lush forest, 3 lanes, river, pits) — NOT neon schematic; SVG only ultra-fallback; photo-lock in fetch-mlbb-visuals
 ## Next
 - Claim Upstash DB (expires ~2026-12-15) or move to permanent Redis
 - Replace Telegram placeholder `t.me/wild_goose_sanya` with real handle
 - Optional: wire real vision API key for OCR Tab/screenshots
-- Optional: replace schematic map with in-game HD screenshot if Moonton CDN path becomes available
 ## Blockers
 - Temporary Upstash agent DB must be claimed for longevity
 - Official Moonton match/account API отсутствует (stubs documented)

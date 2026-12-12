@@ -79,3 +79,9 @@
 - Rule change: Map only via scripts/fetch-mlbb-visuals.mjs (diamond MLBB schematic labeled Опыт/Мид/Золото + README «NOT League of Legends»). Emblems/talents = Fandom Moonton PNGs upscaled; no SVG glyph stubs in prod. generate-emblems delegates to fetch-mlbb-visuals.
 - Do next time: Visually verify map (nexus crystals LoL-style = reject). Prefer Fandom over third-party CDN for emblem art; always set Referer.
 
+
+## 2026-12-12 — Schematic map is not Land of Dawn
+- Context: После удаления LoL карта стала neon diamond schematic; Alexander потребовал isometric lush forest как в официальном tutorial/prep screen.
+- Mistake or insight: Самодельная схема ≠ «выглядит как игра». Игрок узнаёт Land of Dawn за 1 секунду по текстуре леса/реки/ям — не по подписям ОПЫТ/МИД/ЗОЛОТО.
+- Rule change: Primary map = isometric Sanctum Island / in-game photo in public/images/map/land_of_dawn.jpg; SVG schematic только ultra-fallback; fetch-mlbb-visuals photo-lock по README (isometric|Sanctum|in-game|фото) не перезаписывает JPG.
+- Do next time: Сразу брать HD с Fandom Sanctum_Island_Map (Referer) или официальный скрин, кропать diamond, калибровать hotspots по сетке 0..100.
