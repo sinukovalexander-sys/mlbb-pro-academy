@@ -17,3 +17,10 @@
 - Mistake or insight: Welcome-фраза только на splash/tutorial; внутри app/meta/PWA — строго «АКАДЕМИЯ ДИКОГО ГУСЯ».
 - Rule change: Splash ~2.5s cinematic contract (particles/radar/laser/shockwave/unfold) + session skip; genitive ГУСЯ везде.
 - Do next time: Сначала grep всех вариантов бренда, потом анимация; ship build→vercel→push одним проходом.
+
+## 2026-12-12 — Licensing gate is server cookies, not DevTools blocks
+- Context: Полный licensing + admin + anti-copy для Академии Дикого Гуся.
+- Mistake or insight: Client anti-devtools — только UX; реальный доступ = httpOnly cookies + Upstash + heartbeat. Next 16: proxy.ts вместо middleware; dynamic = force-dynamic ломает cacheComponents.
+- Rule change: Секреты только в server-only modules; PLAN_LABELS/Telegram public отдельно. Prod build через `next build --webpack` для obfuscator.
+- Do next time: Сразу поднимать Upstash (или claim agent DB), иначе на Vercel memory fallback теряет ключи.
+

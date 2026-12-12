@@ -179,3 +179,17 @@ body {
     background-position: 220% 50%;
   }
 }
+
+/* Anti-copy UX deterrent (not a security boundary) */
+html.wga-no-select,
+html.wga-no-select body,
+html.wga-no-select body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+html.wga-no-select input,
+html.wga-no-select textarea {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}

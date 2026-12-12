@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import Link from "next/link";
 import { DeviceProvider, useDevice } from "@/components/DeviceProvider";
 import { Nav } from "@/components/Nav";
 import { SiteTutorial, replayTutorial } from "@/components/SiteTutorial";
 import { TabletSplash } from "@/components/TabletSplash";
+import { LicenseProvider, useLicense } from "@/components/license/LicenseProvider";
 import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -19,15 +21,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <DeviceProvider>
-      <TabletSplash onFinished={() => setSplashDone(true)} />
-      <SiteTutorial splashDone={splashDone} />
-      <ShellFrame>{children}</ShellFrame>
+      <Suspense fallback={null}>
+        <LicenseProvider>
+          <TabletSplash onFinished={() => setSplashDone(true)} />
+          <SiteTutorial splashDone={splashDone} />
+          <ShellFrame>{children}</ShellFrame>
+        </LicenseProvider>
+      </Suspense>
     </DeviceProvider>
   );
 }
 
 function ShellFrame({ children }: { children: React.ReactNode }) {
   const { label, cycleOverride, isWide, mode } = useDevice();
+  const { master, licensed, remainingSeconds, plan } = useLicense();
+
+  const trialMins =
+    plan === "trial" && typeof remainingSeconds === "number"
+      ? Math.max(0, Math.ceil(remainingSeconds / 60))
+      : null;
 
   return (
     <div className="relative flex min-h-full flex-1 flex-col">
@@ -46,7 +58,7 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
           )}
         >
           {isWide ? <div className="tablet-edge-glow pointer-events-none absolute inset-0 rounded-[1.35rem]" /> : null}
-          <header className="relative z-20 flex items-center justify-between gap-2 border-b border-white/10 px-3 py-2 sm:px-4">
+          <header className="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2 sm:px-4">
             <div className="flex min-w-0 items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -60,7 +72,20 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
                 АКАДЕМИЯ ДИКОГО ГУСЯ
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+              {trialMins !== null && licensed && !master ? (
+                <span className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 py-2 text-[11px] font-semibold text-amber-200">
+                  ⏱️ Пробный доступ: осталось {trialMins} мин
+                </span>
+              ) : null}
+              {master ? (
+                <Link
+                  href="/admin"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-violet-400/40 bg-violet-400/15 px-2.5 text-[11px] font-semibold text-violet-100 transition hover:bg-violet-400/25"
+                >
+                  👑 Админ-панель
+                </Link>
+              ) : null}
               <button
                 type="button"
                 data-tutorial="guide-button"

@@ -1,17 +1,20 @@
 # Project State
 Updated: 2026-12-12
 ## Goal
-Академия Дикого Гуся — тактический планшет Pro MLBB (RU): роли, предметы, драфт, связки, 1v1 бот.
+Академия Дикого Гуся — тактический планшет Pro MLBB (RU) с лицензированием и админкой.
 ## Stack
-Next.js 16 + React 19 + Tailwind 4 + framer-motion; Vercel prod
+Next.js 16 + React 19 + Tailwind 4 + framer-motion; Upstash Redis; Vercel prod; webpack obfuscation
 ## Done
-- Cinematic splash ~2.5s: space/particles/radar/grid, laser-scan emblem, tablet unfold, Skip + session skip
-- Branding: splash/tutorial welcome «ДОБРО ПОЖАЛОВАТЬ В АКАДЕМИЮ ДИКОГО ГУСЯ»; in-app/meta/PWA «АКАДЕМИЯ ДИКОГО ГУСЯ»
-- Genitive fix: ГУСЯ (not ГУСЬ) across UI/meta
+- Cinematic splash + branding «АКАДЕМИЯ ДИКОГО ГУСЯ»
+- Full licensing: master admin cookie, one-time keys, trial clean-time heartbeat, 1-device bind
+- Admin panel `/admin` (create/copy/revoke links)
+- Paywall + device-block overlays; anti-copy UX (best-effort)
+- Authenticated `/api/content/catalog`; proxy gate; `.env.example` + docs/LICENSING.md
 ## Next
-- Verify prod URL after deploy
-- Portfolio case page if needed
+- Claim Upstash DB (expires ~2026-12-15) or move to permanent Redis
+- Replace Telegram placeholder `t.me/wild_goose_sanya` with real handle
+- Optional: migrate client data imports fully behind API/RSC
 ## Blockers
-- None
+- Temporary Upstash agent DB must be claimed for longevity
 ## Active offers / platforms
 - Портфолио-кейс: Академия Дикого Гуся / MLBB Pro Academy
