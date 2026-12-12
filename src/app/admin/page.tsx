@@ -16,7 +16,23 @@ import type {
 import type { FeedbackRecord } from "@/lib/feedback/types";
 import { cn } from "@/lib/utils";
 
-type AdminTab = "links" | "feedback";
+type AdminTab = "links" | "feedback" | "subs";
+
+type SubRow = {
+  code: string;
+  plan: string;
+  duration: string;
+  label: string;
+  playerId?: string;
+  zoneId?: string;
+  nickname?: string;
+  deviceHashes: string[];
+  maxDevices: number;
+  createdAt: number;
+  expiresAt: number | null;
+  blocked: boolean;
+  comment?: string;
+};
 
 export default function AdminPage() {
   const [tab, setTab] = useState<AdminTab>("links");
@@ -34,6 +50,15 @@ export default function AdminPage() {
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [lastRefresh, setLastRefresh] = useState<number | null>(null);
+  const [subs, setSubs] = useState<SubRow[]>([]);
+  const [subPlan, setSubPlan] = useState<"base" | "pro100">("pro100");
+  const [subDuration, setSubDuration] = useState<"7" | "30" | "90" | "forever">(
+    "30",
+  );
+  const [subNick, setSubNick] = useState("");
+  const [subPlayerId, setSubPlayerId] = useState("");
+  const [subZoneId, setSubZoneId] = useState("");
+  const [patchMsg, setPatchMsg] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -66,15 +91,48 @@ export default function AdminPage() {
     }
   }, []);
 
+  const loadSubs = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/subscriptions", {
+        credentials: "include",
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      setSubs(data.items || []);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const refreshPatch = async () => {
+    setBusy(true);
+    try {
+      const res = await fetch("/api/meta/live", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ force: true }),
+      });
+      const data = await res.json();
+      setPatchMsg(data.badge || "Патч обновлён");
+    } catch {
+      setPatchMsg("Не удалось обновить патч");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   useEffect(() => {
     void load();
     void loadFeedback();
+    void loadSubs();
     const t = setInterval(() => {
       void load();
       void loadFeedback();
+      void loadSubs();
     }, 10000);
     return () => clearInterval(t);
-  }, [load, loadFeedback]);
+  }, [load, loadFeedback, loadSubs]);
 
   const create = async () => {
     setBusy(true);
@@ -215,9 +273,18 @@ export default function AdminPage() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            disabled={busy}
+            onClick={() => void refreshPatch()}
+            className="min-h-11 rounded-lg border border-emerald-400/40 bg-emerald-400/10 px-3 text-sm font-semibold text-emerald-100"
+          >
+            Обновить под сегодняшний патч
+          </button>
+          <button
+            type="button"
             onClick={() => {
               void load();
               void loadFeedback();
+              void loadSubs();
             }}
             className="min-h-11 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-3 text-sm text-cyan-100"
           >
@@ -233,6 +300,12 @@ export default function AdminPage() {
         </div>
       </div>
 
+      {patchMsg ? (
+        <p className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-100">
+          {patchMsg}
+        </p>
+      ) : null}
+
       <div className="phone-tabs-scroll flex flex-wrap gap-2" role="tablist">
         <button
           type="button"
@@ -247,6 +320,20 @@ export default function AdminPage() {
           )}
         >
           🔗 Ссылки и live
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "subs"}
+          onClick={() => setTab("subs")}
+          className={cn(
+            "min-h-11 rounded-xl border px-4 text-sm font-bold",
+            tab === "subs"
+              ? "border-violet-400/50 bg-violet-400/20 text-violet-50"
+              : "border-white/10 bg-white/5 text-slate-400",
+          )}
+        >
+          💎 Подписки и ключи
         </button>
         <button
           type="button"
@@ -274,6 +361,177 @@ export default function AdminPage() {
         <p className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
           {error}
         </p>
+      ) : null}
+
+      {tab === "subs" ? (
+        <section className="space-y-4">
+          <h2 className="font-semibold text-white">
+            Управление подписками и ключами
+          </h2>
+          <p className="text-xs text-slate-400">
+            Планы База / PRO: До 100 звёзд. Привязка к Player ID / Zone / ник.
+            Макс. 2 устройства. Хранение в том же Redis/файле, что и лицензии.
+          </p>
+          <div className="glass-card grid gap-3 p-4 sm:grid-cols-2">
+            <label className="text-sm text-slate-300">
+              План
+              <select
+                value={subPlan}
+                onChange={(e) =>
+                  setSubPlan(e.target.value as "base" | "pro100")
+                }
+                className="mt-1 min-h-11 w-full rounded-lg border border-white/10 bg-white/5 px-3"
+              >
+                <option value="base">База</option>
+                <option value="pro100">PRO: До 100 звёзд</option>
+              </select>
+            </label>
+            <label className="text-sm text-slate-300">
+              Срок
+              <select
+                value={subDuration}
+                onChange={(e) =>
+                  setSubDuration(
+                    e.target.value as "7" | "30" | "90" | "forever",
+                  )
+                }
+                className="mt-1 min-h-11 w-full rounded-lg border border-white/10 bg-white/5 px-3"
+              >
+                <option value="7">7 дней</option>
+                <option value="30">30 дней</option>
+                <option value="90">90 дней</option>
+                <option value="forever">Навсегда</option>
+              </select>
+            </label>
+            <label className="text-sm text-slate-300">
+              Ник
+              <input
+                value={subNick}
+                onChange={(e) => setSubNick(e.target.value)}
+                className="mt-1 min-h-11 w-full rounded-lg border border-white/10 bg-white/5 px-3"
+              />
+            </label>
+            <label className="text-sm text-slate-300">
+              Player ID
+              <input
+                value={subPlayerId}
+                onChange={(e) => setSubPlayerId(e.target.value)}
+                className="mt-1 min-h-11 w-full rounded-lg border border-white/10 bg-white/5 px-3"
+              />
+            </label>
+            <label className="text-sm text-slate-300">
+              Zone ID
+              <input
+                value={subZoneId}
+                onChange={(e) => setSubZoneId(e.target.value)}
+                className="mt-1 min-h-11 w-full rounded-lg border border-white/10 bg-white/5 px-3"
+              />
+            </label>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={async () => {
+                setBusy(true);
+                try {
+                  await fetch("/api/admin/subscriptions", {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      plan: subPlan,
+                      duration: subDuration,
+                      nickname: subNick,
+                      playerId: subPlayerId,
+                      zoneId: subZoneId,
+                    }),
+                  });
+                  setSubNick("");
+                  setSubPlayerId("");
+                  setSubZoneId("");
+                  await loadSubs();
+                } finally {
+                  setBusy(false);
+                }
+              }}
+              className="min-h-11 self-end rounded-xl border border-violet-400/40 bg-violet-400/15 text-sm font-bold text-violet-100"
+            >
+              Выдать ключ подписки
+            </button>
+          </div>
+
+          <h3 className="text-sm font-bold text-slate-200">
+            Активные ученики ({subs.filter((s) => !s.blocked).length})
+          </h3>
+          <ul className="space-y-2">
+            {subs.map((s) => (
+              <li
+                key={s.code}
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-mono text-amber-200">{s.code}</p>
+                    <p className="text-xs text-slate-400">
+                      {s.label} · {s.duration}
+                      {s.nickname ? ` · ${s.nickname}` : ""}
+                      {s.playerId ? ` · PID ${s.playerId}` : ""}
+                      {s.zoneId ? ` · Z${s.zoneId}` : ""}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      Устройства: {s.deviceHashes?.length || 0}/{s.maxDevices}
+                      {s.expiresAt
+                        ? ` · до ${new Date(s.expiresAt).toLocaleDateString("ru-RU")}`
+                        : " · навсегда"}
+                      {s.blocked ? " · BLOCKED" : ""}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      className="min-h-11 rounded-lg border border-cyan-400/30 px-3 text-xs text-cyan-100"
+                      onClick={async () => {
+                        await fetch("/api/admin/subscriptions", {
+                          method: "POST",
+                          credentials: "include",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            action: "reset-devices",
+                            code: s.code,
+                          }),
+                        });
+                        await loadSubs();
+                      }}
+                    >
+                      Сброс устройств
+                    </button>
+                    <button
+                      type="button"
+                      className="min-h-11 rounded-lg border border-rose-400/30 px-3 text-xs text-rose-100"
+                      onClick={async () => {
+                        await fetch("/api/admin/subscriptions", {
+                          method: "POST",
+                          credentials: "include",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            action: "block",
+                            code: s.code,
+                            blocked: !s.blocked,
+                          }),
+                        });
+                        await loadSubs();
+                      }}
+                    >
+                      {s.blocked ? "Разблок" : "Блок"}
+                    </button>
+                  </div>
+                </div>
+              </li>
+            ))}
+            {subs.length === 0 ? (
+              <p className="text-sm text-slate-500">Пока нет подписок.</p>
+            ) : null}
+          </ul>
+        </section>
       ) : null}
 
       {tab === "feedback" ? (
@@ -350,7 +608,9 @@ export default function AdminPage() {
             </ul>
           )}
         </section>
-      ) : (
+      ) : null}
+
+      {tab === "links" ? (
         <>
           <section className="glass-card space-y-4 p-5">
             <h2 className="font-semibold text-white">Создать ссылку</h2>
@@ -612,7 +872,7 @@ export default function AdminPage() {
             )}
           </section>
         </>
-      )}
+      ) : null}
     </main>
   );
 }

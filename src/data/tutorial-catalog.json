@@ -1,7 +1,7 @@
 {
-  "TUTORIAL_HASH": "bdf4f1427d691de4",
-  "generatedAt": "2026-12-12T10:00:47.010Z",
-  "count": 34,
+  "TUTORIAL_HASH": "a84e3272f9af4938",
+  "generatedAt": "2026-12-12T20:48:29.014Z",
+  "count": 37,
   "items": [
     {
       "id": "device-indicator",
@@ -49,6 +49,11 @@
       "kind": "tutorial"
     },
     {
+      "id": "live-coach-cta",
+      "file": "src/components/AppShell.tsx",
+      "kind": "tutorial"
+    },
+    {
       "id": "main-nav",
       "file": "src/components/Nav.tsx",
       "kind": "tutorial"
@@ -89,6 +94,11 @@
       "kind": "tutorial"
     },
     {
+      "id": "patch-badge",
+      "file": "src/components/PatchBadge.tsx",
+      "kind": "tutorial"
+    },
+    {
       "id": "role-course",
       "file": "src/app/page.tsx",
       "kind": "tutorial"
@@ -111,6 +121,11 @@
     {
       "id": "Вернуться на базу Академии",
       "file": "src/app/admin/page.tsx",
+      "kind": "tutorial"
+    },
+    {
+      "id": "Второй экран: голосовой тренер в матче",
+      "file": "src/components/AppShell.tsx",
       "kind": "tutorial"
     },
     {

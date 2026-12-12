@@ -1,0 +1,5459 @@
+{
+  "updatedAt": "2026-12-12",
+  "patchDate": "12.12.2026",
+  "builds": [
+    {
+      "heroId": "aamon",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "aurora",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "akai",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "aldous",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "alice",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "alucard",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "alpha",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "angela",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "argus",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "arlott",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "atlas",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "aulus",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "badang",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "baxia",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "balmond",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "barats",
+      "role": "jungle",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "beatrix",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "belerick",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "benedetta",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "brody",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "bruno",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "bane",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "valentina",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "valir",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "magic_common",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "wanwan",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "vexana",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "vale",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "gatotkaca",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "guinevere",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "gloo",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "gord",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "magic_common",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "granger",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "grock",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "gusion",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "joy",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "johnson",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "jawhead",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "julian",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "diggie",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "dyrroth",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "zhask",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "magic_common",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "yisunshin",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "yve",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "ixia",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "yin",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "irithel",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "kagura",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "magic_common",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "kadita",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "kaja",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "kalea",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "karina",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "carmilla",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "karrie",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "kimmy",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "clint",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "claude",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "xavier",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "magic_common",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "lancelot",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "lapulapu",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "layla",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "leomord",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "lesley",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "lylia",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "ling",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "luoyi",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "lolita",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "lukas",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "lunox",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "magic_common",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "marcel",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "martis",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "mathilda",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "masha",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "melissa",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "minotaur",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "minsitthar",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "miya",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "moskov",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "nana",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "natalia",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "natan",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "novaria",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "nolan",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "obsidia",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "odette",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "paquito",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "popol",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "rafaela",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "roger",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "ruby",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "sun",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "selena",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "cecilion",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "silvanna",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "sora",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "suyou",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "saber",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "thamuz",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "terizla",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "tigreal",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "uranus",
+      "role": "exp",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "fanny",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "faramis",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "pharsa",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "floryn",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "phoveus",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "franco",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "fredrinn",
+      "role": "jungle",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "freya",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "xborg",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "khaleed",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "hanabi",
+      "role": "gold",
+      "archetype": "mm",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "marksman",
+        "talentIds": [
+          "t1_agility",
+          "t2_lethal",
+          "t3_weakness"
+        ],
+        "itemIds": [
+          "swift_boots",
+          "corrosion",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_festival",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "corrosion",
+          "windtalker",
+          "malefic_roar",
+          "immortality",
+          "athena"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "hanzo",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "harith",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "harley",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "hayabusa",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "helcurt",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "hylos",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "hilda",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "hirara",
+      "role": "jungle",
+      "archetype": "assassin",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "bod",
+          "athena",
+          "immortality",
+          "blade_armor",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "assassin",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "malefic_roar",
+          "immortality",
+          "blade_armor",
+          "golden_staff"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "khufra",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "zilong",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "zetian",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "cyclops",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "magic_common",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "change",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "zhuxin",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "chip",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "cici",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "chou",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "edith",
+      "role": "roam",
+      "archetype": "control",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "esmeralda",
+      "role": "exp",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "estes",
+      "role": "roam",
+      "archetype": "tank",
+      "primary": {
+        "label": "Танк-инит",
+        "emblemId": "tank",
+        "talentIds": [
+          "t1_firmness",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "athena",
+          "dominance",
+          "twilight",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "support",
+        "talentIds": [
+          "t1_swift",
+          "t2_pull",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "dominance",
+          "athena",
+          "antique",
+          "immortality",
+          "oracle"
+        ],
+        "coachWhy": "Танк-инит / контроль CDR: вход по номеру, сейв керри важнее КДА."
+      }
+    },
+    {
+      "heroId": "eudora",
+      "role": "mid",
+      "archetype": "mage",
+      "primary": {
+        "label": "Контроль / сейв",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_magic_resist",
+          "t2_focus",
+          "t3_immobilize"
+        ],
+        "itemIds": [
+          "athena",
+          "holy_crystal",
+          "divine_glaive",
+          "oracle",
+          "immortality",
+          "bod"
+        ],
+        "coachWhy": "Патч 12.12.2026: анти-СС / выживаемость — держим файл, не кормим ротацию."
+      },
+      "alternate": {
+        "label": "Агрессивный темп",
+        "emblemId": "mage",
+        "talentIds": [
+          "t1_thrill",
+          "t2_focus",
+          "t3_quantum"
+        ],
+        "itemIds": [
+          "holy_crystal",
+          "divine_glaive",
+          "fleeting",
+          "immortality",
+          "bod",
+          "malefic_roar"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    },
+    {
+      "heroId": "yuzhong",
+      "role": "exp",
+      "archetype": "fighter",
+      "primary": {
+        "label": "Снежный ком",
+        "emblemId": "fighter",
+        "talentIds": [
+          "t1_thrill",
+          "t2_invasion",
+          "t3_killing_spree"
+        ],
+        "itemIds": [
+          "warrior_boots",
+          "bod",
+          "bruteforce",
+          "queen_wings",
+          "immortality",
+          "blade_armor"
+        ],
+        "coachWhy": "Патч 12.12.2026: снежный темп — давим до 8 мин, эмблема и T3 под килл-темп."
+      },
+      "alternate": {
+        "label": "Анти-СС / выживаемость",
+        "emblemId": "phys_common",
+        "talentIds": [
+          "t1_vitality",
+          "t2_backbone",
+          "t3_brave"
+        ],
+        "itemIds": [
+          "tough_boots",
+          "antique",
+          "athena",
+          "oracle",
+          "immortality",
+          "twilight"
+        ],
+        "coachWhy": "Запасной сет: если враг CC-heavy — смена на анти-СС таланты и Tough Boots."
+      }
+    }
+  ]
+}

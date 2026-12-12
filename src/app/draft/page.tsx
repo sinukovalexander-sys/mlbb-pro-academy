@@ -3,8 +3,11 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { TacticalLayout } from "@/components/AppShell";
+import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
 import { HeroDetailModal } from "@/components/DetailModal";
+import { HeroProTactics } from "@/components/HeroProTactics";
 import { HeroAvatar } from "@/components/GameImage";
+import { PatchBadge } from "@/components/PatchBadge";
 import { HEROES, HERO_COUNT, PRO_COMPS, SYNERGIES } from "@/data/heroes";
 import { ROLES } from "@/data/roles";
 import type { HeroDef, HeroLink, RoleId } from "@/data/types";
@@ -44,6 +47,9 @@ export default function DraftPage() {
           Полный ростер: {HERO_COUNT} героев. Выбери героя — правая панель строго
           под него. Без чужого Атласа в карточке Эстеса.
         </p>
+        <div className="mt-2">
+          <PatchBadge />
+        </div>
       </header>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -272,6 +278,9 @@ function DraftHeroPanel({
           {hero.coachTip}
         </p>
       </article>
+
+      <BuildWithEmblemsCard heroId={hero.id} heroName={hero.name} />
+      <HeroProTactics heroId={hero.id} />
     </motion.aside>
   );
 }

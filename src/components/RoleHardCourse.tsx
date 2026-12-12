@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
 import { TacticalMap } from "@/components/TacticalMap";
 import { HeroAvatar, ItemIcon } from "@/components/GameImage";
 import { heroesByRole } from "@/data/heroes";
@@ -177,7 +178,12 @@ export function RoleHardCourse() {
                   />
                 ) : null}
                 {stage === 3 ? (
-                  <StageBuy course={course} onNext={() => goStage(4)} />
+                  <StageBuy
+                    course={course}
+                    onNext={() => goStage(4)}
+                    sampleHeroId={topPicks[0]?.id || roleHeroes[0]?.id}
+                    sampleHeroName={topPicks[0]?.name || roleHeroes[0]?.name}
+                  />
                 ) : null}
                 {stage === 4 ? (
                   <StageMistakes course={course} onNext={() => goStage(5)} />
@@ -400,9 +406,13 @@ function StageMapSim({
 function StageBuy({
   course,
   onNext,
+  sampleHeroId,
+  sampleHeroName,
 }: {
   course: RoleCourseDef;
   onNext: () => void;
+  sampleHeroId?: string;
+  sampleHeroName?: string;
 }) {
   return (
     <div className="space-y-4">
@@ -423,6 +433,12 @@ function StageBuy({
           </article>
         ))}
       </div>
+      {sampleHeroId ? (
+        <BuildWithEmblemsCard
+          heroId={sampleHeroId}
+          heroName={sampleHeroName}
+        />
+      ) : null}
       <button
         type="button"
         onClick={onNext}

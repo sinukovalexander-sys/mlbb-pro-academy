@@ -60,3 +60,9 @@
 - Mistake or insight: Primary role героя ≠ роль в конкретном 5v5; без слотов flex-герои всегда уезжают в roam.
 - Rule change: TopComp/ProComp хранят CompSlot{heroId,role}; assertUniqueFiveRoles при загрузке и рендере; UI порядок Роум→Лес→Мид→Золото→Опыт; два Top-10 (про/Академия).
 - Do next time: Сразу писать составы слотами, не массивом id; скрипт validate-comps.mjs перед билдом.
+
+## 2026-12-12 � PRO update: patch live + emblems + live coach
+- Context: Large commercial PRO ship (patch radar, emblems on every build, second-screen coach, cabinet, subscriptions, Top-10, 133 tactics).
+- Mistake or insight: Next 16 `cacheComponents` rejects `export const runtime = "nodejs"` on route handlers � remove it. Client pages must not import Redis/fs stores; split `types.ts`.
+- Rule change: prebuild = sync-tutorial + fetch-patch; optional OCR via env, never crash.
+- Do next time: Generate emblem/tactics/builds via one script before wiring UI; keep server stores behind `/api`.

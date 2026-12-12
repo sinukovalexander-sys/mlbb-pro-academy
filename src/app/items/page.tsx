@@ -2,9 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { TacticalLayout } from "@/components/AppShell";
+import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
 import { ItemDetailModal } from "@/components/DetailModal";
 import { ItemIcon } from "@/components/GameImage";
 import { RolePicker } from "@/components/RolePicker";
+import { heroesByRole } from "@/data/heroes";
 import {
   ITEM_CATEGORIES,
   ITEMS,
@@ -386,6 +388,13 @@ export default function ItemsPage() {
                   {stats.hasWon ? " Ветер природы учтён как окно иммуна." : ""}
                 </p>
 
+                <BuildWithEmblemsCard
+                  heroId={
+                    heroesByRole(role)[0]?.id || "layla"
+                  }
+                  heroName={heroesByRole(role)[0]?.name}
+                  compact
+                />
                 <section className="space-y-3">
                   <h2 className="font-display text-base font-bold text-white">
                     Почему эти предметы

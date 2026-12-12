@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
 import { HeroAvatar, ItemIcon } from "@/components/GameImage";
+import { HeroProTactics } from "@/components/HeroProTactics";
 import { getHero } from "@/data/heroes";
 import type { HeroDef, ItemDef, RoleId } from "@/data/types";
 import { ROLES } from "@/data/roles";
@@ -125,6 +127,8 @@ export function HeroDetailModal({ hero, onClose }: HeroModalProps) {
           />
           <StatBlock title="Как играть vs контр" tone="blue" text={hero.vsCounter} />
           <StatBlock title="Совет коуча" tone="gold" text={hero.tip} />
+          <BuildWithEmblemsCard heroId={hero.id} heroName={hero.name} compact />
+          <HeroProTactics heroId={hero.id} />
         </div>
       ) : null}
     </ModalShell>

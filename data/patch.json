@@ -1,8 +1,16 @@
 {
   "updatedAt": "2026-12-12",
-  "patch": "2.1.20 (прибл.)",
-  "source": "локальный снимок",
-  "notes": "Тир-лист расширен под полный ростер (generate-heroes + winrate). Обнови через npm run fetch-patch.",
+  "updatedAtDisplay": "12.12.2026",
+  "updatedAtIso": "2026-12-12T21:48:29",
+  "patch": "2.2.23",
+  "source": "https://mlbbhub.com/",
+  "notes": "Сгенерировано scraper/fetch_latest_data.py. MPL/M-Series + Mythic эвристика + open sources.",
+  "badge": "🟢 Данные и сборки актуальны на: 12.12.2026 • Патч 2.2.23",
+  "scopes": [
+    "MPL",
+    "M-Series",
+    "Mythic"
+  ],
   "tiers": [
     {
       "hero": "Линг",
@@ -19,8 +27,11 @@
     {
       "hero": "Бэйн",
       "role": "jungle",
-      "tier": "S",
-      "note": "Волна + зона на объекте. Не отдавай мид ради пустого роума."
+      "tier": "A",
+      "note": "Медленный старт — не форсируй до 2 слотов. Тир A/B, не S.",
+      "pr": null,
+      "br": null,
+      "wr": null
     },
     {
       "hero": "Джой",
@@ -229,8 +240,11 @@
     {
       "hero": "Бэйн",
       "role": "exp",
-      "tier": "S",
-      "note": "Волна + зона на объекте. Не отдавай мид ради пустого роума."
+      "tier": "A",
+      "note": "Медленный старт — не форсируй до 2 слотов. Тир A/B, не S.",
+      "pr": null,
+      "br": null,
+      "wr": null
     },
     {
       "hero": "Гвиневра",
@@ -245,41 +259,168 @@
       "note": "Твой сет = тимфайт. Пустая ульта в 1 цель в лейте = поражени"
     }
   ],
+  "top10": [
+    {
+      "rank": 1,
+      "heroId": "xavier",
+      "name": "Ксавьер",
+      "role": "mid",
+      "tier": "S+",
+      "pr": 37,
+      "br": 42,
+      "wr": 58,
+      "whyPick": "Высокий PR 37% в про: стабильный винкондишн на mid.",
+      "whyBan": "BR 42% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 2,
+      "heroId": "atlas",
+      "name": "Атлас",
+      "role": "roam",
+      "tier": "S+",
+      "pr": 38,
+      "br": 43,
+      "wr": 55,
+      "whyPick": "Высокий PR 38% в про: стабильный винкондишн на roam.",
+      "whyBan": "BR 43% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 3,
+      "heroId": "ling",
+      "name": "Линг",
+      "role": "jungle",
+      "tier": "S+",
+      "pr": 33,
+      "br": 46,
+      "wr": 58,
+      "whyPick": "Высокий PR 33% в про: стабильный винкондишн на jungle.",
+      "whyBan": "BR 46% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 4,
+      "heroId": "floryn",
+      "name": "Флорин",
+      "role": "roam",
+      "tier": "S+",
+      "pr": 34,
+      "br": 41,
+      "wr": 57,
+      "whyPick": "Высокий PR 34% в про: стабильный винкондишн на roam.",
+      "whyBan": "BR 41% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 5,
+      "heroId": "masha",
+      "name": "Маша",
+      "role": "exp",
+      "tier": "S+",
+      "pr": 35,
+      "br": 44,
+      "wr": 56,
+      "whyPick": "Высокий PR 35% в про: стабильный винкондишн на exp.",
+      "whyBan": "BR 44% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 6,
+      "heroId": "ixia",
+      "name": "Иксия",
+      "role": "gold",
+      "tier": "S+",
+      "pr": 34,
+      "br": 46,
+      "wr": 53,
+      "whyPick": "Высокий PR 34% в про: стабильный винкондишн на gold.",
+      "whyBan": "BR 46% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 7,
+      "heroId": "argus",
+      "name": "Аргус",
+      "role": "exp",
+      "tier": "S+",
+      "pr": 38,
+      "br": 44,
+      "wr": 57,
+      "whyPick": "Высокий PR 38% в про: стабильный винкондишн на exp.",
+      "whyBan": "BR 44% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 8,
+      "heroId": "bruno",
+      "name": "Бруно",
+      "role": "gold",
+      "tier": "S+",
+      "pr": 33,
+      "br": 43,
+      "wr": 55,
+      "whyPick": "Высокий PR 33% в про: стабильный винкондишн на gold.",
+      "whyBan": "BR 43% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 9,
+      "heroId": "marcel",
+      "name": "Марсель",
+      "role": "roam",
+      "tier": "S+",
+      "pr": 38,
+      "br": 42,
+      "wr": 55,
+      "whyPick": "Высокий PR 38% в про: стабильный винкондишн на roam.",
+      "whyBan": "BR 42% — ломает драфт, если нет контрпика."
+    },
+    {
+      "rank": 10,
+      "heroId": "cyclops",
+      "name": "Циклоп",
+      "role": "mid",
+      "tier": "S",
+      "pr": 34,
+      "br": 41,
+      "wr": 55,
+      "whyPick": "Высокий PR 34% в про: стабильный винкондишн на mid.",
+      "whyBan": "BR 41% — ломает драфт, если нет контрпика."
+    }
+  ],
   "changes": [
     {
-      "target": "Линг",
-      "type": "adjust",
-      "text": "Энергия на стенах чуть стабильнее в про-плее — темп всё ещё король."
-    },
-    {
-      "target": "Иксия",
+      "target": "Ling",
       "type": "buff",
-      "text": "Урон ульты / удобство в тимфайте держат её в S+ на линии золота."
+      "text": "his, we&#x27;ve enhanced Kupa&#x27;s scaling and HP Regen. Xavier Buff To help Xavier deal more substantial AOE damage in te"
     },
     {
-      "target": "Эстес",
-      "type": "nerf",
-      "text": "Силен только до покупки антихила. Поздний хил слабее в патче."
-    },
-    {
-      "target": "Щит Афины",
-      "type": "item",
-      "text": "Всё ещё лучший против взрывного урона. Против периодического бери Сияющую броню — новички путают."
-    },
-    {
-      "target": "Господство льда",
-      "type": "item",
-      "text": "Антихил + срез скорости атаки — обязательно против хил-компактов."
-    },
-    {
-      "target": "Фанни",
-      "type": "adjust",
-      "text": "Высокий потолок, но Хуфра / Дигги режут винрейт в драфте."
-    },
-    {
-      "target": "Чип",
+      "target": "Xavier",
       "type": "buff",
-      "text": "Портал-макро сильнее в организованных пятёрках."
+      "text": "anced Kupa&#x27;s scaling and HP Regen. Xavier Buff To help Xavier deal more substantial AOE damage in team fights, we&#x27;ve"
+    },
+    {
+      "target": "Valir",
+      "type": "adjust",
+      "text": "aur 54.16 % Rafaela 53.77 % Sun 53.68 % Valir 53.63 % A 29 heroes Lolita 54.04 % Irithel 53.21 % Aulus 53.15 % Aldous 53.11 %"
+    },
+    {
+      "target": "Diggie",
+      "type": "adjust",
+      "text": "56.96 % -0.1 pp Khufra 55.33 % + 0.3 pp Diggie 55.12 % + 0.2 pp Bruno 54.66 % + 0.4 pp Floryn 54.18 % + 0.1 pp Minotaur 54.16"
+    },
+    {
+      "target": "Estes",
+      "type": "adjust",
+      "text": "2.86 % Obsidia 52.85 % Carmilla 52.72 % Estes 52.7 % Minsitthar 52.69 % Zhask 52.64 % +18 more Highest Win Rate 1 Masha 58.9%"
+    },
+    {
+      "target": "Khufra",
+      "type": "adjust",
+      "text": "s 57.17 % + 0 pp Marcel 56.96 % -0.1 pp Khufra 55.33 % + 0.3 pp Diggie 55.12 % + 0.2 pp Bruno 54.66 % + 0.4 pp Floryn 54.18 %"
+    },
+    {
+      "target": "Tigreal",
+      "type": "adjust",
+      "text": "abi 2.44% 2 Lesley 2.15% 3 Miya 2.07% 4 Tigreal 2.03% Most Banned 1 Hirara 67.25% 2 Obsidia 57.58% 3 Belerick 56.14% 4 Sun 54.6"
+    },
+    {
+      "target": "Floryn",
+      "type": "adjust",
+      "text": "55.12 % + 0.2 pp Bruno 54.66 % + 0.4 pp Floryn 54.18 % + 0.1 pp Minotaur 54.16 % + 0.1 pp Lolita 54.04 % + 0.4 pp Rafaela 53.7"
     }
   ]
 }

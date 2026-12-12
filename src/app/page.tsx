@@ -8,12 +8,29 @@ import {
   Link2,
   Map,
   Radar,
+  Radio,
   Swords,
+  UserRound,
   ChevronRight,
 } from "lucide-react";
 import { RoleHardCourse } from "@/components/RoleHardCourse";
+import { PatchBadge } from "@/components/PatchBadge";
 
 const SECTIONS = [
+  {
+    href: "/live",
+    title: "📡 Включить Live-экран (Голосовой тренер в матче)",
+    desc: "Второй экран: билд/макро/Full PRO, голос RU, синхрон по коду комнаты.",
+    icon: Radio,
+    accent: "text-cyan-300",
+  },
+  {
+    href: "/cabinet",
+    title: "Кабинет: ID и разбор матчей",
+    desc: "Player ID + Zone ID, разбор скрина, аудит 50→100 звёзд.",
+    icon: UserRound,
+    accent: "text-amber-300",
+  },
   {
     href: "/academy",
     title: "Академия ролей",
@@ -99,13 +116,25 @@ export default function HomePage() {
           Земля Рассвета, макро-тесты, контрбай и драфт. Жёсткий коуч — что
           делать, почему, какая ошибка тебя убивает.
         </p>
-        <Link
-          href="/academy"
-          className="relative mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-400/15 px-5 text-sm font-bold text-amber-300 transition hover:bg-amber-400/25"
-        >
-          Открыть академию
-          <ChevronRight className="h-4 w-4" />
-        </Link>
+        <div className="relative mt-4">
+          <PatchBadge />
+        </div>
+        <div className="relative mt-6 flex flex-wrap gap-2">
+          <Link
+            href="/live"
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-400/15 px-5 text-sm font-bold text-cyan-200 transition hover:bg-cyan-400/25"
+          >
+            📡 Включить Live-экран (Голосовой тренер в матче)
+            <ChevronRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/academy"
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-400/15 px-5 text-sm font-bold text-amber-300 transition hover:bg-amber-400/25"
+          >
+            Открыть академию
+            <ChevronRight className="h-4 w-4" />
+          </Link>
+        </div>
       </header>
 
       <div data-tutorial="role-course">

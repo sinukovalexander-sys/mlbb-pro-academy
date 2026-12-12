@@ -1,5 +1,10 @@
-import patch from "../../../data/patch.json";
+"use client";
+
+import { useEffect, useState } from "react";
 import { MetaHeroRow } from "@/components/MetaHeroRow";
+import { PatchBadge } from "@/components/PatchBadge";
+import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
+import { PATCH, type Top10Entry } from "@/data/patchMeta";
 import { ROLES } from "@/data/roles";
 import type { RoleId } from "@/data/types";
 import { cn } from "@/lib/utils";
@@ -7,33 +12,89 @@ import { cn } from "@/lib/utils";
 const TIER_ORDER = ["S+", "S", "A", "B"] as const;
 
 export default function MetaPage() {
+  const [patch, setPatch] = useState(PATCH);
+  const [top10, setTop10] = useState<Top10Entry[]>(PATCH.top10 || []);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch("/api/meta/live");
+        if (!res.ok) return;
+        const data = await res.json();
+        setPatch((p) => ({ ...p, ...data }));
+        if (Array.isArray(data.top10)) setTop10(data.top10);
+      } catch {
+        /* static */
+      }
+    })();
+  }, []);
+
   const byRole = (role: RoleId) =>
-    patch.tiers.filter((t) => t.role === role);
+    (patch.tiers || []).filter((t) => t.role === role);
 
   return (
     <main className="page-shell space-y-5">
-      <header>
+      <header className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-400">
           Секция 5
         </p>
         <h1 className="section-title mt-1">Мета и патч-радар</h1>
+        <PatchBadge />
         <p className="mt-1 text-sm text-slate-400">
-          Тир-лист по ролям и изменения. Данные:{" "}
-          <span className="text-slate-200">{patch.patch}</span> · обновлено{" "}
-          {patch.updatedAt} ({patch.source}).
+          Источник: <span className="text-slate-200">{patch.source}</span>. Скоупы:{" "}
+          {(patch.scopes || ["MPL", "M-Series", "Mythic"]).join(" · ")}.
         </p>
       </header>
 
+      <section className="space-y-3">
+        <h2 className="font-display text-base font-bold text-white">
+          Честный Top-10 (PR + BR + WR)
+        </h2>
+        <p className="text-xs text-slate-500">
+          Bane снят с S при медленном старте. Цифры — свежий снимок патч-радара.
+        </p>
+        <div className="space-y-2">
+          {top10.map((h) => (
+            <article key={h.heroId} className="glass-card space-y-2 p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display text-lg font-bold text-amber-300">
+                  #{h.rank}
+                </span>
+                <span className="font-semibold text-white">{h.name}</span>
+                <span className="rounded border border-white/10 px-1.5 py-0.5 text-[10px] uppercase text-slate-400">
+                  {h.role}
+                </span>
+                <span className="rounded border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
+                  {h.tier}
+                </span>
+              </div>
+              <p className="text-xs text-slate-300">
+                PR <b className="text-cyan-200">{h.pr}%</b> · BR{" "}
+                <b className="text-rose-200">{h.br}%</b> · WR{" "}
+                <b className="text-emerald-200">{h.wr}%</b>
+              </p>
+              <p className="text-sm text-slate-300">{h.whyPick}</p>
+              <p className="text-sm text-slate-400">{h.whyBan}</p>
+              <BuildWithEmblemsCard
+                heroId={h.heroId}
+                heroName={h.name}
+                compact
+              />
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="glass-card space-y-2 p-4 text-sm text-slate-300">
-        <p className="font-semibold text-amber-300">Как обновить бесплатно</p>
+        <p className="font-semibold text-amber-300">Как обновить</p>
         <ol className="list-decimal space-y-1 pl-4 text-slate-400">
           <li>
-            В корне проекта: <code className="text-blue-300">npm run fetch-patch</code>
+            <code className="text-blue-300">npm run fetch-patch</code> (также в
+            prebuild)
           </li>
           <li>
-            Скрипт пишет JSON в <code className="text-blue-300">data/patch.json</code>
+            Админ: кнопка «Обновить под сегодняшний патч»
           </li>
-          <li>Пересобери / задеплой — мета подтянется из файла.</li>
         </ol>
       </section>
 
@@ -84,7 +145,7 @@ export default function MetaPage() {
 
       <section className="space-y-3">
         <h2 className="font-display text-base font-bold">Изменения патча</h2>
-        {patch.changes.map((c, i) => (
+        {(patch.changes || []).map((c, i) => (
           <article key={`${c.target}-${i}`} className="glass-card space-y-1 p-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-white">{c.target}</span>

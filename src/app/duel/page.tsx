@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { TacticalLayout } from "@/components/AppShell";
+import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
 import { HeroAvatar, ItemIcon } from "@/components/GameImage";
 import { HEROES } from "@/data/heroes";
 import { ITEMS, getItem, searchItems } from "@/data/items";
@@ -196,6 +197,11 @@ export default function DuelPage() {
             >
               Загрузить сборку
             </button>
+            <BuildWithEmblemsCard
+              heroId={playerHero.id}
+              heroName={playerHero.name}
+              compact
+            />
           </section>
         }
         right={

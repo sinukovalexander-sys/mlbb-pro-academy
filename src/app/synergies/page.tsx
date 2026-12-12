@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { BuildWithEmblemsCard } from "@/components/BuildWithEmblemsCard";
 import { HeroAvatar } from "@/components/GameImage";
 import {
   HEROES,
@@ -264,6 +265,13 @@ export default function SynergiesPage() {
                 <p className="border-t border-white/10 pt-2 text-sm leading-snug text-slate-200">
                   {comp.comment}
                 </p>
+                {comp.slots[0] ? (
+                  <BuildWithEmblemsCard
+                    heroId={comp.slots[0].heroId}
+                    heroName={getHero(comp.slots[0].heroId)?.name}
+                    compact
+                  />
+                ) : null}
               </li>
             ))}
           </ol>
@@ -366,6 +374,11 @@ export default function SynergiesPage() {
                 <p className="border-t border-white/10 pt-2 text-xs leading-relaxed text-amber-100/90">
                   {row.note}
                 </p>
+                <BuildWithEmblemsCard
+                  heroId={row.core.id}
+                  heroName={row.core.name}
+                  compact
+                />
               </article>
             ))}
           </div>

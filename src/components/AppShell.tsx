@@ -9,6 +9,7 @@ import { Nav } from "@/components/Nav";
 import { AutoTutorialEngine } from "@/components/AutoTutorialEngine";
 import { SiteTutorial, replayTutorial } from "@/components/SiteTutorial";
 import { TabletSplash } from "@/components/TabletSplash";
+import { PatchBadge } from "@/components/PatchBadge";
 import { LicenseProvider, useLicense } from "@/components/license/LicenseProvider";
 import { cn } from "@/lib/utils";
 
@@ -120,6 +121,18 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+              <div className="hidden max-w-[14rem] lg:block">
+                <PatchBadge className="truncate" />
+              </div>
+              <Link
+                href="/live"
+                data-tutorial="live-coach-cta"
+                data-help="Второй экран: голосовой тренер в матче"
+                className="inline-flex min-h-11 items-center rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-2.5 text-[11px] font-bold text-cyan-100 transition hover:border-cyan-400/60 sm:px-3 sm:text-xs"
+              >
+                <span className="sm:hidden">📡</span>
+                <span className="hidden sm:inline">📡 Live-экран</span>
+              </Link>
               {trialMins !== null && licensed && !master ? (
                 <span className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 py-2 text-[11px] font-semibold text-amber-200">
                   ⏱️ Пробный доступ: осталось {trialMins} мин
