@@ -49,7 +49,7 @@ const SECTIONS = [
 export default function HomePage() {
   return (
     <main className="page-shell">
-      <header className="relative mb-8 overflow-hidden rounded-3xl border border-white/10 bg-[#0B1220]/80 px-5 pb-8 pt-10">
+      <header className="relative mb-8 overflow-hidden rounded-3xl border border-amber-400/20 bg-[#0B1220]/80 px-5 pb-8 pt-10 shadow-[0_0_40px_rgba(59,130,246,0.12)]">
         <div
           className="pointer-events-none absolute inset-0 opacity-70"
           style={{
@@ -57,6 +57,7 @@ export default function HomePage() {
               "radial-gradient(ellipse at 30% 20%, rgba(245,158,11,0.22), transparent 50%), radial-gradient(ellipse at 80% 60%, rgba(59,130,246,0.2), transparent 45%)",
           }}
         />
+        <div className="pointer-events-none absolute inset-0 neon-grid opacity-30" />
         <p className="relative font-display text-sm font-semibold uppercase tracking-[0.28em] text-amber-400">
           Академия MLBB Pro
         </p>
@@ -66,8 +67,8 @@ export default function HomePage() {
           Без воды.
         </h1>
         <p className="relative mt-3 max-w-md text-sm leading-relaxed text-slate-300">
-          Интерактивная карта, макро-тесты, контрбай и драфт. Говорю как коуч:
-          что делать, почему, какая ошибка тебя убивает.
+          Тактический планшет: карта Земли Рассвета, макро-тесты, контрбай и
+          драфт. Жёсткий коуч — что делать, почему, какая ошибка тебя убивает.
         </p>
         <Link
           href="/academy"

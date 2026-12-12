@@ -1,0 +1,235 @@
+{
+  "updatedAt": "2026-12-12T00:01:49.326Z",
+  "heroes": [
+    {
+      "id": "atlas",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16254,
+      "file": "atlas.png"
+    },
+    {
+      "id": "diggie",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 18864,
+      "file": "diggie.png"
+    },
+    {
+      "id": "valir",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15150,
+      "file": "valir.png"
+    },
+    {
+      "id": "fanny",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15241,
+      "file": "fanny.png"
+    },
+    {
+      "id": "ling",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15213,
+      "file": "ling.png"
+    },
+    {
+      "id": "xavier",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15469,
+      "file": "xavier.png"
+    },
+    {
+      "id": "layla",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 22634,
+      "file": "layla.png"
+    },
+    {
+      "id": "chou",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15349,
+      "file": "chou.png"
+    },
+    {
+      "id": "estes",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14409,
+      "file": "estes.png"
+    },
+    {
+      "id": "terizla",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16916,
+      "file": "terizla.png"
+    },
+    {
+      "id": "angela",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 22453,
+      "file": "angela.png"
+    },
+    {
+      "id": "chip",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 25733,
+      "file": "chip.png"
+    },
+    {
+      "id": "tigreal",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 15589,
+      "file": "tigreal.png"
+    },
+    {
+      "id": "ixia",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 22765,
+      "file": "ixia.png"
+    },
+    {
+      "id": "change",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 13598,
+      "file": "change.png"
+    },
+    {
+      "id": "khufra",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 16651,
+      "file": "khufra.png"
+    },
+    {
+      "id": "karrie",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 14503,
+      "file": "karrie.png"
+    },
+    {
+      "id": "yve",
+      "ok": true,
+      "source": "HeroIcon.zip",
+      "size": 23529,
+      "file": "yve.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "athena",
+      "ok": true,
+      "source": "Athena's Shield",
+      "size": 24065,
+      "file": "athena.png",
+      "equipName": "Athena's Shield"
+    },
+    {
+      "id": "radiant",
+      "ok": true,
+      "source": "Radiant Armor",
+      "size": 23109,
+      "file": "radiant.png",
+      "equipName": "Radiant Armor"
+    },
+    {
+      "id": "antique",
+      "ok": true,
+      "source": "Antique Cuirass",
+      "size": 23652,
+      "file": "antique.png",
+      "equipName": "Antique Cuirass"
+    },
+    {
+      "id": "twilight",
+      "ok": true,
+      "source": "Twilight Armor (Discarded)",
+      "size": 25123,
+      "file": "twilight.png",
+      "equipName": "Twilight Armor (Discarded)"
+    },
+    {
+      "id": "blade_armor",
+      "ok": true,
+      "source": "Blade Armor",
+      "size": 22828,
+      "file": "blade_armor.png",
+      "equipName": "Blade Armor"
+    },
+    {
+      "id": "won",
+      "ok": true,
+      "source": "Wind of Nature",
+      "size": 23649,
+      "file": "won.png",
+      "equipName": "Wind of Nature"
+    },
+    {
+      "id": "necklace",
+      "ok": true,
+      "source": "锁魂项链（已删除）",
+      "size": 21892,
+      "file": "necklace.png",
+      "equipName": "锁魂项链（已删除）"
+    },
+    {
+      "id": "dominance",
+      "ok": true,
+      "source": "Dominance Ice",
+      "size": 24594,
+      "file": "dominance.png",
+      "equipName": "Dominance Ice"
+    },
+    {
+      "id": "oracle",
+      "ok": true,
+      "source": "Oracle",
+      "size": 22059,
+      "file": "oracle.png",
+      "equipName": "Oracle"
+    },
+    {
+      "id": "immortality",
+      "ok": true,
+      "source": "Immortality",
+      "size": 24431,
+      "file": "immortality.png",
+      "equipName": "Immortality"
+    },
+    {
+      "id": "queen_wings",
+      "ok": true,
+      "source": "Queen's Wings",
+      "size": 22544,
+      "file": "queen_wings.png",
+      "equipName": "Queen's Wings"
+    },
+    {
+      "id": "bruteforce",
+      "ok": true,
+      "source": "Brute Force Breastplate",
+      "size": 22943,
+      "file": "bruteforce.png",
+      "equipName": "Brute Force Breastplate"
+    }
+  ],
+  "counts": {
+    "heroesOk": 18,
+    "heroesTotal": 18,
+    "itemsOk": 12,
+    "itemsTotal": 12
+  }
+}

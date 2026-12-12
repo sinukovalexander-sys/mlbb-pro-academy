@@ -1,4 +1,5 @@
 import patch from "../../../data/patch.json";
+import { MetaHeroRow } from "@/components/MetaHeroRow";
 import { ROLES } from "@/data/roles";
 import type { RoleId } from "@/data/types";
 import { cn } from "@/lib/utils";
@@ -66,17 +67,11 @@ export default function MetaPage() {
                     </p>
                     <ul className="space-y-1.5">
                       {row.map((e) => (
-                        <li
+                        <MetaHeroRow
                           key={`${e.hero}-${e.role}-${e.tier}`}
-                          className="flex items-start justify-between gap-2 text-sm"
-                        >
-                          <span className="font-semibold text-slate-100">
-                            {e.hero}
-                          </span>
-                          <span className="text-right text-xs text-slate-400">
-                            {e.note}
-                          </span>
-                        </li>
+                          heroName={e.hero}
+                          note={e.note}
+                        />
                       ))}
                     </ul>
                   </div>

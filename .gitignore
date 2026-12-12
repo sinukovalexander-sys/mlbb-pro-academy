@@ -40,4 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
+# asset scrape cache (committed icons live in public/images)
+/tmp_assets/

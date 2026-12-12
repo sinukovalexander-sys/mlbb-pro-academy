@@ -1,0 +1,174 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
+import { useEffect } from "react";
+import { HeroAvatar, ItemIcon } from "@/components/GameImage";
+import type { HeroDef, ItemDef, RoleId } from "@/data/types";
+import { ROLES } from "@/data/roles";
+import { cn } from "@/lib/utils";
+
+interface HeroModalProps {
+  hero: HeroDef | null;
+  onClose: () => void;
+}
+
+interface ItemModalProps {
+  item: ItemDef | null;
+  onClose: () => void;
+}
+
+function ModalShell({
+  open,
+  onClose,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  return (
+    <AnimatePresence>
+      {open ? (
+        <motion.div
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-3 sm:items-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal
+            className="glass-card relative max-h-[88vh] w-full max-w-md overflow-y-auto border-amber-400/25 p-5 shadow-[0_0_40px_rgba(59,130,246,0.25)]"
+            initial={{ y: 40, opacity: 0, scale: 0.96 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 24, opacity: 0, scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 320, damping: 28 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={onClose}
+              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white"
+              aria-label="Закрыть"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            {children}
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
+export function HeroDetailModal({ hero, onClose }: HeroModalProps) {
+  return (
+    <ModalShell open={!!hero} onClose={onClose}>
+      {hero ? (
+        <div className="space-y-4 pr-8">
+          <div className="flex items-center gap-4">
+            <HeroAvatar
+              id={hero.id}
+              name={hero.name}
+              size={88}
+              role={hero.roles[0]}
+              selected
+            />
+            <div>
+              <h2 className="font-display text-2xl font-bold text-white">
+                {hero.name}
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">
+                {hero.roles
+                  .map((id: RoleId) => ROLES.find((r) => r.id === id)?.name)
+                  .join(" · ")}
+              </p>
+            </div>
+          </div>
+          <StatBlock title="Контрит" tone="ok" text={hero.counters.join(" · ")} />
+          <StatBlock
+            title="Контрится"
+            tone="bad"
+            text={hero.counteredBy.join(" · ")}
+          />
+          <StatBlock title="Как играть vs контр" tone="blue" text={hero.vsCounter} />
+          <StatBlock title="Совет коуча" tone="gold" text={hero.tip} />
+        </div>
+      ) : null}
+    </ModalShell>
+  );
+}
+
+export function ItemDetailModal({ item, onClose }: ItemModalProps) {
+  return (
+    <ModalShell open={!!item} onClose={onClose}>
+      {item ? (
+        <div className="space-y-4 pr-8">
+          <div className="flex items-center gap-4">
+            <ItemIcon id={item.id} name={item.name} size={88} selected />
+            <div>
+              <h2 className="font-display text-2xl font-bold text-white">
+                {item.name}
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">{item.cost} зол.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-center text-xs">
+            <MiniStat label="ХП" value={item.hp} />
+            <MiniStat label="Физ. деф" value={item.physDef} />
+            <MiniStat label="Маг. деф" value={item.magDef} />
+            <MiniStat label="Антихил %" value={item.antiheal} />
+          </div>
+          <StatBlock title="Пассив / смысл" tone="blue" text={item.why} />
+          <StatBlock title="Когда брать" tone="ok" text={item.when} />
+          <StatBlock title="Совет коуча" tone="gold" text={item.whyNotAlt} />
+        </div>
+      ) : null}
+    </ModalShell>
+  );
+}
+
+function MiniStat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-lg border border-white/10 bg-white/5 px-2 py-2">
+      <p className="text-[10px] uppercase tracking-wider text-slate-500">{label}</p>
+      <p className="font-display text-lg font-bold text-white">{value}</p>
+    </div>
+  );
+}
+
+function StatBlock({
+  title,
+  text,
+  tone,
+}: {
+  title: string;
+  text: string;
+  tone: "ok" | "bad" | "blue" | "gold";
+}) {
+  const color = {
+    ok: "text-emerald-300",
+    bad: "text-rose-300",
+    blue: "text-blue-300",
+    gold: "text-amber-300",
+  }[tone];
+  return (
+    <div>
+      <p className={cn("text-[11px] font-bold uppercase tracking-wider", color)}>
+        {title}
+      </p>
+      <p className="mt-0.5 text-sm leading-relaxed text-slate-200">{text}</p>
+    </div>
+  );
+}

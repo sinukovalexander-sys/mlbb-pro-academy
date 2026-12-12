@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "fetch-patch": "python scraper/fetch_latest_data.py"
+    "fetch-patch": "python scraper/fetch_latest_data.py",
+    "fetch-assets": "node scripts/fetch-assets.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

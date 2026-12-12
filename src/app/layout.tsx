@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Unbounded } from "next/font/google";
-import { Nav } from "@/components/Nav";
+import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 const display = Unbounded({
@@ -52,9 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ru"
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col text-slate-100">
-        <div className="flex-1">{children}</div>
-        <Nav />
+      <body className="flex min-h-full flex-col text-slate-100">
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

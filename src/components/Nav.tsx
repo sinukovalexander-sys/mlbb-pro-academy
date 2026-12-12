@@ -10,6 +10,7 @@ import {
   Swords,
   Radar,
 } from "lucide-react";
+import { useDevice } from "@/components/DeviceProvider";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -23,13 +24,22 @@ const LINKS = [
 
 export function Nav() {
   const pathname = usePathname();
+  const { isWide } = useDevice();
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#090D16]/95 backdrop-blur-md safe-bottom"
+      className={cn(
+        "z-50 border-t border-white/10 bg-[#090D16]/95 backdrop-blur-md safe-bottom",
+        isWide ? "sticky bottom-0" : "fixed inset-x-0 bottom-0",
+      )}
       aria-label="Основная навигация"
     >
-      <ul className="mx-auto flex max-w-2xl items-stretch justify-between gap-0.5 px-1 py-1.5">
+      <ul
+        className={cn(
+          "mx-auto flex items-stretch justify-between gap-0.5 px-1 py-1.5",
+          isWide ? "max-w-4xl" : "max-w-2xl",
+        )}
+      >
         {LINKS.map(({ href, label, icon: Icon }) => {
           const active =
             href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -45,7 +55,10 @@ export function Nav() {
                 )}
               >
                 <Icon
-                  className={cn("h-5 w-5", active && "drop-shadow-[0_0_6px_#F59E0B]")}
+                  className={cn(
+                    "h-5 w-5",
+                    active && "drop-shadow-[0_0_6px_#F59E0B]",
+                  )}
                   strokeWidth={active ? 2.4 : 2}
                 />
                 <span>{label}</span>
