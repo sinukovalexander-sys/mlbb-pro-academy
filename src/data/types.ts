@@ -177,6 +177,18 @@ export interface ProComp {
   late: string;
 }
 
+/** Top-10 полных 5v5 связок патча (не одиночные герои) */
+export interface TopComp {
+  id: string;
+  name: string;
+  /** 5 hero id из HEROES / public/images/heroes */
+  heroes: [string, string, string, string, string];
+  strength: "S+" | "S" | "A";
+  /** Одна строка: для чего комп силён */
+  comment: string;
+  tags?: string[];
+}
+
 export interface TierEntry {
   hero: string;
   role: RoleId;

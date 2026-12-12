@@ -58,7 +58,7 @@ const STEPS: Step[] = [
   {
     id: "synergies",
     title: "Связки",
-    body: "Top-10, трио-комбо и полный состав 5 героев под пик. Собирай композиции, а не рандом.",
+    body: "Top-10 связок 5v5, трио-комбо и полный состав под пик. Собирай композиции, а не рандом.",
     target: "[data-tutorial='nav-synergies']",
     href: "/synergies",
     placement: "top",

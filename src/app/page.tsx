@@ -31,7 +31,7 @@ const SECTIONS = [
   {
     href: "/synergies",
     title: "Связки",
-    desc: "Top-10, трио и полный состав 5 героев под твой пик.",
+    desc: "Top-10 связок 5v5, трио и полный состав под твой пик.",
     icon: Link2,
     accent: "text-violet-400",
   },

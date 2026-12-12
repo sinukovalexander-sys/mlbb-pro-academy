@@ -5,6 +5,7 @@ Updated: 2026-12-12
 ## Stack
 Next.js 16 + React 19 + Tailwind 4 (`@tailwindcss/postcss`) + framer-motion; Upstash Redis; Vercel prod
 ## Done
+- Synergies Top-10: 10 полных 5v5 компов (`TOP_COMPS`) + фильтр по роли в составе
 - Synergies «5 героев»: ядро + 4 тиммейта = полный 5v5 (прод)
 - Cinematic splash + branding «АКАДЕМИЯ ДИКОГО ГУСЯ»
 - Full licensing: master admin cookie, one-time keys, trial clean-time heartbeat, 1-device bind

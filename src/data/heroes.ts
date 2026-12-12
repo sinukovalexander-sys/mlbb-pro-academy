@@ -1,4 +1,11 @@
-import type { HeroDef, HeroLink, ProComp, RoleId, Synergy } from "./types";
+import type {
+  HeroDef,
+  HeroLink,
+  ProComp,
+  RoleId,
+  Synergy,
+  TopComp,
+} from "./types";
 
 function link(id: string, name: string, note: string): HeroLink {
   return { id, name, note };
@@ -1380,6 +1387,100 @@ export const SYNERGIES: Synergy[] = [
     heroes: ["Эстес", "Фредринн", "Баратс", "Руби"],
     combo: "Хил Эстеса на ХП-фронт — враг обязан антихил или проигрывает долгий файт.",
     timing: "С 4 ур. Эстеса до покупки антихила врагом.",
+  },
+];
+
+/** Top-10 лучших полных составов 5v5 текущего патча */
+export const TOP_COMPS: TopComp[] = [
+  {
+    id: "top-1",
+    name: "Стек-тимфайт",
+    heroes: ["atlas", "xavier", "terizla", "ixia", "ling"],
+    strength: "S+",
+    comment:
+      "Доминация тимфайтов у черепахи/лорда: ульта Атласа → зона Ксавьера → добив Иксии/Линга.",
+    tags: ["тимфайт", "объекты", "стек"],
+  },
+  {
+    id: "top-2",
+    name: "Снежный ком",
+    heroes: ["angela", "fanny", "valir", "chou", "layla"],
+    strength: "S+",
+    comment:
+      "Быстрый снежный ком до 8 мин: инвады Фанни под Ангелой, кик Чу, Лейла добивает башни.",
+    tags: ["сноуболл", "ранняя", "инвад"],
+  },
+  {
+    id: "top-3",
+    name: "Протект гиперкерри",
+    heroes: ["diggie", "estes", "yve", "karrie", "khufra"],
+    strength: "S+",
+    comment:
+      "Protect hypercarry: Хуфра/Дигги съедают вход, Эстес держит Карри — пилит танков в лейт.",
+    tags: ["протект", "лейт", "гиперкерри"],
+  },
+  {
+    id: "top-4",
+    name: "Зона + портал",
+    heroes: ["tigreal", "yve", "change", "chip", "brody"],
+    strength: "S",
+    comment:
+      "Зональный контроль и фланг: ульта Ив на яме, портал Чипа, Чан'э пушит волны.",
+    tags: ["зона", "портал", "контроль"],
+  },
+  {
+    id: "top-5",
+    name: "Дайв бэклайна",
+    heroes: ["chou", "ling", "kagura", "angela", "arlott"],
+    strength: "S",
+    comment:
+      "Дайв бэклайна и быстрые башни: кик/стены Линга + Кагура, Ангела на дайвере.",
+    tags: ["дайв", "сноуболл", "башни"],
+  },
+  {
+    id: "top-6",
+    name: "Хил-фронт",
+    heroes: ["estes", "fredrinn", "barats", "claude", "ruby"],
+    strength: "S",
+    comment:
+      "Долгие файты на хиле: Фредринн/Баратс не умирают, Клод фармит и закрывает.",
+    tags: ["хил", "фронт", "марафон"],
+  },
+  {
+    id: "top-7",
+    name: "Быстрый пуш",
+    heroes: ["change", "chip", "beatrix", "joy", "lolita"],
+    strength: "S",
+    comment:
+      "Быстрый пуш линий и трон: Чан'э+Беатрикс ломают волны, Джой/Чип ротируют.",
+    tags: ["пуш", "волны", "трон"],
+  },
+  {
+    id: "top-8",
+    name: "Глубокий деф",
+    heroes: ["diggie", "lolita", "melissa", "nana", "phoveus"],
+    strength: "S",
+    comment:
+      "Глубокий деф и контра: Дигги/Лолита гасят инициацию, Мелисса + зона Наны на хайграунде.",
+    tags: ["деф", "контра", "хаунд"],
+  },
+  {
+    id: "top-9",
+    name: "Сплит-давление",
+    heroes: ["arlott", "hayabusa", "harith", "brody", "mathilda"],
+    strength: "A",
+    comment:
+      "Сплит-пуш и давление по карте: Арлотт/Харит тянут внимание, Хаябуса пикает.",
+    tags: ["сплит", "карта", "пик"],
+  },
+  {
+    id: "top-10",
+    name: "Пик одиночек",
+    heroes: ["franco", "gusion", "saber", "wanwan", "julian"],
+    strength: "A",
+    comment:
+      "Пик одиночек и сноуболл: хук Франко → Сабер/Гушен, Ванван закрывает файты.",
+    tags: ["пик", "сноуболл", "хук"],
   },
 ];
 
