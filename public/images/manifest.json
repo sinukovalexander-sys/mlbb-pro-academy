@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T00:01:49.326Z",
+  "updatedAt": "2026-12-12T00:15:02.687Z",
   "heroes": [
     {
       "id": "atlas",
@@ -130,6 +130,318 @@
   ],
   "items": [
     {
+      "id": "bod",
+      "ok": true,
+      "source": "Blade of Despair",
+      "size": 27634,
+      "file": "bod.png",
+      "equipName": "Blade of Despair"
+    },
+    {
+      "id": "malefic_roar",
+      "ok": true,
+      "source": "Malefic Roar",
+      "size": 21365,
+      "file": "malefic_roar.png",
+      "equipName": "Malefic Roar"
+    },
+    {
+      "id": "golden_staff",
+      "ok": true,
+      "source": "Golden Staff",
+      "size": 20575,
+      "file": "golden_staff.png",
+      "equipName": "Golden Staff"
+    },
+    {
+      "id": "corrosion",
+      "ok": true,
+      "source": "Corrosion Scythe",
+      "size": 22282,
+      "file": "corrosion.png",
+      "equipName": "Corrosion Scythe"
+    },
+    {
+      "id": "dhs",
+      "ok": true,
+      "source": "Demon Hunter Sword",
+      "size": 22847,
+      "file": "dhs.png",
+      "equipName": "Demon Hunter Sword"
+    },
+    {
+      "id": "endless",
+      "ok": true,
+      "source": "Endless Battle",
+      "size": 20655,
+      "file": "endless.png",
+      "equipName": "Endless Battle"
+    },
+    {
+      "id": "bfury",
+      "ok": true,
+      "source": "Berserker's Fury",
+      "size": 20417,
+      "file": "bfury.png",
+      "equipName": "Berserker's Fury"
+    },
+    {
+      "id": "won",
+      "ok": true,
+      "source": "Wind of Nature",
+      "size": 23649,
+      "file": "won.png",
+      "equipName": "Wind of Nature"
+    },
+    {
+      "id": "rgm",
+      "ok": true,
+      "source": "Rose Gold Meteor",
+      "size": 21594,
+      "file": "rgm.png",
+      "equipName": "Rose Gold Meteor"
+    },
+    {
+      "id": "haas",
+      "ok": true,
+      "source": "Haas' Claws",
+      "size": 19632,
+      "file": "haas.png",
+      "equipName": "Haas' Claws"
+    },
+    {
+      "id": "sea_halberd",
+      "ok": true,
+      "source": "Sea Halberd",
+      "size": 22557,
+      "file": "sea_halberd.png",
+      "equipName": "Sea Halberd"
+    },
+    {
+      "id": "hunter_strike",
+      "ok": true,
+      "source": "Hunter Strike",
+      "size": 20694,
+      "file": "hunter_strike.png",
+      "equipName": "Hunter Strike"
+    },
+    {
+      "id": "war_axe",
+      "ok": true,
+      "source": "War Axe",
+      "size": 28419,
+      "file": "war_axe.png",
+      "equipName": "War Axe"
+    },
+    {
+      "id": "heptaseas",
+      "ok": true,
+      "source": "Blade of the Heptaseas",
+      "size": 21406,
+      "file": "heptaseas.png",
+      "equipName": "Blade of the Heptaseas"
+    },
+    {
+      "id": "scarlet",
+      "ok": true,
+      "source": "Scarlet Phantom",
+      "size": 23643,
+      "file": "scarlet.png",
+      "equipName": "Scarlet Phantom"
+    },
+    {
+      "id": "bloodlust",
+      "ok": true,
+      "source": "Bloodlust Axe",
+      "size": 24195,
+      "file": "bloodlust.png",
+      "equipName": "Bloodlust Axe"
+    },
+    {
+      "id": "windtalker",
+      "ok": true,
+      "source": "Windtalker",
+      "size": 22728,
+      "file": "windtalker.png",
+      "equipName": "Windtalker"
+    },
+    {
+      "id": "sky_piercer",
+      "ok": true,
+      "source": "Sky Piercer",
+      "size": 21598,
+      "file": "sky_piercer.png",
+      "equipName": "Sky Piercer"
+    },
+    {
+      "id": "malefic_gun",
+      "ok": true,
+      "source": "Malefic Gun",
+      "size": 27941,
+      "file": "malefic_gun.png",
+      "equipName": "Malefic Gun"
+    },
+    {
+      "id": "deadly_blade",
+      "ok": true,
+      "source": "Deadly Blade",
+      "size": 16860,
+      "file": "deadly_blade.png",
+      "equipName": "Deadly Blade"
+    },
+    {
+      "id": "magic_blade",
+      "ok": true,
+      "source": "Magic Blade",
+      "size": 19120,
+      "file": "magic_blade.png",
+      "equipName": "Magic Blade"
+    },
+    {
+      "id": "dragon_spear",
+      "ok": true,
+      "source": "Great Dragon Spear",
+      "size": 24812,
+      "file": "dragon_spear.png",
+      "equipName": "Great Dragon Spear"
+    },
+    {
+      "id": "lt",
+      "ok": true,
+      "source": "Lightning Truncheon",
+      "size": 24484,
+      "file": "lt.png",
+      "equipName": "Lightning Truncheon"
+    },
+    {
+      "id": "holy_crystal",
+      "ok": true,
+      "source": "Holy Crystal",
+      "size": 19682,
+      "file": "holy_crystal.png",
+      "equipName": "Holy Crystal"
+    },
+    {
+      "id": "divine_glaive",
+      "ok": true,
+      "source": "Divine Glaive",
+      "size": 22687,
+      "file": "divine_glaive.png",
+      "equipName": "Divine Glaive"
+    },
+    {
+      "id": "fleeting",
+      "ok": true,
+      "source": "Fleeting Time",
+      "size": 22392,
+      "file": "fleeting.png",
+      "equipName": "Fleeting Time"
+    },
+    {
+      "id": "genius",
+      "ok": true,
+      "source": "Genius Wand",
+      "size": 21486,
+      "file": "genius.png",
+      "equipName": "Genius Wand"
+    },
+    {
+      "id": "blood_wings",
+      "ok": true,
+      "source": "Blood Wings",
+      "size": 22646,
+      "file": "blood_wings.png",
+      "equipName": "Blood Wings"
+    },
+    {
+      "id": "winter",
+      "ok": true,
+      "source": "Winter Crown",
+      "size": 23628,
+      "file": "winter.png",
+      "equipName": "Winter Crown"
+    },
+    {
+      "id": "clock",
+      "ok": true,
+      "source": "Clock of Destiny",
+      "size": 25407,
+      "file": "clock.png",
+      "equipName": "Clock of Destiny"
+    },
+    {
+      "id": "talisman",
+      "ok": true,
+      "source": "Enchanted Talisman",
+      "size": 25371,
+      "file": "talisman.png",
+      "equipName": "Enchanted Talisman"
+    },
+    {
+      "id": "conc_energy",
+      "ok": true,
+      "source": "Concentrated Energy",
+      "size": 23510,
+      "file": "conc_energy.png",
+      "equipName": "Concentrated Energy"
+    },
+    {
+      "id": "glowing",
+      "ok": true,
+      "source": "Glowing Wand",
+      "size": 25594,
+      "file": "glowing.png",
+      "equipName": "Glowing Wand"
+    },
+    {
+      "id": "iqw",
+      "ok": true,
+      "source": "Ice Queen Wand",
+      "size": 21869,
+      "file": "iqw.png",
+      "equipName": "Ice Queen Wand"
+    },
+    {
+      "id": "necklace",
+      "ok": true,
+      "source": "锁魂项链（已删除）",
+      "size": 21892,
+      "file": "necklace.png",
+      "equipName": "锁魂项链（已删除）"
+    },
+    {
+      "id": "starlium",
+      "ok": true,
+      "source": "Starlium Scythe",
+      "size": 23656,
+      "file": "starlium.png",
+      "equipName": "Starlium Scythe"
+    },
+    {
+      "id": "feather",
+      "ok": true,
+      "source": "Feather of Heaven",
+      "size": 19698,
+      "file": "feather.png",
+      "equipName": "Feather of Heaven"
+    },
+    {
+      "id": "flask",
+      "ok": true,
+      "source": "Flask of the Oasis",
+      "size": 22228,
+      "file": "flask.png",
+      "equipName": "Flask of the Oasis"
+    },
+    {
+      "id": "elegant",
+      "ok": true,
+      "source": "Elegant Gem",
+      "size": 22762,
+      "file": "elegant.png",
+      "equipName": "Elegant Gem"
+    },
+    {
       "id": "athena",
       "ok": true,
       "source": "Athena's Shield",
@@ -170,22 +482,6 @@
       "equipName": "Blade Armor"
     },
     {
-      "id": "won",
-      "ok": true,
-      "source": "Wind of Nature",
-      "size": 23649,
-      "file": "won.png",
-      "equipName": "Wind of Nature"
-    },
-    {
-      "id": "necklace",
-      "ok": true,
-      "source": "锁魂项链（已删除）",
-      "size": 21892,
-      "file": "necklace.png",
-      "equipName": "锁魂项链（已删除）"
-    },
-    {
       "id": "dominance",
       "ok": true,
       "source": "Dominance Ice",
@@ -224,12 +520,172 @@
       "size": 22943,
       "file": "bruteforce.png",
       "equipName": "Brute Force Breastplate"
+    },
+    {
+      "id": "cursed_helm",
+      "ok": true,
+      "source": "Cursed Helmet",
+      "size": 23563,
+      "file": "cursed_helm.png",
+      "equipName": "Cursed Helmet"
+    },
+    {
+      "id": "guardian_helm",
+      "ok": true,
+      "source": "Guardian Helmet",
+      "size": 20100,
+      "file": "guardian_helm.png",
+      "equipName": "Guardian Helmet"
+    },
+    {
+      "id": "thunder_belt",
+      "ok": true,
+      "source": "Thunder Belt",
+      "size": 26011,
+      "file": "thunder_belt.png",
+      "equipName": "Thunder Belt"
+    },
+    {
+      "id": "dreadnaught",
+      "ok": true,
+      "source": "Dreadnaught Armor",
+      "size": 23503,
+      "file": "dreadnaught.png",
+      "equipName": "Dreadnaught Armor"
+    },
+    {
+      "id": "black_ice",
+      "ok": true,
+      "source": "Black Ice Shield",
+      "size": 22610,
+      "file": "black_ice.png",
+      "equipName": "Black Ice Shield"
+    },
+    {
+      "id": "tough_boots",
+      "ok": true,
+      "source": "Tough Boots",
+      "size": 20252,
+      "file": "tough_boots.png",
+      "equipName": "Tough Boots"
+    },
+    {
+      "id": "warrior_boots",
+      "ok": true,
+      "source": "Warrior Boots",
+      "size": 20491,
+      "file": "warrior_boots.png",
+      "equipName": "Warrior Boots"
+    },
+    {
+      "id": "rapid_boots",
+      "ok": true,
+      "source": "Rapid Boots",
+      "size": 19617,
+      "file": "rapid_boots.png",
+      "equipName": "Rapid Boots"
+    },
+    {
+      "id": "demon_boots",
+      "ok": true,
+      "source": "Demon Boots",
+      "size": 19641,
+      "file": "demon_boots.png",
+      "equipName": "Demon Boots"
+    },
+    {
+      "id": "magic_boots",
+      "ok": true,
+      "source": "Magic Boots",
+      "size": 20065,
+      "file": "magic_boots.png",
+      "equipName": "Magic Boots"
+    },
+    {
+      "id": "arcane_boots",
+      "ok": true,
+      "source": "Arcane Boots",
+      "size": 20007,
+      "file": "arcane_boots.png",
+      "equipName": "Arcane Boots"
+    },
+    {
+      "id": "swift_boots",
+      "ok": true,
+      "source": "Swift Boots",
+      "size": 19277,
+      "file": "swift_boots.png",
+      "equipName": "Swift Boots"
+    },
+    {
+      "id": "favor",
+      "ok": true,
+      "source": "Demon Boots - Favor",
+      "size": 18593,
+      "file": "favor.png",
+      "equipName": "Demon Boots - Favor"
+    },
+    {
+      "id": "conceal",
+      "ok": true,
+      "source": "Demon Boots - Conceal",
+      "size": 18651,
+      "file": "conceal.png",
+      "equipName": "Demon Boots - Conceal"
+    },
+    {
+      "id": "dire_hit",
+      "ok": true,
+      "source": "Demon Boots - Dire Hit",
+      "size": 18624,
+      "file": "dire_hit.png",
+      "equipName": "Demon Boots - Dire Hit"
+    },
+    {
+      "id": "encourage",
+      "ok": true,
+      "source": "Demon Boots - Encourage",
+      "size": 18494,
+      "file": "encourage.png",
+      "equipName": "Demon Boots - Encourage"
+    },
+    {
+      "id": "ice_retri",
+      "ok": true,
+      "source": "Ice Hunter's Demon Boots",
+      "size": 18753,
+      "file": "ice_retri.png",
+      "equipName": "Ice Hunter's Demon Boots"
+    },
+    {
+      "id": "blood_retri",
+      "ok": true,
+      "source": "Behemoth Hunter's Demon Boots",
+      "size": 18771,
+      "file": "blood_retri.png",
+      "equipName": "Behemoth Hunter's Demon Boots"
+    },
+    {
+      "id": "flame_retri",
+      "ok": true,
+      "source": "Flame Hunter's Demon Boots",
+      "size": 18676,
+      "file": "flame_retri.png",
+      "equipName": "Flame Hunter's Demon Boots"
+    },
+    {
+      "id": "courage_mask",
+      "ok": true,
+      "source": "Courage Mask",
+      "size": 24127,
+      "file": "courage_mask.png",
+      "equipName": "Courage Mask"
     }
   ],
   "counts": {
     "heroesOk": 18,
     "heroesTotal": 18,
-    "itemsOk": 12,
-    "itemsTotal": 12
+    "itemsOk": 69,
+    "itemsTotal": 69
   }
 }

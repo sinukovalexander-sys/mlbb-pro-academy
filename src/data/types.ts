@@ -86,18 +86,38 @@ export type ThreatId =
   | "heal_vamp"
   | "armor_pen";
 
+export type ItemCategory =
+  | "attack"
+  | "magic"
+  | "defense"
+  | "boots"
+  | "roam_jungle";
+
 export interface ItemDef {
   id: string;
   name: string;
+  /** English catalog name for asset matching / patch merge */
+  enName: string;
+  category: ItemCategory;
   cost: number;
   hp: number;
   physDef: number;
   magDef: number;
   critRed: number;
   antiheal: number;
+  /** Краткая строка статов для карточки */
+  statsText: string;
+  /** Теги + ключевые слова поиска (хил, криты, маг…) */
   tags: string[];
+  /** 🎯 Для чего нужен */
   why: string;
+  /** ⏰ Когда брать */
   when: string;
+  /** id героев из HEROES, против которых мастхэв */
+  againstHeroIds: string[];
+  /** 😈 Доп. текст «против кого» */
+  againstNote: string;
+  /** ⚠️ Когда НЕ брать + чем заменить */
   whyNotAlt: string;
 }
 

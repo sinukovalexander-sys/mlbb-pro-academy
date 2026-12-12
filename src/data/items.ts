@@ -1,176 +1,19 @@
-import type { ItemDef, ThreatArchetype } from "./types";
+import itemsJson from "../../data/items.json";
+import type { ItemCategory, ItemDef, ThreatArchetype } from "./types";
 
-export const ITEMS: ItemDef[] = [
-  {
-    id: "athena",
-    name: "Щит Афины",
-    cost: 2150,
-    hp: 675,
-    physDef: 0,
-    magDef: 62,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["magic", "shield"],
-    why: "Щит съедает взрывной маг. урон (готовый пакет за тик). Идеально против одномоментного убийства.",
-    when: "2–3 слот, если враг Ксавьер / Эудора / Кагура — стиль взрывного мага.",
-    whyNotAlt:
-      "Против Чан'э / Иксии (периодический / постоянный урон) щит тает зря — бери Сияющую броню.",
-  },
-  {
-    id: "radiant",
-    name: "Сияющая броня",
-    cost: 2000,
-    hp: 950,
-    physDef: 0,
-    magDef: 52,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["magic", "dot"],
-    why: "Реген и маг. защита против постоянного магического урона.",
-    when: "Ранний деф против периодического маг. урона и постоянного давления.",
-    whyNotAlt: "Против чистого взрывного пакета (комбо Эудоры) Щит Афины съест урон лучше.",
-  },
-  {
-    id: "antique",
-    name: "Древняя кираса",
-    cost: 2170,
-    hp: 920,
-    physDef: 54,
-    magDef: 0,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["phys", "as"],
-    why: "Режет скорость атаки и физ. урон — контрит керри на скорости атаки и %ХП.",
-    when: "Против Клода / Ваньвань / Иритель после первого кора угрозы.",
-    whyNotAlt: "Против крит-ваншота без скорости атаки лучше Сумеречная броня / Ветер природы на керри.",
-  },
-  {
-    id: "twilight",
-    name: "Сумеречная броня",
-    cost: 2100,
-    hp: 800,
-    physDef: 50,
-    magDef: 0,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["phys", "oneshot"],
-    why: "Кэп урона за удар — спасает от критов и пакетов убийцы.",
-    when: "Когда тебя убивают за 1–2 удара, не за 10.",
-    whyNotAlt: "Против долгого физ. ДПС лучше Древняя кираса / Шипованная броня.",
-  },
-  {
-    id: "blade_armor",
-    name: "Шипованная броня",
-    cost: 1900,
-    hp: 0,
-    physDef: 90,
-    magDef: 0,
-    critRed: 20,
-    antiheal: 0,
-    tags: ["crit", "reflect"],
-    why: "Снижение крита + отражение. Сборки в крит бьют сами себя.",
-    when: "Против Лейлы / Москова / Мелиссы на сборке в крит.",
-    whyNotAlt: "Мало ХП — на танках часто лучше Сумеречная броня + слот на здоровье.",
-  },
-  {
-    id: "won",
-    name: "Ветер природы",
-    cost: 1910,
-    hp: 0,
-    physDef: 0,
-    magDef: 0,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["immune", "phys"],
-    why: "Иммун к физ. урону на кнопку — обязательный скилл-предмет керри.",
-    when: "Слот 3–4 на линии золота против физ. фокуса.",
-    whyNotAlt: "Не спасает от магии. Против Горда / Чан'э нужен маг. деф.",
-  },
-  {
-    id: "necklace",
-    name: "Ожерелье Дюранса",
-    cost: 2010,
-    hp: 0,
-    physDef: 0,
-    magDef: 0,
-    critRed: 0,
-    antiheal: 50,
-    tags: ["antiheal", "magic"],
-    why: "50% антихила в маг. слоте. Режет Эстеса / Ангелу / вамп.",
-    when: "До 3-го крупного тимфайта, не в 6 слот.",
-    whyNotAlt: "Поздний антихил = вы уже проиграли два эйса.",
-  },
-  {
-    id: "dominance",
-    name: "Господство льда",
-    cost: 2010,
-    hp: 0,
-    physDef: 0,
-    magDef: 0,
-    critRed: 0,
-    antiheal: 55,
-    tags: ["antiheal", "phys", "as"],
-    why: "Антихил + режет скорость атаки и щиты. Универсал против хила и физ. урона.",
-    when: "Танки / файты против хила и керри на скорости атаки.",
-    whyNotAlt: "На чистом маге чаще удобнее Ожерелье Дюранса по слотам.",
-  },
-  {
-    id: "oracle",
-    name: "Оракул",
-    cost: 2150,
-    hp: 850,
-    physDef: 0,
-    magDef: 42,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["shield", "hybrid"],
-    why: "Усиливает щиты и реген — силён на героях со щитами и против смешанного урона.",
-    when: "Если твой кит на щитах (Чип, Гатоткача и т.п.).",
-    whyNotAlt: "Не заменяет антихил. Против Эстеса всё равно нужны Ожерелье Дюранса / Господство льда.",
-  },
-  {
-    id: "immortality",
-    name: "Бессмертие",
-    cost: 2120,
-    hp: 800,
-    physDef: 40,
-    magDef: 0,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["revive"],
-    why: "Второй шанс в позднем тимфайте. Меняет номер после фокуса.",
-    when: "5–6 слот, когда один фокус решает трон.",
-    whyNotAlt: "Рано Бессмертие вместо антихила / дефа = всё равно умираешь дважды бесполезно.",
-  },
-  {
-    id: "queen_wings",
-    name: "Крылья королевы",
-    cost: 2250,
-    hp: 900,
-    physDef: 0,
-    magDef: 0,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["sustain", "fighter"],
-    why: "Дрен на низком ХП — линия опыта / файтер выживает в продлённом трейде.",
-    when: "Против физ. сустейна и длинных файтов на линии.",
-    whyNotAlt: "Против чистого взрывного маг. урона лучше Щит Афины / Сияющая броня.",
-  },
-  {
-    id: "bruteforce",
-    name: "Кираса грубой силы",
-    cost: 1870,
-    hp: 550,
-    physDef: 45,
-    magDef: 0,
-    critRed: 0,
-    antiheal: 0,
-    tags: ["phys", "stack"],
-    why: "Стеки дефа + мобильность для входа. Хорош инициирующим.",
-    when: "Ранний слот на роуме / линии опыта против физ. урона.",
-    whyNotAlt: "Не держит крит-пакет — добавь Сумеречную / Шипованную позже.",
-  },
+export const ITEM_CATEGORIES: {
+  id: ItemCategory | "all";
+  label: string;
+}[] = [
+  { id: "all", label: "Все" },
+  { id: "attack", label: "⚔️ Атака" },
+  { id: "magic", label: "🔮 Магия" },
+  { id: "defense", label: "🛡️ Защита" },
+  { id: "boots", label: "👢 Сапоги" },
+  { id: "roam_jungle", label: "🌿 Роум и Лес" },
 ];
+
+export const ITEMS: ItemDef[] = itemsJson.items as ItemDef[];
 
 export const THREATS: ThreatArchetype[] = [
   {
@@ -208,7 +51,7 @@ export const THREATS: ThreatArchetype[] = [
     id: "heal_vamp",
     name: "Хил / вамп",
     description: "Эстес, Ангела, вамп-файтеры — откат ХП в тимфайте.",
-    recommendedItemIds: ["necklace", "dominance", "antique", "athena"],
+    recommendedItemIds: ["necklace", "dominance", "sea_halberd", "antique"],
     focusDps: 240,
   },
   {
@@ -223,6 +66,46 @@ export const THREATS: ThreatArchetype[] = [
 
 export function getItem(id: string): ItemDef | undefined {
   return ITEMS.find((i) => i.id === id);
+}
+
+export function countItemsByCategory(): Record<string, number> {
+  const out: Record<string, number> = {
+    all: ITEMS.length,
+    attack: 0,
+    magic: 0,
+    defense: 0,
+    boots: 0,
+    roam_jungle: 0,
+  };
+  for (const item of ITEMS) {
+    out[item.category] = (out[item.category] ?? 0) + 1;
+  }
+  return out;
+}
+
+/** Поиск по имени, enName, тегам и коуч-тексту. */
+export function searchItems(
+  query: string,
+  category: ItemCategory | "all" = "all",
+): ItemDef[] {
+  const q = query.trim().toLowerCase();
+  return ITEMS.filter((item) => {
+    if (category !== "all" && item.category !== category) return false;
+    if (!q) return true;
+    const hay = [
+      item.name,
+      item.enName,
+      item.statsText,
+      item.why,
+      item.when,
+      item.againstNote,
+      item.whyNotAlt,
+      ...item.tags,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(q);
+  });
 }
 
 /** Грубая оценка TTL под фокусом (сек). */
@@ -250,7 +133,10 @@ export function estimateTtl(
   }
 
   if (threat.id === "heal_vamp") dps *= healFactor;
-  if (hasWonProc && (threat.id === "crit" || threat.id === "as_hp" || threat.id === "armor_pen")) {
+  if (
+    hasWonProc &&
+    (threat.id === "crit" || threat.id === "as_hp" || threat.id === "armor_pen")
+  ) {
     return Math.min(12, 2.5 + hp / Math.max(dps, 1));
   }
 

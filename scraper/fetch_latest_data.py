@@ -17,6 +17,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "patch.json"
+ITEMS_OUT = ROOT / "data" / "items.json"
+ITEMS_PATCH_HINTS = ROOT / "data" / "items_patch_hints.json"
 
 # Публичные страницы (могут меняться — парсер мягкий)
 SOURCES = [
@@ -148,6 +150,67 @@ def build_payload(changes: list[dict[str, str]], source: str) -> dict[str, Any]:
     }
 
 
+def merge_item_hints(changes: list[dict[str, str]]) -> None:
+    """
+    Hooks item-related patch lines into data/items.json without wiping coach copy.
+    - Writes data/items_patch_hints.json (always)
+    - Soft-merges: if change.target matches item name/enName, append note into whyNotAlt
+      only when the hint is new (idempotent substring check).
+    """
+    item_changes = [c for c in changes if c.get("type") == "item"]
+    hints = {
+        "updatedAt": date.today().isoformat(),
+        "count": len(item_changes),
+        "hints": item_changes,
+        "note": "Сгенерировано fetch_latest_data.py. Коуч-тексты в items.json сохраняются; "
+        "подсказки мерджатся мягко по имени.",
+    }
+    ITEMS_PATCH_HINTS.write_text(
+        json.dumps(hints, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"[ok] wrote {ITEMS_PATCH_HINTS} ({len(item_changes)} item hints)")
+
+    if not ITEMS_OUT.exists() or not item_changes:
+        return
+
+    try:
+        data = json.loads(ITEMS_OUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"[warn] items.json merge skip: {exc}", file=sys.stderr)
+        return
+
+    items = data.get("items") or []
+    merged = 0
+    for ch in item_changes:
+        target = (ch.get("target") or "").strip().lower()
+        text = (ch.get("text") or "").strip()
+        if not target or not text:
+            continue
+        for item in items:
+            names = {
+                str(item.get("name") or "").lower(),
+                str(item.get("enName") or "").lower(),
+                str(item.get("id") or "").lower(),
+            }
+            if target not in names and not any(target in n for n in names if n):
+                continue
+            marker = f"[патч] {text}"
+            why_not = str(item.get("whyNotAlt") or "")
+            if marker in why_not or text in why_not:
+                continue
+            item["whyNotAlt"] = f"{why_not} {marker}".strip()
+            merged += 1
+    if merged:
+        data["updatedAt"] = date.today().isoformat()
+        data["lastPatchMerge"] = date.today().isoformat()
+        ITEMS_OUT.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"[ok] merged {merged} patch hint(s) into {ITEMS_OUT}")
+    else:
+        print("[info] no item name matches for soft-merge (hints file still updated)")
+
+
 def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     collected: list[dict[str, str]] = []
@@ -188,6 +251,7 @@ def main() -> int:
     payload = build_payload(unique, used)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[ok] wrote {OUT} ({len(payload['changes'])} changes, source={used})")
+    merge_item_hints(payload["changes"])
     return 0
 
 

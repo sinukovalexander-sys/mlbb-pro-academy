@@ -39,25 +39,72 @@ const HEROES = [
   { id: "yve", names: ["Yve"] },
 ];
 
-/** Map app item id → equipment name matchers (first match wins). */
-const ITEMS = [
-  { id: "athena", match: (n) => n === "athena's shield" },
-  { id: "radiant", match: (n) => n === "radiant armor" },
-  { id: "antique", match: (n) => n === "antique cuirass" },
-  { id: "twilight", match: (n) => n.startsWith("twilight armor") },
-  { id: "blade_armor", match: (n) => n === "blade armor" },
-  { id: "won", match: (n) => n === "wind of nature" },
-  {
-    id: "necklace",
-    match: (n) =>
-      n.includes("锁魂项链") || n === "necklace of durance" || n.includes("durance"),
-  },
-  { id: "dominance", match: (n) => n === "dominance ice" },
-  { id: "oracle", match: (n) => n === "oracle" },
-  { id: "immortality", match: (n) => n === "immortality" },
-  { id: "queen_wings", match: (n) => n === "queen's wings" },
-  { id: "bruteforce", match: (n) => n === "brute force breastplate" },
-];
+/** Extra matchers when enName alone is ambiguous / renamed in catalog. */
+const ITEM_MATCH_EXTRA = {
+  necklace: (n) =>
+    n.includes("锁魂项链") ||
+    n === "necklace of durance" ||
+    n.includes("durance"),
+  twilight: (n) => n.startsWith("twilight armor"),
+  haas: (n) => n.includes("haas"),
+  favor: (n) =>
+    n === "roaming boots - favor" ||
+    n.endsWith("- favor") ||
+    n === "courage mask",
+  conceal: (n) =>
+    n === "roaming boots - conceal" ||
+    n.includes("- conceal") ||
+    n === "shadow mask",
+  dire_hit: (n) =>
+    n === "roaming boots - dire hit" ||
+    n.includes("dire hit") ||
+    n === "awe mask",
+  encourage: (n) =>
+    n === "roaming boots - encourage" ||
+    n.includes("- encourage"),
+  ice_retri: (n) =>
+    n.includes("ice hunter") ||
+    n === "ice retribution" ||
+    n.includes("ice hunter's"),
+  blood_retri: (n) =>
+    n.includes("behemoth hunter") ||
+    n.includes("blood retribution") ||
+    n.includes("blood hunter"),
+  flame_retri: (n) =>
+    n.includes("flame hunter") ||
+    n.includes("flame retribution"),
+  courage_mask: (n) => n === "courage mask" || n === "wooden mask",
+  queen_wings: (n) => n === "queen's wings" || n.includes("女王之翼"),
+  rapid_boots: (n) => n === "rapid boots" || n === "swift boots",
+  demon_boots: (n) => n === "demon boots",
+  magic_boots: (n) => n === "magic boots",
+  tough_boots: (n) => n === "tough boots",
+  warrior_boots: (n) => n === "warrior boots",
+  arcane_boots: (n) => n === "arcane boots",
+  swift_boots: (n) => n === "swift boots",
+};
+
+function loadItemDefs() {
+  const p = path.join(ROOT, "data", "items.json");
+  const raw = JSON.parse(fs.readFileSync(p, "utf8"));
+  return (raw.items || []).map((item) => {
+    const en = (item.enName || "").toLowerCase();
+    const extra = ITEM_MATCH_EXTRA[item.id];
+    return {
+      id: item.id,
+      enName: item.enName,
+      match: (n) => {
+        const name = (n || "").toLowerCase();
+        if (extra && extra(name)) return true;
+        if (!en) return false;
+        if (name === en) return true;
+        // prefer exact equipment finals over "Boots - Favor" hybrids
+        if (name.startsWith(en + " -")) return false;
+        return name === en || name.startsWith(en + " (");
+      },
+    };
+  });
+}
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -284,13 +331,19 @@ async function fetchItems() {
   ensureDir(ITEM_OUT);
   const eq = await loadEquipment();
   const records = eq.data?.records || [];
+  const ITEMS = loadItemDefs();
 
   const results = [];
   for (const item of ITEMS) {
     const dest = path.join(ITEM_OUT, `${item.id}.png`);
-    const hit = records.find((r) =>
-      item.match((r.data?.equipname || "").toLowerCase()),
-    );
+    // Prefer exact enName match over fuzzy extra (avoid wrong blessing icon)
+    let hit =
+      records.find((r) => {
+        const n = (r.data?.equipname || "").toLowerCase();
+        return n === (item.enName || "").toLowerCase();
+      }) ||
+      records.find((r) => item.match((r.data?.equipname || "").toLowerCase()));
+
     let ok = false;
     let source = "";
     if (hit?.data?.equipicon) {
@@ -309,6 +362,11 @@ async function fetchItems() {
         }
       }
     }
+    // Keep previous file if download failed but file exists
+    if (!ok && fs.existsSync(dest) && fs.statSync(dest).size > 200) {
+      ok = true;
+      source = source || "cached";
+    }
     const size = ok && fs.existsSync(dest) ? fs.statSync(dest).size : 0;
     results.push({
       id: item.id,
@@ -316,7 +374,7 @@ async function fetchItems() {
       source,
       size,
       file: `${item.id}.png`,
-      equipName: hit?.data?.equipname || null,
+      equipName: hit?.data?.equipname || item.enName || null,
     });
     console.log(
       ok

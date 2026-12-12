@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect } from "react";
 import { HeroAvatar, ItemIcon } from "@/components/GameImage";
+import { getHero } from "@/data/heroes";
 import type { HeroDef, ItemDef, RoleId } from "@/data/types";
 import { ROLES } from "@/data/roles";
 import { cn } from "@/lib/utils";
@@ -116,26 +117,62 @@ export function ItemDetailModal({ item, onClose }: ItemModalProps) {
       {item ? (
         <div className="space-y-4 pr-8">
           <div className="flex items-center gap-4">
-            <ItemIcon id={item.id} name={item.name} size={88} selected />
-            <div>
+            <ItemIcon id={item.id} name={item.name} size={96} selected />
+            <div className="min-w-0">
               <h2 className="font-display text-2xl font-bold text-white">
                 {item.name}
               </h2>
-              <p className="mt-1 text-xs text-slate-400">{item.cost} зол.</p>
+              <p className="mt-1 text-xs text-slate-400">
+                {item.cost > 0 ? `${item.cost} зол.` : "Благословение / старт"}
+                {item.enName ? ` · ${item.enName}` : ""}
+              </p>
+              <p className="mt-2 text-sm leading-snug text-amber-100/90">
+                {item.statsText}
+              </p>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 text-center text-xs">
+          <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
             <MiniStat label="ХП" value={item.hp} />
             <MiniStat label="Физ. деф" value={item.physDef} />
             <MiniStat label="Маг. деф" value={item.magDef} />
             <MiniStat label="Антихил %" value={item.antiheal} />
           </div>
-          <StatBlock title="Пассив / смысл" tone="blue" text={item.why} />
-          <StatBlock title="Когда брать" tone="ok" text={item.when} />
-          <StatBlock title="Совет коуча" tone="gold" text={item.whyNotAlt} />
+          <StatBlock title="🎯 Для чего нужен" tone="blue" text={item.why} />
+          <StatBlock title="⏰ Когда брать" tone="ok" text={item.when} />
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
+              😈 Против каких героев мастхэв
+            </p>
+            <p className="mt-0.5 text-sm leading-relaxed text-slate-200">
+              {item.againstNote}
+            </p>
+            {item.againstHeroIds?.length ? (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {item.againstHeroIds.map((hid) => (
+                  <HeroMini key={hid} id={hid} />
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <StatBlock
+            title="⚠️ Когда НЕ брать + чем заменить"
+            tone="gold"
+            text={item.whyNotAlt}
+          />
         </div>
       ) : null}
     </ModalShell>
+  );
+}
+
+function HeroMini({ id }: { id: string }) {
+  const hero = getHero(id);
+  const label = hero?.name ?? id;
+  return (
+    <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2 py-1">
+      <HeroAvatar id={id} name={label} size={28} />
+      <span className="text-xs text-slate-300">{label}</span>
+    </div>
   );
 }
 
