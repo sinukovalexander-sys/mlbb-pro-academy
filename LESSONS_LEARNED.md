@@ -1,5 +1,11 @@
 # Lessons Learned
 
+## 2026-12-12 — Master link must redirect to /admin
+- Context: Alexander открыл `/?master=…`, cookie ставился, но лендинг оставался `/` → ушёл в `/meta`, думал что админки нет.
+- Mistake or insight: Set-Cookie без явного redirect на `/admin` = «успешный логин в никуда». Tutorial на home ещё и перекрывает кнопку.
+- Rule change: Valid `?master=` → cookie + `Location: /admin`. Header Admin только `/admin`. Tutorial не стартует и abort на `/admin`.
+- Do next time: После auth-param сразу целевой экран инструмента, не «домашняя витрина».
+
 ## 2026-12-12 — Draft panel must key by hero id
 - Context: Правая панель драфта показывала статичные синергии/компы с Атласом при любом выборе.
 - Mistake or insight: Контент героя нельзя держать «рядом» со статическим списком без remount — пользователь видит чужие тексты как карточку выбранного героя.

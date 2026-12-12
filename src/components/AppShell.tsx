@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { DeviceProvider, useDevice } from "@/components/DeviceProvider";
 import { Nav } from "@/components/Nav";
 import { SiteTutorial, replayTutorial } from "@/components/SiteTutorial";
@@ -33,8 +34,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 
 function ShellFrame({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const { label, cycleOverride, isWide, mode } = useDevice();
   const { master, licensed, remainingSeconds, plan } = useLicense();
+  const onAdmin = pathname.startsWith("/admin");
+  const onHome = pathname === "/";
 
   const trialMins =
     plan === "trial" && typeof remainingSeconds === "number"
@@ -81,20 +85,28 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
               {master ? (
                 <Link
                   href="/admin"
-                  className="inline-flex min-h-11 items-center rounded-lg border border-violet-400/40 bg-violet-400/15 px-2.5 text-[11px] font-semibold text-violet-100 transition hover:bg-violet-400/25"
+                  data-admin-panel
+                  className={cn(
+                    "inline-flex min-h-11 items-center rounded-lg px-3 text-[12px] font-bold transition",
+                    onAdmin
+                      ? "border border-amber-400/60 bg-amber-400/25 text-amber-50"
+                      : "border border-amber-400/50 bg-amber-400/20 text-amber-50 shadow-[0_0_18px_rgba(245,158,11,0.25)] hover:bg-amber-400/30",
+                  )}
                 >
                   👑 Админ-панель
                 </Link>
               ) : null}
-              <button
-                type="button"
-                data-tutorial="guide-button"
-                onClick={() => replayTutorial()}
-                className="min-h-11 rounded-lg border border-white/10 bg-white/5 px-2.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-400/40 hover:text-amber-100"
-                title="Повторить обучение"
-              >
-                ❓ Гид по кнопкам
-              </button>
+              {!onAdmin ? (
+                <button
+                  type="button"
+                  data-tutorial="guide-button"
+                  onClick={() => replayTutorial()}
+                  className="min-h-11 rounded-lg border border-white/10 bg-white/5 px-2.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-400/40 hover:text-amber-100"
+                  title="Повторить обучение"
+                >
+                  ❓ Гид по кнопкам
+                </button>
+              ) : null}
               <button
                 type="button"
                 data-tutorial="device-indicator"
@@ -109,8 +121,19 @@ function ShellFrame({ children }: { children: React.ReactNode }) {
               </button>
             </div>
           </header>
+          {master && onHome ? (
+            <div className="relative z-20 border-b border-amber-400/25 bg-amber-400/10 px-3 py-2 sm:px-4">
+              <Link
+                href="/admin"
+                className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-1 text-sm font-semibold text-amber-50"
+              >
+                <span>👑 Master · открыть создание ссылок и live-статистику</span>
+                <span className="shrink-0 text-amber-200">→ /admin</span>
+              </Link>
+            </div>
+          ) : null}
           <div className="relative z-10 flex-1">{children}</div>
-          <Nav />
+          {!onAdmin ? <Nav /> : null}
         </div>
       </div>
     </div>

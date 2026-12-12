@@ -32,6 +32,10 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.searchParams.delete("master");
     if (masterParam === MASTER_ADMIN_KEY) {
+      // Always land on admin after master login (not home /meta /etc.)
+      url.pathname = "/admin";
+      url.search = "";
+      url.hash = "";
       const res = NextResponse.redirect(url);
       res.cookies.set(COOKIE_MASTER, signPayload({ master: true, v: 1 }), {
         httpOnly: true,
@@ -42,6 +46,7 @@ export function proxy(request: NextRequest) {
       });
       return res;
     }
+    // Wrong key — strip param, stay on current path
     return NextResponse.redirect(url);
   }
 

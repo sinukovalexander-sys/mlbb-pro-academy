@@ -136,13 +136,23 @@ export function SiteTutorial({
 
   useEffect(() => {
     if (!splashDone) return;
+    // Never auto-start tutorial on admin — master needs the create-link UI, not /meta tour
+    if (pathname.startsWith("/admin")) return;
     try {
       if (localStorage.getItem(TUTORIAL_KEY) === "1") return;
     } catch {
       /* ignore */
     }
     setWelcome(true);
-  }, [splashDone]);
+  }, [splashDone, pathname]);
+
+  // If user opens admin while tutorial is running — abort so we don't router.push to /meta etc.
+  useEffect(() => {
+    if (!pathname.startsWith("/admin")) return;
+    if (!welcome && !open) return;
+    setWelcome(false);
+    setOpen(false);
+  }, [pathname, welcome, open]);
 
   const measure = useCallback(() => {
     if (!open || !step) return;
@@ -166,6 +176,8 @@ export function SiteTutorial({
 
   useLayoutEffect(() => {
     if (!open || !step) return;
+    // Hard stop: never navigate away from admin while spotlight tour runs
+    if (pathname.startsWith("/admin")) return;
     let cancelled = false;
     const go = async () => {
       if (step.href && pathname !== step.href) {

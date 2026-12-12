@@ -18,7 +18,8 @@ Anyone determined can bypass client guards. Do not claim DRM-level protection.
 
 ## Master admin
 Open: `https://mlbb-pro-academy.vercel.app/?master=WILD_GOOSE_BOSS_2026`  
-(or your `MASTER_ADMIN_KEY`). Then **👑 Админ-панель** → `/admin`.
+(or your `MASTER_ADMIN_KEY`). Proxy sets `wga_master` cookie and **redirects straight to `/admin`** (create-link + live).  
+Header **👑 Админ-панель** always links to `/admin` (not `/meta`). Tutorial does not auto-run on `/admin`.
 
 ## Friend one-time links
 In admin: choose Trial 120 min / Full 7d / Full 30d → create → Copy link  
